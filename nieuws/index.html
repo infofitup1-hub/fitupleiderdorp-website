@@ -68,6 +68,15 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .ds2 .news-text { font-size: 16px; }
   .ds2 .news-arrow { font-size: 14px; }
   @media (max-width: 640px) { .news-item { padding: 24px 22px; } .news-title { font-size: 19px; } .news-row { gap: 14px; } .news-icon { width: 42px; height: 42px; } }
+  .ds2 a.news-youth, .ds2 a.news-youth:hover { background: #101311; }
+  .ds2 .news-youth .news-date, .ds2 .news-youth .news-arrow { color: #B7F229; }
+  .ds2 .news-youth .news-title { color: #F4F5F1; font-size: 28px; }
+  .ds2 .news-youth .news-text { color: #A7ADA8; }
+  .youth-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+  .youth-tiles figure { margin: 0; background: #191D1A; border-radius: 10px; overflow: hidden; }
+  .youth-tiles img { display: block; width: 100%; height: auto; border-bottom: 2px solid #B7F229; }
+  .youth-tiles figcaption { padding: 10px 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; color: #F4F5F1; }
+  @media (max-width: 640px) { .ds2 .news-youth .news-title { font-size: 23px; } .youth-tiles { gap: 6px; } .youth-tiles figcaption { padding: 8px 4px; font-size: 16px; text-align: center; } }
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Fit Up Leiderdorp","image":"https://fitupleiderdorp.nl/assets/images/logo-mark-on-dark.png","@id":"https://fitupleiderdorp.nl/","url":"https://fitupleiderdorp.nl/","telephone":"+31648776322","email":"patrick@fitupleiderdorp.nl","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Weversbaan 9","addressLocality":"Leiderdorp","postalCode":"2352 BZ","addressCountry":"NL"},"geo":{"@type":"GeoCoordinates","latitude":52.1564,"longitude":4.5252},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],"sameAs":["https://www.facebook.com/fitupleiderdorp","https://www.instagram.com/fitupleiderdorp/"]}</script>
@@ -129,6 +138,13 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   <div class="container">
     <h2 id="news-heading" class="reveal" style="clip:rect(0 0 0 0);position:absolute">Berichten</h2>
     <div class="news-list reveal">
+      <a class="news-item news-youth" href="/jeugdsport-leiderdorp/">
+        <div class="news-date">December 2026 · Nieuw in onderzoek</div>
+        <div class="news-title">Jeugdsport bij Fit Up: judo, kickboksen en boksen</div>
+        <p class="news-text">We onderzoeken de mogelijkheden voor jeugdlessen na schooltijd in Leiderdorp. Waar heeft jouw kind interesse in?</p>
+        <div class="youth-tiles"><figure><img src="../assets/images/jeugd-judo.webp" alt="Judo voor de jeugd bij Fit Up Leiderdorp" width="600" height="636" decoding="async" loading="lazy"><figcaption>Judo</figcaption></figure><figure><img src="../assets/images/jeugd-kickboksen.webp" alt="Kickboksen voor de jeugd bij Fit Up Leiderdorp" width="600" height="636" decoding="async" loading="lazy"><figcaption>Kickboksen</figcaption></figure><figure><img src="../assets/images/jeugd-boksen.webp" alt="Boksen voor de jeugd bij Fit Up Leiderdorp" width="600" height="636" decoding="async" loading="lazy"><figcaption>Boksen</figcaption></figure></div>
+        <span class="news-arrow">Geef je interesse door <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
       <div class="news-item">
         <div class="news-row">
           <div class="news-icon"><img src="../assets/images/logo-mark-on-dark.webp" alt="Fit Up Leiderdorp" loading="lazy" decoding="async"></div>
