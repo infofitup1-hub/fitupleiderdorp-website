@@ -181,6 +181,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
 
         <form name="fitup-online-intake" method="POST" action="/online-coaching/intake/bedankt/" data-netlify="true" netlify-honeypot="bot-field" id="intakeForm" novalidate>
           <input type="hidden" name="form-name" value="fitup-online-intake">
+          <input type="hidden" name="subject" id="f-subject" data-remove-prefix value="Nieuwe intake online coaching">
           <p class="hp-field" aria-hidden="true">
             <label>Laat dit veld leeg als je een mens bent
               <input type="text" name="bot-field" tabindex="-1" autocomplete="off">
@@ -735,6 +736,10 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
 
   form.addEventListener('submit', function(e){
     if (!validateStep(currentStepEl())) { e.preventDefault(); return; }
+    // Onderwerp van de mailmelding: naam, pakket, looptijd en add-on
+    var fd = new FormData(form);
+    document.getElementById('f-subject').value = 'Intake online coaching: ' + fd.get('naam') + ' | ' + fd.get('pakket') +
+      ' | looptijd: ' + fd.get('looptijd') + ' | add-on: ' + (fd.get('addon') ? 'ja' : 'nee');
     btnSubmit.disabled = true;
     btnSubmit.querySelector('.btn-label').textContent = 'Versturen...';
   });
