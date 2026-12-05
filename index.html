@@ -140,7 +140,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .hero-video-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,9,.55) 0%,rgba(8,10,9,.3) 42%,rgba(8,10,9,.85) 100%);pointer-events:none}
   @media(min-width:768px){.hero-video-overlay{background:linear-gradient(90deg,rgba(8,10,9,.88) 0%,rgba(8,10,9,.6) 42%,rgba(8,10,9,.12) 100%),linear-gradient(180deg,rgba(8,10,9,.35) 0%,rgba(8,10,9,0) 30%,rgba(8,10,9,.7) 100%)}}
   .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent) 0%,rgba(183,242,41,0) 45%);z-index:2;pointer-events:none}
-  .hero h1{font-size:clamp(72px,16vw,172px);line-height:.84;letter-spacing:-.5px;margin-bottom:26px}
+  .hero .hero-title{font-size:clamp(72px,16vw,172px);line-height:.84;letter-spacing:-.5px;margin-bottom:26px}
   .hero-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:150px 40px 96px;display:block;text-align:left;width:100%}
   .hero-ctas .btn-accent{padding:15px 30px;font-size:15px;letter-spacing:1.5px}
 
@@ -172,11 +172,11 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--fd);font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;opacity:0;animation:fadeUp .6s ease .5s forwards}
   .eyebrow-line{width:24px;height:2px;background:var(--accent);flex-shrink:0}
 
-  h1{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,58px);line-height:.96;letter-spacing:.4px;margin-bottom:20px;opacity:0;animation:fadeUp .6s ease .7s forwards}
+  .hero-title,h1{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,58px);line-height:.96;letter-spacing:.4px;margin-bottom:20px;opacity:0;animation:fadeUp .6s ease .7s forwards}
   h1 em{font-style:normal;color:var(--accent);display:inline}
 
   .hero-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,.72);line-height:1.75;max-width:460px;margin:0 0 32px;opacity:0;animation:fadeUp .6s ease .9s forwards}
-  .hero-sub strong{color:var(--white);font-weight:500}
+  .hero .hero-h1{font-family:inherit;font-size:16px;font-weight:500;text-transform:none;letter-spacing:normal;line-height:1.75;color:var(--white);max-width:460px;margin:0;opacity:0;animation:fadeUp .6s ease .9s forwards}
   .hero-geo{font-family:var(--fd);font-size:16px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--color-text-secondary-dark);margin:-6px 0 22px;opacity:0;animation:fadeUp .6s ease .75s forwards}
   .local-note{background:var(--color-black-soft);padding:clamp(72px,10vw,128px) 0;text-align:center}
   .local-note p{max-width:560px;margin:0 auto;font-size:clamp(18px,2.2vw,22px);line-height:1.7;font-weight:300;color:var(--color-text-secondary-dark);text-wrap:balance}
@@ -500,7 +500,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
 
     .hero{min-height:78vh}
     .hero-inner{padding:96px 24px 44px}
-    h1{font-size:clamp(32px,8vw,44px)}
+    .hero-title,h1{font-size:clamp(32px,8vw,44px)}
     .hero-sub{font-size:16px;max-width:none;margin-bottom:22px}
     .hero-rating{margin-top:22px}
 
@@ -555,7 +555,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .photo-strip{grid-template-columns:repeat(2,1fr)}
     .hero{min-height:0}
     .hero-inner{padding:88px 18px 36px}
-    h1{font-size:clamp(30px,8.5vw,40px);line-height:1.02}
+    .hero-title,h1{font-size:clamp(30px,8.5vw,40px);line-height:1.02}
     .hero-sub{font-size:16px;line-height:1.7;margin-bottom:20px}
     .hero-ctas{gap:14px}
     .hero-ctas .btn-accent{width:100%;justify-content:center}
@@ -622,7 +622,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .btn-accent:focus-visible,.btn-dark:focus-visible,.btn-ghost:focus-visible,.intake-tile-whatsapp:focus-visible,.intake-tile-mail:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .lite .btn-accent:focus-visible,.lite .btn-ghost:focus-visible,.reviews .btn-ghost:focus-visible,.tour .btn-accent:focus-visible{outline-color:var(--black)}
   .btn-ghost{min-height:52px}
-  h1,h2,h3{text-wrap:balance}
+  .hero-title,h1,h2,h3{text-wrap:balance}
   .hero-sub,.section-header p{text-wrap:pretty}
 </style>
 <style>.h1-kicker{display:flex;align-items:center;justify-content:flex-start;gap:12px;font-family:var(--fd);font-size:14px;letter-spacing:4px;color:var(--accent);margin-bottom:22px;line-height:1;font-weight:700;text-transform:uppercase}</style>
@@ -898,11 +898,10 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   </div>
   <div class="hero-inner">
   <div class="hero-text">
-    <h1><span class="h1-kicker"><span class="eyebrow-line"></span>Rust. Structuur.</span>Resultaat.</h1>
+    <p class="hero-title"><span class="h1-kicker"><span class="eyebrow-line"></span>Rust. Structuur.</span> Resultaat.</p>
     <p class="hero-geo">Jouw 24/7 sportschool nabij Leiden</p>
-    <p class="hero-sub">
-      <strong>Sportschool en personal coaching in Leiderdorp</strong>
-      <br>Train zelfstandig of met begeleiding in onze kleinschalige fitnessclub.
+    <h1 class="hero-h1">Sportschool &amp; Personal&nbsp;Training in&nbsp;Leiderdorp</h1>
+    <p class="hero-sub">Train zelfstandig of met begeleiding in onze kleinschalige fitnessclub.
       Ontdek in 1 minuut welke aanpak bij jou past.
     </p>
     <div class="hero-ctas">
@@ -1492,6 +1491,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .svc2-row{height:auto;align-items:stretch}
     .svc2-card,.svc2-row:hover .svc2-card,.svc2-row .svc2-card:hover{flex:1 1 0;min-height:clamp(420px,52vw,560px)}
     .svc2-cover{position:absolute;inset:0;z-index:0}
+    .svc2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .svc2-in{pointer-events:none;z-index:1}
     .svc2-in details,.svc2-in a{pointer-events:auto}
     .svc2-det{border-top:1px solid var(--border-dark);margin-top:4px}
@@ -1522,7 +1522,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     <div class="svc2-row">
       <article class="svc2-card">
         <img src="assets/images/ad-sgpt-squat.webp" alt="Twee sporters doen lunges tijdens Small Group Personal Training" loading="lazy" decoding="async" style="object-position:35% 62%">
-        <a href="/trainingsaanbod/sgpt-small-group-personal-training/" class="svc2-cover" aria-label="Bekijk aanbod: Small Group Personal Training"></a>
+        <a href="/trainingsaanbod/sgpt-small-group-personal-training/" class="svc2-cover"><span class="svc2-sr">Bekijk Small Group Training</span></a>
         <div class="svc2-in">
           <span class="svc2-tag hot">Meest gekozen</span>
           <div>
@@ -1531,14 +1531,14 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
             <details class="svc2-det"><summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
               <p class="svc2-desc">Inclusief voedingsbegeleiding en 24/7 fitness.</p>
               <div class="svc2-price">Vanaf €149 <span>per 4 weken</span></div>
-              <a href="/trainingsaanbod/sgpt-small-group-personal-training/" class="svc2-go">Bekijk aanbod <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/trainingsaanbod/sgpt-small-group-personal-training/" class="svc2-go">Bekijk Small Group Training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </details>
           </div>
         </div>
       </article>
       <article class="svc2-card">
         <img src="assets/images/ad-pt-squat2.jpg" alt="Coach begeleidt een klant bij een squat met bar" loading="lazy" decoding="async" style="object-position:55% 50%">
-        <a href="/trainingsaanbod/personal-training/" class="svc2-cover" aria-label="Bekijk aanbod: Personal Training"></a>
+        <a href="/trainingsaanbod/personal-training/" class="svc2-cover"><span class="svc2-sr">Bekijk Personal Training</span></a>
         <div class="svc2-in">
           <span class="svc2-tag">1-op-1</span>
           <div>
@@ -1547,14 +1547,14 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
             <details class="svc2-det"><summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
               <p class="svc2-desc">Volledig persoonlijk schema en voedingsplan.</p>
               <div class="svc2-price">Vanaf €300 <span>per 4 weken</span></div>
-              <a href="/trainingsaanbod/personal-training/" class="svc2-go">Bekijk aanbod <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/trainingsaanbod/personal-training/" class="svc2-go">Bekijk Personal Training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </details>
           </div>
         </div>
       </article>
       <article class="svc2-card">
         <img src="assets/images/groepslessen-boksfit.webp" alt="Groepsles boksfit met bokszakken in de club" loading="lazy" decoding="async" style="object-position:50% 70%">
-        <a href="/trainingsaanbod/groepslessen/" class="svc2-cover" aria-label="Bekijk aanbod: Groeps lessen"></a>
+        <a href="/trainingsaanbod/groepslessen/" class="svc2-cover"><span class="svc2-sr">Ontdek onze groepslessen</span></a>
         <div class="svc2-in">
           <span class="svc2-tag">Samen trainen</span>
           <div>
@@ -1563,14 +1563,14 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
             <details class="svc2-det"><summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
               <p class="svc2-desc">Energie en motivatie in kleinschalig groepsverband.</p>
               <div class="svc2-price">All-Inclusive <span>vanaf €53,50 per 4 weken</span></div>
-              <a href="/trainingsaanbod/groepslessen/" class="svc2-go">Bekijk aanbod <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/trainingsaanbod/groepslessen/" class="svc2-go">Ontdek onze groepslessen <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </details>
           </div>
         </div>
       </article>
       <article class="svc2-card">
         <img src="assets/images/247-fitnessvloer.webp" alt="De fitnessvloer van Fit Up Leiderdorp" loading="lazy" decoding="async" style="object-position:62% 50%">
-        <a href="/trainingsaanbod/24-7-fitness/" class="svc2-cover" aria-label="Bekijk aanbod: Zelfstandig trainen & 24/7"></a>
+        <a href="/trainingsaanbod/24-7-fitness/" class="svc2-cover"><span class="svc2-sr">Ontdek 24/7 fitness</span></a>
         <div class="svc2-in">
           <span class="svc2-tag">Ondersteunend</span>
           <div>
@@ -1579,7 +1579,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
             <details class="svc2-det"><summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
               <p class="svc2-desc">Dumbbells tot 40 kg, Concept2 rowers.</p>
               <div class="svc2-price">Vanaf €48,50 <span>per 4 weken</span></div>
-              <a href="/trainingsaanbod/24-7-fitness/" class="svc2-go">Bekijk aanbod <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/trainingsaanbod/24-7-fitness/" class="svc2-go">Ontdek 24/7 fitness <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </details>
           </div>
         </div>
@@ -2060,7 +2060,6 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
         <div class="seo-ll-group-label">In de regio</div>
         <ul>
           <li><a href="/personal-training-leiderdorp/">Personal training Leiderdorp</a></li>
-          <li><a href="/personal-trainer-leiderdorp/">Personal Trainer Leiderdorp</a></li>
           <li><a href="/personal-trainer-leiden/">Personal Trainer Leiden</a></li>
           <li><a href="/personal-trainer-oegstgeest/">Personal trainer Oegstgeest</a></li>
           <li><a href="/personal-trainer-voorschoten/">Personal trainer Voorschoten</a></li>
@@ -2177,7 +2176,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       </ul></div>
     </div>
 
-    <nav class="f-regio" aria-label="Personal trainer in de regio"><span class="f-regio-label">Personal trainer</span><a href="/personal-trainer-leiderdorp/">Personal Trainer Leiderdorp</a><a href="/personal-trainer-leiden/">Personal Trainer Leiden</a><a href="/personal-trainer-oegstgeest/">Personal Trainer Oegstgeest</a><a href="/personal-trainer-voorschoten/">Personal Trainer Voorschoten</a></nav>
+    <nav class="f-regio" aria-label="Personal trainer in de regio"><span class="f-regio-label">Personal trainer</span><a href="/personal-training-leiderdorp/">Personal Trainer Leiderdorp</a><a href="/personal-trainer-leiden/">Personal Trainer Leiden</a><a href="/personal-trainer-oegstgeest/">Personal Trainer Oegstgeest</a><a href="/personal-trainer-voorschoten/">Personal Trainer Voorschoten</a></nav>
 
     <div style="text-align:center;padding:0 0 22px">
       <p style="font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.3px;margin:0 0 12px;max-width:380px;margin-left:auto;margin-right:auto;line-height:1.6">Volg Fit Up als voorkeursbron in Google &mdash; mis geen update over training, voeding en coaching</p>
