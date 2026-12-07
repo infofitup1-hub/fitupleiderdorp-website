@@ -1,152 +1,272 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jeugd boksen en kickboksen | Fit Up Leiderdorp</title>
 <meta name="description" content="Meld je kind aan voor jeugd boksen of kickboksen bij Fit Up Leiderdorp en geef je voorkeursles door.">
-<link rel="icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://fitupleiderdorp.nl/jeugd-aanmelden/">
 <meta property="og:title" content="Meld je kind aan voor boksen of kickboksen">
 <meta property="og:description" content="Voor kinderen van 6 tot en met 14 jaar bij Fit Up Leiderdorp.">
 <meta property="og:image" content="https://fitupleiderdorp.nl/assets/images/logo-mark-on-dark.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<meta property="og:locale" content="nl_NL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css?v=20260927">
+<link rel="stylesheet" href="/assets/css/style.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111412;color:#f6f7f3;font:1rem/1.55 "DM Sans",system-ui,sans-serif}
-main,header,footer{width:min(100% - 2rem,46rem);margin-inline:auto}header{padding:1.6rem 0;border-bottom:1px solid #333a35}
-header img{display:block;width:auto;height:38px}h1{font:800 clamp(3rem,8vw,5.25rem)/.97 "Barlow Condensed",sans-serif;margin:.5rem 0 1rem;max-width:12ch;text-transform:uppercase}
-.intro{padding:2rem 0 1.4rem}.intro p{max-width:56ch;margin:.5rem 0;color:#d4dbd4}.club{color:#c6fa54!important;font-weight:700}
-form{padding:clamp(1rem,4vw,2rem);background:#1b201c;border:1px solid #3c463e;border-left:4px solid #c6fa54;border-radius:1rem}
-fieldset{border:0;padding:0;margin:0 0 1.5rem;min-width:0}legend{font-size:1.22rem;font-weight:700;margin-bottom:.75rem}
-.grid,.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.wide{grid-column:1/-1}
-label{display:block;font-weight:600}input:not([type=checkbox]),select{display:block;width:100%;margin-top:.25rem;padding:.65rem .75rem;min-height:44px;background:#111612;color:#fff;border:1px solid #66746a;border-radius:.45rem;font:inherit;color-scheme:dark}
-.check{display:flex;align-items:flex-start;gap:.55rem;margin:.5rem 0}.check input{width:1.15rem;height:1.15rem;flex:none;margin:.23rem 0 0;accent-color:#c6fa54}
-small,.hint,footer{color:#d2dad2}.hint{margin:.5rem 0;font-size:.92rem}button{min-height:48px;background:#c6fa54;color:#12170c;border:1px solid #c6fa54;border-radius:.45rem;font:700 1rem "DM Sans",sans-serif;cursor:pointer;padding:.65rem}button.secondary{color:#f6f7f3;background:transparent;border-color:#849487}a{color:#c6fa54}footer{padding:1.5rem 0 2rem}:focus-visible{outline:3px solid #c6fa54;outline-offset:3px}[hidden]{display:none!important}
-@media(max-width:34rem){.grid,.actions{grid-template-columns:1fr}}
+  .intake-top { background: var(--color-black); padding: 40px 0 72px; text-align: center; }
+  .intake-brand { display: inline-block; font-family: var(--fd); font-size: 22px; font-weight: 900; letter-spacing: 4px; color: var(--color-text-light); text-decoration: none; }
+  .intake-brand span { color: var(--accent); }
+  .intake-top .hero-eyebrow { display: flex; justify-content: center; margin-top: 14px; }
+  .intake-top h1 { margin-top: 20px; font-size: clamp(32px, 7vw, 48px); line-height: 1.1; color: var(--color-text-light); }
+  .intake-top-sub { margin: 16px auto 0; max-width: 560px; font-size: 16px; color: var(--color-text-secondary-dark); line-height: 1.7; }
+
+  .intake-section { background: var(--paper2); padding: 0 0 64px; }
+  .intake-card { max-width: 720px; margin: 0 auto; transform: translateY(-32px); background: var(--paper); border-radius: var(--radius-card); box-shadow: var(--sh-2); padding: 28px 20px 32px; }
+
+  fieldset { border: 0; margin: 0 0 32px; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  legend { font-family: var(--fd); font-size: 22px; font-weight: 800; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; padding: 0; }
+  .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .field label, .field-label { font-family: var(--fb); font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .field-optional { font-style: normal; font-weight: 400; color: var(--ink-mute); }
+  .field-hint { font-size: 16px; color: var(--ink-mute); line-height: 1.55; margin: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select {
+    width: 100%; background: var(--paper); border: 1.5px solid rgba(18,21,18,.28); border-radius: var(--r-btn);
+    padding: 12px 14px; min-height: 48px; font-size: 16px; font-family: var(--fb); color: var(--ink);
+  }
+  .field select:disabled { background: var(--paper2); color: var(--ink-mute); }
+  .field input:focus-visible, .field select:focus-visible { border-color: var(--accent-ink); outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+  .choice-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .field .choice-card {
+    display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 14px; cursor: pointer;
+    border: 1.5px solid rgba(18,21,18,.22); border-radius: var(--radius-card); font-weight: 400;
+  }
+  .choice-card input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent-ink); }
+  .choice-card:has(input:checked) { border-color: var(--accent-ink); background: rgba(183,242,41,.12); }
+  .choice-card:has(input:disabled) { opacity: .5; cursor: default; }
+  .choice-card[hidden], [hidden] { display: none !important; }
+
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .submit-row .btn-accent { width: 100%; justify-content: center; min-height: 52px; font-size: 16px; cursor: pointer; }
+  .submit-row .btn-accent:disabled { opacity: .55; }
+
+  .intake-footer { background: var(--color-black); padding: 34px 0; text-align: center; }
+  .intake-footer p { font-size: 16px; color: var(--color-text-secondary-dark); line-height: 1.7; }
+  .intake-footer a { color: var(--color-text-light); }
+
+  @media (min-width: 641px) {
+    .field-row, .choice-grid { grid-template-columns: 1fr 1fr; }
+    .intake-card { padding: 40px 44px 44px; }
+  }
 </style>
 </head>
-<body>
-<header><a href="/"><img src="/assets/images/logo-mark-on-dark.webp" alt="Fit Up Leiderdorp"></a></header>
+<body class="ds2">
+
+<header class="intake-top">
+  <div class="container">
+    <a class="intake-brand" href="/">FIT<span>UP</span></a>
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Jeugdlessen · 6 t/m 14 jaar</div>
+    <h1>Boksen en kickboksen</h1>
+    <p class="intake-top-sub">Geef je voorkeuren door, dan plannen we de eerste groepen. Fit Up bevestigt de plek, startdatum en eventuele kosten persoonlijk.</p>
+  </div>
+</header>
+
 <main>
-<section class="intro">
-<p class="club">Jeugdlessen · 6 t/m 14 jaar</p>
-<h1>Boksen en kickboksen</h1>
-<p>Meld je kind aan voor een proefles of geef door dat je graag een vaste plek wilt. We gebruiken jullie voorkeuren om de eerste groepen in te plannen. Fit Up bevestigt de groepsindeling, startdatum en eventuele kosten persoonlijk.</p>
-</section>
-<noscript><p>Voor het invullen van dit formulier is JavaScript nodig. Je kunt ons ook bellen op <a href="tel:+31648776322">06 48 77 63 22</a>.</p></noscript>
-<form id="signup" hidden>
-<fieldset>
-<legend>Kind en ouder/verzorger</legend>
-<div class="grid">
-<label>Voornaam kind<input name="child" required maxlength="45"></label>
-<label>Leeftijd kind<select name="age" required><option value="">Kies leeftijd</option></select></label>
-<label>Naam ouder/verzorger<input name="parent" autocomplete="name" required maxlength="80"></label>
-<label>Mobiel nummer<input name="phone" type="tel" autocomplete="tel" required maxlength="25"></label>
-<label class="wide">E-mailadres<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-</div>
-</fieldset>
-<fieldset>
-<legend>Leskeuze en beschikbaarheid</legend>
-<div class="grid">
-<label>Sport<select name="sport" required><option value="">Kies een sport</option><option>Boksen</option><option>Kickboksen</option><option>Beide zijn goed</option></select></label>
-<label>Ervaring<select name="experience" required><option value="">Kies wat past</option><option>Geen ervaring</option><option>Een paar lessen gevolgd</option><option>Volgt of volgde regelmatig les</option></select></label>
-<label class="wide">Eerste keuze voor dag en tijd<select name="first" required disabled aria-describedby="time-note"><option value="">Kies eerst de leeftijd van je kind</option></select></label>
-</div>
-<p class="hint" id="time-note">De tijden zijn voorlopig. Voor maandag en vrijdag staat het tijdstip nog open.</p>
-<div id="alternate" hidden>
-<p id="alternate-label"><strong>Op welke andere momenten kan je kind?</strong> <small>(optioneel)</small></p>
-<div id="alternatives" role="group" aria-labelledby="alternate-label"></div>
-</div>
-</fieldset>
-<fieldset>
-<legend>Wanneer wil je kind beginnen?</legend>
-<div class="grid">
-<label>Ik meld mijn kind aan voor<select name="intent" required><option value="">Kies een optie</option><option>Eerst een proefles</option><option>Een vaste plek zodra de groep start</option></select></label>
-<label>Beschikbaar om te starten<select name="start" required><option value="">Kies een optie</option><option>Zodra de eerste groep start</option><option>Binnen een maand na de start</option><option>Later, graag overleggen</option></select></label>
-</div>
-</fieldset>
-<label class="check"><input type="checkbox" name="guardian" required> <span>Ik ben ouder of verzorger van dit kind en Fit Up mag mij benaderen om de aanmelding af te stemmen.</span></label>
-<p class="hint" id="send-note">Je aanvraag opent in WhatsApp of je mailprogramma. Tik daar op verzenden om de aanmelding bij Fit Up te bezorgen. Deel via dit formulier alleen de gevraagde gegevens.</p>
-<div class="actions">
-<button type="submit" name="channel" value="whatsapp" aria-describedby="send-note">Verder via WhatsApp</button>
-<button type="submit" name="channel" value="email" class="secondary" aria-describedby="send-note">Verder via e-mail</button>
-</div>
-<p id="status" role="status" hidden></p>
-</form>
+  <section class="intake-section">
+    <div class="container">
+      <div class="intake-card">
+        <noscript><p>Voor dit formulier is JavaScript nodig. Je kunt ons ook bellen op <a href="tel:+31648776322">06 48 77 63 22</a>.</p></noscript>
+
+        <form name="fitup-jeugdaanmelding" method="POST" action="/jeugd-aanmelden/bedankt/" data-netlify="true" netlify-honeypot="bot-field" id="signup">
+          <input type="hidden" name="form-name" value="fitup-jeugdaanmelding">
+          <input type="hidden" name="subject" id="f-subject" data-remove-prefix value="Nieuwe jeugdaanmelding">
+          <p class="hp-field" aria-hidden="true"><label>Laat dit veld leeg<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <fieldset>
+            <legend>Kind en ouder</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-kind">Voornaam kind</label>
+                <input type="text" id="f-kind" name="kind_voornaam" maxlength="45" required>
+              </div>
+              <div class="field">
+                <label for="f-leeftijd">Leeftijd kind</label>
+                <select id="f-leeftijd" name="kind_leeftijd" required>
+                  <option value="">Kies leeftijd</option>
+                  <option value="6">6 jaar</option>
+                  <option value="7">7 jaar</option>
+                  <option value="8">8 jaar</option>
+                  <option value="9">9 jaar</option>
+                  <option value="10">10 jaar</option>
+                  <option value="11">11 jaar</option>
+                  <option value="12">12 jaar</option>
+                  <option value="13">13 jaar</option>
+                  <option value="14">14 jaar</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-ouder">Naam ouder/verzorger</label>
+              <input type="text" id="f-ouder" name="ouder_naam" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-tel">Mobiel nummer</label>
+                <input type="tel" id="f-tel" name="telefoon" autocomplete="tel" maxlength="25" required>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mailadres</label>
+                <input type="email" id="f-email" name="email" autocomplete="email" maxlength="120" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sport en lesmoment</legend>
+            <div class="field">
+              <span class="field-label" id="sport-label">Voorkeur</span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="sport-label">
+                <label class="choice-card"><input type="radio" name="sport" value="Boksen" required><span>Boksen</span></label>
+                <label class="choice-card"><input type="radio" name="sport" value="Kickboksen"><span>Kickboksen</span></label>
+                <label class="choice-card"><input type="radio" name="sport" value="Beide"><span>Beide zijn goed</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-ervaring">Ervaring</label>
+              <select id="f-ervaring" name="ervaring" required>
+                <option value="">Kies wat past</option>
+                <option>Geen ervaring</option>
+                <option>Een paar lessen gevolgd</option>
+                <option>Volgt of volgde regelmatig les</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-eerste">Eerste keuze</label>
+              <select id="f-eerste" name="eerste_keuze" required disabled aria-describedby="time-note">
+                <option value="">Kies eerst de leeftijd</option>
+              </select>
+              <p class="field-hint" id="time-note">De tijden zijn voorlopig. Maandag en vrijdag zijn in overleg.</p>
+            </div>
+            <div class="field" id="alternate" hidden>
+              <span class="field-label" id="alt-label">Wanneer kan je kind ook? <em class="field-optional">(optioneel, meerdere mogelijk)</em></span>
+              <div class="choice-grid" role="group" aria-labelledby="alt-label">
+                <label class="choice-card"><input type="checkbox" name="alternatief" value="Dinsdag" data-day="0"><span>Dinsdag</span></label>
+                <label class="choice-card"><input type="checkbox" name="alternatief" value="Zaterdag" data-day="1"><span>Zaterdag</span></label>
+                <label class="choice-card"><input type="checkbox" name="alternatief" value="Vrijdag" data-day="2"><span>Vrijdag</span></label>
+                <label class="choice-card"><input type="checkbox" name="alternatief" value="Maandag" data-day="3"><span>Maandag</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Starten</legend>
+            <div class="field">
+              <span class="field-label" id="aanmelding-label">Ik wil graag</span>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="aanmelding-label">
+                <label class="choice-card"><input type="radio" name="aanmelding" value="Proefles" required><span>Eerst een proefles</span></label>
+                <label class="choice-card"><input type="radio" name="aanmelding" value="Vaste plek"><span>Een vaste plek bij de start</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-start">Vanaf wanneer kan je kind?</label>
+              <select id="f-start" name="beschikbaar_vanaf" required>
+                <option value="">Kies een optie</option>
+                <option>Zodra de eerste groep start</option>
+                <option>Binnen een maand na de start</option>
+                <option>Later, graag overleggen</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <div class="field" style="margin-bottom:18px">
+            <label class="choice-card">
+              <input type="checkbox" name="toestemming" value="Ja" required>
+              <span>Ik ben ouder of verzorger van dit kind en Fit Up mag mij benaderen over deze aanmelding.</span>
+            </label>
+            <p class="field-hint"><a href="/privacybeleid/" target="_blank" rel="noopener">Privacybeleid</a></p>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn-accent" id="btnSubmit">Aanmelding versturen</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>Fit Up Leiderdorp · Weversbaan 9 · <a href="tel:+31648776322">06 48 77 63 22</a></footer>
+
+<footer class="intake-footer">
+  <div class="container">
+    <p>Fit Up Leiderdorp · Weversbaan 9 · <a href="tel:+31648776322">06 48 77 63 22</a></p>
+  </div>
+</footer>
+
 <script>
-const form = document.querySelector('#signup');
-const { age, first } = form.elements;
-const alternatives = document.querySelector('#alternatives');
-const alternate = document.querySelector('#alternate');
-const status = document.querySelector('#status');
-const days = [
-  ['Dinsdag','15.45–16.30','16.45–17.30','17.45–18.30'],
-  ['Zaterdag','11.00–11.45','12.00–12.45','13.00–13.45'],
-  ['Vrijdag'], ['Maandag']
-];
-for (let value = 6; value <= 14; value++) age.add(new Option(value + ' jaar', value));
-function updateSchedule() {
-  const hasAge = Boolean(age.value);
-  const group = Math.floor((Number(age.value) - 6) / 3);
-  first.replaceChildren(new Option(hasAge ? 'Kies je eerste voorkeur' : 'Kies eerst de leeftijd van je kind', ''));
-  first.disabled = !hasAge;
-  alternate.hidden = !hasAge;
-  alternatives.replaceChildren();
-  if (!hasAge) return;
-  for (const [day, ...times] of days) {
-    const option = day + (times[group] ? ' ' + times[group] + ' uur' : ' (tijd in overleg)');
-    first.add(new Option(option, option));
-    const label = document.createElement('label');
-    label.className = 'check';
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.name = 'alternative';
-    checkbox.value = option;
-    label.append(checkbox, document.createTextNode(option));
-    alternatives.append(label);
+(function(){
+  var form = document.getElementById('signup');
+  var age = form.elements.kind_leeftijd;
+  var first = form.elements.eerste_keuze;
+  var alternate = document.getElementById('alternate');
+  var boxes = Array.prototype.slice.call(alternate.querySelectorAll('input'));
+  var button = document.getElementById('btnSubmit');
+  // Per dag: tijden voor 6-8, 9-11 en 12-14 jaar. Zonder tijden = in overleg.
+  var days = [
+    ['Dinsdag', '15.45–16.30', '16.45–17.30', '17.45–18.30'],
+    ['Zaterdag', '11.00–11.45', '12.00–12.45', '13.00–13.45'],
+    ['Vrijdag'],
+    ['Maandag']
+  ];
+
+  function slot(day, group) {
+    return day[0] + (day[group + 1] ? ' ' + day[group + 1] : ' (tijd in overleg)');
   }
-  first.add(new Option('Geen van deze momenten, graag overleggen', 'Ander moment in overleg'));
-}
-age.addEventListener('change', updateSchedule);
-first.addEventListener('change', () => {
-  for (const checkbox of alternatives.querySelectorAll('input')) {
-    checkbox.disabled = checkbox.value === first.value;
-    if (checkbox.disabled) checkbox.checked = false;
+
+  function syncAlternatives() {
+    boxes.forEach(function(box){
+      box.disabled = box.value === first.value;
+      if (box.disabled) box.checked = false;
+    });
   }
-});
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const values = key => String(data.get(key) || '').trim();
-  const groupStart = 6 + 3 * Math.floor((Number(values('age')) - 6) / 3);
-  const message = [
-    'Aanmelding jeugdlessen Fit Up', '',
-    'Voornaam kind: ' + values('child'),
-    'Leeftijd: ' + values('age') + ' jaar (groep ' + groupStart + ' t/m ' + (groupStart + 2) + ')',
-    'Sport: ' + values('sport'),
-    'Ervaring: ' + values('experience'),
-    'Eerste keuze: ' + values('first'),
-    'Andere momenten: ' + (data.getAll('alternative').join(', ') || 'Geen opgegeven'),
-    'Aanmelding: ' + values('intent'),
-    'Beschikbaar vanaf: ' + values('start'), '',
-    'Ouder/verzorger: ' + values('parent'),
-    'Mobiel: ' + values('phone'),
-    'E-mail: ' + values('email'),
-    'Fit Up mag contact opnemen over deze aanmelding.'
-  ].join('\n');
-  const byEmail = event.submitter?.value === 'email';
-  status.textContent = byEmail
-    ? 'Verzend het klaargezette bericht vanuit je mailprogramma om je aanmelding af te ronden.'
-    : 'Verzend het klaargezette bericht in WhatsApp om je aanmelding af te ronden.';
-  status.hidden = false;
-  location.href = byEmail
-    ? 'mailto:patrick@fitupleiderdorp.nl?subject=Aanmelding%20jeugdlessen%20Fit%20Up&body=' + encodeURIComponent(message)
-    : 'https://wa.me/31648776322?text=' + encodeURIComponent(message);
-});
-updateSchedule();
-form.hidden = false;
+
+  function updateSchedule() {
+    var hasAge = age.value !== '';
+    var group = Math.floor((Number(age.value) - 6) / 3);
+    first.options.length = 0;
+    first.add(new Option(hasAge ? 'Kies je eerste voorkeur' : 'Kies eerst de leeftijd', ''));
+    first.disabled = !hasAge;
+    alternate.hidden = !hasAge;
+    boxes.forEach(function(box){ box.checked = false; box.disabled = false; });
+    if (!hasAge) return;
+    days.forEach(function(day, i){
+      var text = slot(day, group);
+      first.add(new Option(text, text));
+      boxes[i].value = text;
+      boxes[i].nextElementSibling.textContent = text;
+    });
+    first.add(new Option('Geen van deze, graag overleggen', 'Ander moment in overleg'));
+  }
+
+  age.addEventListener('change', updateSchedule);
+  first.addEventListener('change', syncAlternatives);
+  form.addEventListener('submit', function(){
+    var data = new FormData(form);
+    document.getElementById('f-subject').value = 'Jeugdaanmelding: ' + data.get('kind_leeftijd') + ' jaar | ' +
+      data.get('sport') + ' | ' + data.get('eerste_keuze') + ' | ' + data.get('aanmelding');
+    button.disabled = true;
+    button.textContent = 'Versturen...';
+  });
+  window.addEventListener('pageshow', function(){
+    button.disabled = false;
+    button.textContent = 'Aanmelding versturen';
+  });
+  updateSchedule();
+})();
 </script>
 </body>
 </html>
