@@ -975,7 +975,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       <div>
         <p class="aud2-kicker">Herken jij dit?</p>
         <h2 id="audience-heading"><span><i>Niet jouw</i></span><span><i>wilskracht.</i></span><span><i>Het plan.</i></span></h2>
-        <p class="aud2-lead">De meeste mensen gaan niet vooruit door een gebrek aan discipline, maar door een aanpak die niet bij ze past. Check in tien seconden of dit jouw club is.</p>
+        <p class="aud2-lead">De meeste mensen gaan niet vooruit door een gebrek aan discipline, maar door een aanpak die niet bij ze past.</p>
       </div>
       <div class="aud2-photo">
         <img src="assets/images/why-coach-klant.webp" alt="Coach Patrick begeleidt een klant tijdens het bankdrukken bij Fit Up Leiderdorp" width="788" height="985" decoding="async">
@@ -1012,179 +1012,6 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   })();
   </script>
 </section>
-
-<section class="aud3" aria-label="Is dit jouw club?">
-  <style>
-    .aud3{background:var(--color-black);color:var(--color-text-light);text-align:left;position:relative}
-    .aud3 p,.aud3 li{text-align:left}
-    .aud3-pin{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center}
-    /* beeldlaag: tall panel rechts (desktop), full-bleed (mobiel) */
-    .aud3-photos{position:absolute;top:0;bottom:0;right:0;width:52%;overflow:hidden;background:var(--color-black)}
-    .aud3-ph{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1)}
-    .aud3-ph img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;transform:scale(1.18) translate3d(0,calc(var(--py,0)*-30px),0);transition:transform 2.2s cubic-bezier(.16,1,.3,1);will-change:transform}
-    .aud3-ph.show{clip-path:inset(0)}
-    .aud3-ph.show img{transform:scale(1) translate3d(0,calc(var(--py,0)*-30px),0)}
-    .aud3-photos::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--color-black) 0%,rgba(8,10,9,.55) 22%,rgba(8,10,9,0) 55%),linear-gradient(180deg,rgba(8,10,9,.5) 0%,rgba(8,10,9,0) 24%,rgba(8,10,9,0) 70%,rgba(8,10,9,.7) 100%)}
-    .aud3-num{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(8px,2vw,28px);z-index:3;font-family:var(--fd);font-weight:800;font-size:clamp(120px,19vw,320px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--color-lime);letter-spacing:-2px;pointer-events:none;overflow:hidden}
-    .aud3-num span{display:block;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s;transform:translateY(0)}
-    .aud3-num span.out{transform:translateY(-105%);opacity:0}
-    .aud3-num span.in{transform:translateY(105%);opacity:0}
-    .aud3-text{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:clamp(88px,10vw,120px) 40px clamp(48px,6vw,80px);pointer-events:none}
-    .aud3-kick{font-size:16px;color:var(--color-text-secondary-dark);margin:0 0 clamp(18px,3vw,34px);display:flex;align-items:center;gap:14px}
-    .aud3-kick::before{content:"";width:40px;height:1px;background:var(--color-lime)}
-    .aud3-stage{display:grid;max-width:74%}
-    .aud3-s{grid-area:1/1;margin:0;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:clamp(44px,7.4vw,128px);line-height:.88;letter-spacing:-.5px;color:var(--color-text-light);text-shadow:0 2px 40px rgba(8,10,9,.55)}
-    .aud3-s .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-    .aud3-s .w>i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
-    .aud3-s.on .w>i{transform:none;transition-delay:calc(var(--i)*55ms + .4s)}
-    .aud3-s.past .w>i{transform:translateY(-110%);transition-duration:.5s;transition-delay:calc(var(--i)*20ms)}
-    .aud3-s b{color:var(--color-lime);font-weight:800}
-    .aud3-bar{display:flex;gap:6px;width:clamp(140px,18vw,220px);margin-top:clamp(28px,4vw,52px)}
-    .aud3-bar i{flex:1;height:3px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
-    .aud3-bar i::after{content:"";position:absolute;inset:0;background:var(--color-lime);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}
-    .aud3-bar i.done::after{transform:scaleX(1)}
-    .aud3.live .aud3-track{height:calc(100svh*6.6)}
-    .aud3-photos{transition:filter 1.4s ease}
-    .aud3.neg .aud3-photos{filter:grayscale(1) brightness(.38)}
-    .aud3.neg .aud3-num{opacity:0}
-    .aud3-num{transition:opacity .6s}
-    .aud3-kick{transition:opacity .35s}
-    .aud3-kick.swap{opacity:0}
-    .aud3-ghost .ln,.aud3-s .ln{margin:0}
-    .aud3-ghost .ln{font-size:clamp(34px,5.6vw,92px);line-height:.98;color:transparent;-webkit-text-stroke:1.5px rgba(244,245,241,.7);text-shadow:none;margin-bottom:.12em}
-    .aud3-cta{margin-top:clamp(20px,3vw,36px);display:inline-flex;pointer-events:auto;font-size:16px}
-    /* knop alleen tonen op de slotstap; anders ligt hij over de andere stellingen heen */
-    .aud3.live .aud3-s .aud3-cta{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1),visibility 0s .5s}
-    .aud3.live .aud3-s.on .aud3-cta{opacity:1;visibility:visible;transform:none;transition-delay:.45s,.45s,0s}
-    .aud3.live .aud3-pin{position:sticky;top:0;height:100svh;min-height:0}
-    .aud3:not(.live) .aud3-photos,.aud3:not(.live) .aud3-num,.aud3:not(.live) .aud3-bar{display:none}
-    .aud3:not(.live) .aud3-s{grid-area:auto;margin:0;font-size:clamp(30px,7.5vw,56px)}
-    .aud3:not(.live) .aud3-s .w{overflow:visible}
-    .aud3:not(.live) .aud3-s .w>i{transform:none}
-    .aud3:not(.live) .aud3-stage{display:block;max-width:none;counter-reset:s}
-    /* lichte variant (smartphone/tablet/reduced motion): gewone lijst, geen sticky scroll, alleen opacity/transform */
-    .aud3:not(.live) .aud3-text{padding:clamp(64px,9vw,112px) 20px clamp(40px,6vw,72px)}
-    .aud3:not(.live) .aud3-s{padding:22px 0;border-top:1px solid rgba(255,255,255,.1);text-shadow:none}
-    .aud3:not(.live) .aud3-s:not([data-kick]){counter-increment:s}
-    .aud3:not(.live) .aud3-s:not([data-kick])::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--fb);font-size:16px;font-weight:600;letter-spacing:.08em;color:var(--color-lime);margin-bottom:10px}
-    .aud3:not(.live) .aud3-s[data-kick]::before{content:attr(data-kick);display:block;font-family:var(--fb);font-size:16px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-text-secondary-dark);margin-bottom:12px}
-    .aud3.rv .aud3-s{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)}
-    .aud3.rv .aud3-s.vis{opacity:1;transform:none}
-    .aud3-no{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,112px) 40px clamp(72px,10vw,140px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);align-items:start;border-top:1px solid rgba(255,255,255,.1)}
-    .aud3-no>p{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.25;font-weight:500;color:var(--color-text-light)}
-    .aud3-no ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-    .aud3-no li{padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:18px;line-height:1.5;color:var(--color-text-secondary-dark)}
-    @media(max-width:860px){
-      .aud3-photos{width:100%}
-      .aud3-photos::after{background:linear-gradient(180deg,rgba(8,10,9,.55) 0%,rgba(8,10,9,.1) 25%,rgba(8,10,9,.55) 55%,rgba(8,10,9,.94) 100%)}
-      .aud3-pin{align-items:flex-end}
-      .aud3-text{padding:0 20px 36px}
-      .aud3-stage{max-width:none}
-      .aud3-s{font-size:clamp(40px,11.5vw,72px)}
-      .aud3-num{top:84px;bottom:auto;right:16px;font-size:clamp(96px,28vw,160px)}
-      .aud3-no{grid-template-columns:1fr;padding-left:20px;padding-right:20px}
-      .aud3-no ul{grid-template-columns:1fr;gap:0}
-      .aud3-no li{padding:16px 0}
-    }
-    @media(prefers-reduced-motion:reduce){.aud3-ph,.aud3-ph img,.aud3-s .w>i,.aud3-num span{transition:none!important}}
-  </style>
-  <div class="aud3-track" id="aud3-track">
-    <div class="aud3-pin">
-      <div class="aud3-photos" aria-hidden="true">
-        <figure class="aud3-ph show"><img src="assets/images/ad-gym-overzicht.webp" alt="" width="1200" height="2133" loading="lazy" decoding="async" style="object-position:40% 55%"></figure>
-      </div>
-      <div class="aud3-num" aria-hidden="true"><span id="aud3-n">01</span></div>
-      <div class="aud3-text">
-        <p class="aud3-kick" id="aud3-kick">Dit is jouw club als je&hellip;</p>
-        <div class="aud3-stage">
-          <p class="aud3-s">al jaren traint <b>zonder plan</b></p>
-          <p class="aud3-s">voeding nooit <b>onderdeel</b> van je aanpak was</p>
-          <p class="aud3-s">wilt dat je coach <b>jou</b> én je doel kent</p>
-          <p class="aud3-s">het liefst op <b>je eigen moment</b> traint</p>
-          <p class="aud3-s">net begint, of <b>weer instapt</b></p>
-          <div class="aud3-s aud3-ghost" data-kick="Waarschijnlijk niet je plek als je&hellip;">
-            <p class="ln">puur de laagste prijs zoekt</p>
-            <p class="ln">een grote, drukke gym wilt</p>
-            <p class="ln">volledig anoniem wilt trainen</p>
-          </div>
-          <div class="aud3-s" data-kick="Dus&hellip;">
-            <p class="ln">Herken je <b>jezelf?</b></p>
-            <a href="#fitcheck" class="btn-accent aud3-cta">Doe de Fitcheck <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </div>
-        <div class="aud3-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-    </div>
-  </div>
-  <script>
-  (function(){
-    var s = document.querySelector('.aud3'); if(!s) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    /* smartphone/tablet: geen sticky scroll-animatie, alleen een lichte onthulling per stelling */
-    if(window.matchMedia('(max-width: 860px), (pointer: coarse)').matches){
-      if(!('IntersectionObserver' in window)) return;
-      s.classList.add('rv');
-      var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
-      }, {rootMargin:'0px 0px -12% 0px'});
-      [].slice.call(s.querySelectorAll('.aud3-s')).forEach(function(el){ io.observe(el); });
-      return;
-    }
-    var track = document.getElementById('aud3-track');
-    var stmts = [].slice.call(s.querySelectorAll('.aud3-s'));
-    var phs = [].slice.call(s.querySelectorAll('.aud3-ph'));
-    var bars = [].slice.call(s.querySelectorAll('.aud3-bar i'));
-    var numEl = document.getElementById('aud3-n');
-    var N = stmts.length, cur = -1, t = false, kickEl = document.getElementById('aud3-kick'), kickDefault = kickEl.textContent;
-    /* woorden in maskers voor de woord-voor-woord onthulling */
-    stmts.forEach(function(p){
-      var i = 0;
-      (function walk(node, bold){
-        [].slice.call(node.childNodes).forEach(function(c){
-          if(c.nodeType === 3){
-            var frag = document.createDocumentFragment();
-            c.textContent.split(/(\s+)/).forEach(function(tok){
-              if(!tok) return;
-              if(/^\s+$/.test(tok)){ frag.appendChild(document.createTextNode(' ')); return; }
-              var w = document.createElement('span'); w.className = 'w';
-              var inner = document.createElement('i'); inner.style.setProperty('--i', i++); inner.textContent = tok;
-              w.appendChild(inner); frag.appendChild(w);
-            });
-            c.parentNode.replaceChild(frag, c);
-          } else if(c.nodeType === 1 && !c.classList.contains('aud3-cta')){ walk(c); }
-        });
-      })(p);
-    });
-    s.classList.add('live');
-    function set(step){
-      if(step === cur) return;
-      var dir = step > cur ? 1 : -1; cur = step;
-      stmts.forEach(function(el,i){ el.classList.toggle('on', i === step); el.classList.toggle('past', i < step); });
-      phs.forEach(function(c,i){ c.classList.toggle('show', i <= step); });
-      s.classList.toggle('neg', step >= 5);
-      var kt = stmts[step].getAttribute('data-kick') || kickDefault;
-      if(kickEl.textContent !== kt){ kickEl.classList.add('swap'); setTimeout(function(){ kickEl.textContent = kt; kickEl.classList.remove('swap'); }, 350); }
-      bars.forEach(function(b,i){ b.classList.toggle('done', i <= step); });
-      if(step < 5){ numEl.className = dir > 0 ? 'out' : 'in';
-      setTimeout(function(){ numEl.textContent = '0' + (step + 1); numEl.className = dir > 0 ? 'in' : 'out'; void numEl.offsetWidth; numEl.className = ''; }, 260); }
-    }
-    function upd(){
-      t = false;
-      var r = track.getBoundingClientRect();
-      var span = Math.max(r.height - window.innerHeight, 1);
-      var p = Math.min(Math.max(-r.top / span, 0), .9999);
-      var raw = p * N;
-      set(Math.min(N - 1, Math.floor(raw)));
-      s.style.setProperty('--py', ((raw % 1) - .5).toFixed(3));
-    }
-    function req(){ if(!t){ t = true; requestAnimationFrame(upd); } }
-    window.addEventListener('scroll', req, {passive:true});
-    window.addEventListener('resize', req, {passive:true});
-    set(0); upd();
-  })();
-  </script>
-</section>
-
 
 <style>
 .fitcheck{background:var(--off);position:relative}
@@ -1486,8 +1313,6 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .today-item{background:var(--color-graphite);border:1px solid var(--border-dark);border-radius:var(--radius-card);padding:14px 16px}
     .today-time{display:block;font-family:var(--fd);font-weight:800;font-size:26px;line-height:1;color:var(--color-lime)}
     .today-name{display:block;margin-top:6px;font-size:16px;line-height:1.3;color:var(--color-text-light)}
-    /* "Is dit jouw club?" (aud3) scrollt niet prettig op smartphone: daar weg; de Fitcheck eronder dekt hetzelfde af */
-    @media(max-width:860px){.aud3{display:none}}
     .svc2-row{height:auto;align-items:stretch}
     .svc2-card,.svc2-row:hover .svc2-card,.svc2-row .svc2-card:hover{flex:1 1 0;min-height:clamp(420px,52vw,560px)}
     .svc2-cover{position:absolute;inset:0;z-index:0}
