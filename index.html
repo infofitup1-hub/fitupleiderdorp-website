@@ -1252,7 +1252,12 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       .svc2-head p{display:none}
       .svc2 .svc2-row{gap:10px}
       .svc2 .svc2-row .svc2-card{min-height:0}
-      .svc2 .svc2-in{position:relative;inset:auto;min-height:208px;gap:16px;padding:18px 18px 8px}
+      .svc2 .svc2-in{position:relative;inset:auto;min-height:max(240px,60vw);gap:16px;padding:18px 18px 8px}
+      /* Uitsnede per foto zodat hoofden tussen label en titel vallen */
+      .svc2 .svc2-tag{align-self:flex-end}
+      .svc2 .svc2-card:nth-child(1) img{object-position:35% 45%!important}
+      .svc2 .svc2-card:nth-child(2) img{object-position:55% 46%!important}
+      .svc2 .svc2-card:nth-child(3) img{object-position:50% 73%!important}
       .svc2 .svc2-name{font-size:28px;margin:0}
       .svc2 .svc2-det{margin-top:10px}
       .svc2 .svc2-det summary{min-height:44px;padding:8px 0 4px}
@@ -2070,6 +2075,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .rwall .frame-card{flex:none;width:100%;max-width:none;margin-top:0}
   .rwall .frame-photo,.rwall .frame-photo--wide{aspect-ratio:4/3}
   .rwall .frame-photo img{object-position:50% 25%}
+  .rwall .frame-card.is-extra .frame-photo{aspect-ratio:1/1}
   .rwall .frame-photo picture{display:block;width:100%;height:100%}
   .rwall .frame-card{border-radius:var(--radius-card)}
   .rwall .frame-badge{left:12px;bottom:12px;font-size:26px;padding:8px 13px}
