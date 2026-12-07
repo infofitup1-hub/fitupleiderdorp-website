@@ -1245,6 +1245,22 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       .svc2-card::after{transform:scaleX(1)}
     }
     @media(prefers-reduced-motion:reduce){.svc2-card,.svc2-card img,.svc2-more{transition:none}}
+    /* Mobiel compact: lage fotobanen, omschrijving pas zichtbaar na "meer info" */
+    @media(max-width:767px){
+      .svc2{padding:56px 0}
+      .svc2-head{margin-bottom:28px}
+      .svc2-head p{display:none}
+      .svc2 .svc2-row{gap:10px}
+      .svc2 .svc2-row .svc2-card{min-height:0}
+      .svc2 .svc2-in{position:relative;inset:auto;min-height:208px;gap:16px;padding:18px 18px 8px}
+      .svc2 .svc2-name{font-size:28px;margin:0}
+      .svc2 .svc2-det{margin-top:10px}
+      .svc2 .svc2-det summary{min-height:44px;padding:8px 0 4px}
+      .svc2 .svc2-card:not(:has(details[open])) .svc2-in>div>.svc2-desc{display:none}
+      .svc2 .svc2-in>div>.svc2-desc{margin:10px 0 0}
+      .svc2 .svc2-det[open]{padding-bottom:10px}
+      .svc2 .svc2-card:has(details[open])::before{background:rgba(8,10,9,.8)}
+    }
   </style>
   <div class="container">
     <div class="svc2-head">
