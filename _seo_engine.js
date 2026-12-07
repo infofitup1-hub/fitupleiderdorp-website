@@ -80,7 +80,6 @@ const FOOTER=`<footer>
     </div>
     <div class="f-bottom">
       <p>© 2020–2026 Fit Up Leiderdorp · KvK 60617268 · BTW NL178744876B01</p>
-      <p>Sportschool Leiderdorp · 24/7 Fitness Leiderdorp · Personal Trainer Leiderdorp</p>
     </div>
   </div>
 </footer>`;
