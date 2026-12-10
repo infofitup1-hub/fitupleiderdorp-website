@@ -68,3 +68,8 @@
   .tc-amount .num{font-size:52px}
   .tc-features li{font-size:16px}
 }
+
+.tc-trainers{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+.tc-trainer{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;line-height:1.2;color:var(--color-text-dark,#121512)}
+.tc-trainer img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;background:var(--color-graphite,#191D1A)}
+.tc-trainer small{display:block;font-size:14px;font-weight:500;color:var(--color-text-muted-light,#606660)}
