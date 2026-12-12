@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jeugd boksen en kickboksen | Fit Up Leiderdorp</title>
-<meta name="description" content="Meld je kind aan voor jeugd boksen of kickboksen bij Fit Up Leiderdorp en geef je voorkeursles door.">
+<title>Jeugd judo, boksen en kickboksen | Fit Up Leiderdorp</title>
+<meta name="description" content="Meld je kind aan voor jeugd judo, boksen of kickboksen bij Fit Up Leiderdorp en geef je voorkeursles door.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://fitupleiderdorp.nl/jeugd-aanmelden/">
-<meta property="og:title" content="Meld je kind aan voor boksen of kickboksen">
+<meta property="og:title" content="Meld je kind aan voor judo, boksen of kickboksen">
 <meta property="og:description" content="Voor kinderen van 6 tot en met 14 jaar bij Fit Up Leiderdorp.">
 <meta property="og:image" content="https://fitupleiderdorp.nl/assets/images/logo-mark-on-dark.png">
 <meta property="og:locale" content="nl_NL">
@@ -72,7 +72,7 @@
   <div class="container">
     <a class="intake-brand" href="/">FIT<span>UP</span></a>
     <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Jeugdlessen · 6 t/m 14 jaar</div>
-    <h1>Boksen en kickboksen</h1>
+    <h1>Judo, boksen en kickboksen</h1>
     <p class="intake-top-sub">Geef je voorkeuren door, dan plannen we de eerste groepen. Fit Up bevestigt de plek, startdatum en eventuele kosten persoonlijk.</p>
   </div>
 </header>
@@ -132,9 +132,10 @@
             <div class="field">
               <span class="field-label" id="sport-label">Voorkeur</span>
               <div class="choice-grid" role="radiogroup" aria-labelledby="sport-label">
-                <label class="choice-card"><input type="radio" name="sport" value="Boksen" required><span>Boksen</span></label>
+                <label class="choice-card"><input type="radio" name="sport" value="Judo" required><span>Judo</span></label>
+                <label class="choice-card"><input type="radio" name="sport" value="Boksen"><span>Boksen</span></label>
                 <label class="choice-card"><input type="radio" name="sport" value="Kickboksen"><span>Kickboksen</span></label>
-                <label class="choice-card"><input type="radio" name="sport" value="Beide"><span>Beide zijn goed</span></label>
+                <label class="choice-card"><input type="radio" name="sport" value="Beide"><span>Boksen en kickboksen zijn allebei goed</span></label>
               </div>
             </div>
             <div class="field">
@@ -215,8 +216,13 @@
   var alternate = document.getElementById('alternate');
   var boxes = Array.prototype.slice.call(alternate.querySelectorAll('input'));
   var button = document.getElementById('btnSubmit');
+  var timeNote = document.getElementById('time-note');
   // Per dag: tijden voor 6-8, 9-11 en 12-14 jaar. Zonder tijden = in overleg.
-  var days = [
+  var judoDays = [
+    ['Woensdag', 'vanaf ca. 14.00', 'vanaf ca. 14.00', 'vanaf ca. 14.00'],
+    ['Donderdag', 'vanaf ca. 15.30', 'vanaf ca. 15.30', 'vanaf ca. 15.30']
+  ];
+  var boxingDays = [
     ['Dinsdag', '15.45–16.30', '16.45–17.30', '17.45–18.30'],
     ['Zaterdag', '11.00–11.45', '12.00–12.45', '13.00–13.45'],
     ['Vrijdag'],
@@ -229,7 +235,7 @@
 
   function syncAlternatives() {
     boxes.forEach(function(box){
-      box.disabled = box.value === first.value;
+      box.disabled = box.parentNode.hidden || box.value === first.value;
       if (box.disabled) box.checked = false;
     });
   }
@@ -237,11 +243,18 @@
   function updateSchedule() {
     var hasAge = age.value !== '';
     var group = Math.floor((Number(age.value) - 6) / 3);
+    var isJudo = form.elements.sport.value === 'Judo';
+    var days = isJudo ? judoDays : boxingDays;
+    timeNote.textContent = isJudo ? 'De tijden zijn voorlopig. De exacte tijd hangt af van de groepsgrootte.' : 'De tijden zijn voorlopig. Maandag en vrijdag zijn in overleg.';
     first.options.length = 0;
     first.add(new Option(hasAge ? 'Kies je eerste voorkeur' : 'Kies eerst de leeftijd', ''));
     first.disabled = !hasAge;
     alternate.hidden = !hasAge;
-    boxes.forEach(function(box){ box.checked = false; box.disabled = false; });
+    boxes.forEach(function(box, i){
+      box.checked = false;
+      box.disabled = i >= days.length;
+      box.parentNode.hidden = i >= days.length;
+    });
     if (!hasAge) return;
     days.forEach(function(day, i){
       var text = slot(day, group);
@@ -253,6 +266,9 @@
   }
 
   age.addEventListener('change', updateSchedule);
+  Array.prototype.forEach.call(form.elements.sport, function(radio){
+    radio.addEventListener('change', updateSchedule);
+  });
   first.addEventListener('change', syncAlternatives);
   form.addEventListener('submit', function(){
     var data = new FormData(form);
