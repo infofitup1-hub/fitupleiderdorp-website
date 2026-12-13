@@ -68,8 +68,8 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .youth-choice a:hover { background: #9EDB20; }
   .youth p a { color: #F4F5F1; }
   .youth-trainers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 44px; }
-  .youth-trainer { display: flex; gap: 14px; align-items: center; background: #191D1A; border-radius: 10px; padding: 14px; }
-  .youth-trainer img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
+  .youth-trainer { display: flex; gap: 18px; align-items: center; background: #191D1A; border-radius: 10px; padding: 16px; }
+  .youth-trainer img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
   .youth-trainer-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 19px; text-transform: uppercase; color: #F4F5F1; letter-spacing: .5px; }
   .youth-trainer-role { font-size: 13px; color: #B7F229; font-weight: 600; margin-top: 2px; }
   .youth-trainer-org { font-size: 12.5px; color: #A7ADA8; margin-top: 2px; }
@@ -86,7 +86,11 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .roster-block.hidden { display: none; }
   .roster-time { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .3px; }
   .roster-sport { font-size: 12.5px; font-weight: 700; letter-spacing: .3px; }
-  .roster-trainer { font-size: 11.5px; opacity: .8; }
+  .roster-trainer { font-size: 11.5px; opacity: .8; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .roster-avatars { display: inline-flex; }
+  .roster-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; object-position: center top; border: 1.5px solid rgba(0,0,0,.25); flex-shrink: 0; }
+  .roster-combined .roster-avatar, .roster-judo .roster-avatar { border-color: rgba(255,255,255,.3); }
+  .roster-avatars .roster-avatar + .roster-avatar { margin-left: -7px; }
   .roster-boksen { background: #B7F229; color: #121512; }
   .roster-kickboksen { background: #C8302A; color: #F4F5F1; }
   .roster-judo { background: #F4F5F1; color: #121512; }
@@ -212,15 +216,15 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     <div class="roster-grid" id="roster-grid">
       <div class="roster-day">
         <h3>Maandag</h3>
-        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">15.30 - 16.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
-        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">16.30 - 17.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
-        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">17.30 - 18.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">15.30 - 16.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer"><span class="roster-avatars"><img class="roster-avatar" src="../assets/images/instructeur-jemal.jpg" alt="Jemal"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi"></span>Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">16.30 - 17.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer"><span class="roster-avatars"><img class="roster-avatar" src="../assets/images/instructeur-jemal.jpg" alt="Jemal"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi"></span>Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">17.30 - 18.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer"><span class="roster-avatars"><img class="roster-avatar" src="../assets/images/instructeur-jemal.jpg" alt="Jemal"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi"></span>Jemal &amp; Bibi</span></div>
       </div>
       <div class="roster-day">
         <h3>Dinsdag</h3>
-        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">15.30 - 16.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
-        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">16.30 - 17.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
-        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">17.30 - 18.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">15.30 - 16.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer"><span class="roster-avatars"><img class="roster-avatar" src="../assets/images/instructeur-jemal.jpg" alt="Jemal"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi"></span>Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">16.30 - 17.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer"><span class="roster-avatars"><img class="roster-avatar" src="../assets/images/instructeur-jemal.jpg" alt="Jemal"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi"></span>Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">17.30 - 18.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer"><span class="roster-avatars"><img class="roster-avatar" src="../assets/images/instructeur-jemal.jpg" alt="Jemal"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi"></span>Jemal &amp; Bibi</span></div>
       </div>
       <div class="roster-day">
         <h3>Woensdag</h3>
@@ -230,11 +234,11 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
         <h3>Donderdag</h3>
         <div class="roster-block roster-judo" data-sport="judo"><span class="roster-time">16.00 - 20.00</span><span class="roster-sport">Judo-ruimte gereserveerd</span><span class="roster-trainer">Joni</span></div>
         <div class="roster-block roster-judo" data-sport="judo"><span class="roster-time">17.30 - 18.25</span><span class="roster-sport">Judo</span><span class="roster-trainer">Joni</span></div>
-        <div class="roster-block roster-boksen" data-sport="boksen"><span class="roster-time">17.30 - 18.25</span><span class="roster-sport">Boksen · andere zaal</span><span class="roster-trainer">Bibi</span></div>
+        <div class="roster-block roster-boksen" data-sport="boksen"><span class="roster-time">17.30 - 18.25</span><span class="roster-sport">Boksen · andere zaal</span><span class="roster-trainer"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi">Bibi</span></div>
       </div>
       <div class="roster-day">
         <h3>Vrijdag</h3>
-        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">Na schooltijd</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">Na schooltijd</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer"><span class="roster-avatars"><img class="roster-avatar" src="../assets/images/instructeur-jemal.jpg" alt="Jemal"><img class="roster-avatar" src="../assets/images/instructeur-bibi.jpg" alt="Bibi"></span>Jemal &amp; Bibi</span></div>
         <p class="roster-note">Exacte lestijden volgen.</p>
       </div>
     </div>
