@@ -67,11 +67,18 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .youth-choice a { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 6px; background: #B7F229; color: #121512; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; text-transform: uppercase; text-decoration: none; }
   .youth-choice a:hover { background: #9EDB20; }
   .youth p a { color: #F4F5F1; }
+  .youth-trainers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 44px; }
+  .youth-trainer { display: flex; gap: 14px; align-items: center; background: #191D1A; border-radius: 10px; padding: 14px; }
+  .youth-trainer img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
+  .youth-trainer-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 19px; text-transform: uppercase; color: #F4F5F1; letter-spacing: .5px; }
+  .youth-trainer-role { font-size: 13px; color: #B7F229; font-weight: 600; margin-top: 2px; }
+  .youth-trainer-org { font-size: 12.5px; color: #A7ADA8; margin-top: 2px; }
   @media (max-width: 640px) {
     .youth-tiles { gap: 6px; }
     .youth-tiles figcaption { padding: 8px 4px; font-size: 16px; text-align: center; }
     .youth-facts { flex-direction: column; }
     .youth-choice { grid-template-columns: 1fr; }
+    .youth-trainers { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -131,14 +138,33 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   <div class="youth-tiles"><figure><img src="../assets/images/jeugd-judo.webp" alt="Judo voor de jeugd bij Fit Up Leiderdorp" width="600" height="636" decoding="async"><figcaption>Judo</figcaption></figure><figure><img src="../assets/images/jeugd-kickboksen.webp" alt="Kickboksen voor de jeugd bij Fit Up Leiderdorp" width="600" height="636" decoding="async"><figcaption>Kickboksen</figcaption></figure><figure><img src="../assets/images/jeugd-boksen.webp" alt="Boksen voor de jeugd bij Fit Up Leiderdorp" width="600" height="636" decoding="async"><figcaption>Boksen</figcaption></figure></div>
   <ul class="youth-facts"><li>Alle lessen na schooltijd</li><li>Voor de jeugd</li><li>Weversbaan 9, Leiderdorp</li></ul>
   <div class="youth-status">
-    <p><strong>Judo:</strong> hier zijn we druk mee bezig. Meer volgt.</p>
-    <p><strong>Kickboksen en boksen:</strong> we zijn in gesprek met trainers, kijken naar het rooster en peilen of er genoeg animo is. Individuele trajecten zijn al mogelijk.</p>
+    <p><strong>Judo:</strong> deze lessen worden verzorgd door Joni van Jovani Sports (voorheen Van Houdt Leiderdorp). Hier zijn we druk mee bezig. Meer volgt.</p>
+    <p><strong>Kickboksen en boksen:</strong> deze lessen worden verzorgd door Jemal en Bibi van Sterk&amp;fit. We stemmen het rooster af en peilen of er genoeg animo is. Individuele trajecten zijn al mogelijk.</p>
     <p>Ons doel is om in het nieuwe jaar te kunnen starten.</p>
   </div>
+  <h2>De trainers</h2>
+  <div class="youth-trainers">
+    <div class="youth-trainer">
+      <img src="../assets/images/instructeur-jemal.jpg" alt="Jemal, trainer boksen en kickboksen bij Fit Up Leiderdorp">
+      <div>
+        <div class="youth-trainer-name">Jemal</div>
+        <div class="youth-trainer-role">Boksen &amp; kickboksen</div>
+        <div class="youth-trainer-org">Sterk &amp; Fit</div>
+      </div>
+    </div>
+    <div class="youth-trainer">
+      <img src="../assets/images/instructeur-bibi.jpg" alt="Bibi, trainer boksen en kickboksen bij Fit Up Leiderdorp">
+      <div>
+        <div class="youth-trainer-name">Bibi</div>
+        <div class="youth-trainer-role">Boksen &amp; kickboksen</div>
+        <div class="youth-trainer-org">Sterk &amp; Fit</div>
+      </div>
+    </div>
+  </div>
   <h2>Waar heeft jouw kind interesse in?</h2>
-  <p>Kies een sport en stuur ons via WhatsApp de leeftijd van je kind.</p>
-  <div class="youth-choice"><a href="https://wa.me/31648776322?text=Hi%20Fit%20Up%2C%20mijn%20kind%20heeft%20interesse%20in%20judo.%20Leeftijd%3A%20" target="_blank" rel="noopener">Judo</a><a href="https://wa.me/31648776322?text=Hi%20Fit%20Up%2C%20mijn%20kind%20heeft%20interesse%20in%20kickboksen.%20Leeftijd%3A%20" target="_blank" rel="noopener">Kickboksen</a><a href="https://wa.me/31648776322?text=Hi%20Fit%20Up%2C%20mijn%20kind%20heeft%20interesse%20in%20boksen.%20Leeftijd%3A%20" target="_blank" rel="noopener">Boksen</a></div>
-  <p>Liever mailen? <a href="mailto:patrick@fitupleiderdorp.nl?subject=Interesse%20jeugdsport">patrick@fitupleiderdorp.nl</a></p>
+  <p>Meld je kind alvast aan voor judo, boksen of kickboksen. We nemen contact met je op over het rooster en de mogelijkheden.</p>
+  <div class="youth-choice" style="grid-template-columns:1fr"><a href="/jeugd-aanmelden/">Meld je kind aan</a></div>
+  <p>Liever eerst iets vragen? Appen kan ook: <a href="https://wa.me/31648776322?text=Hi%20Fit%20Up%2C%20ik%20heb%20een%20vraag%20over%20de%20jeugdsport." target="_blank" rel="noopener">WhatsApp</a> of mail <a href="mailto:patrick@fitupleiderdorp.nl?subject=Interesse%20jeugdsport">patrick@fitupleiderdorp.nl</a></p>
 </div></main>
 
 <footer>
