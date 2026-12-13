@@ -73,6 +73,39 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .youth-trainer-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 19px; text-transform: uppercase; color: #F4F5F1; letter-spacing: .5px; }
   .youth-trainer-role { font-size: 13px; color: #B7F229; font-weight: 600; margin-top: 2px; }
   .youth-trainer-org { font-size: 12.5px; color: #A7ADA8; margin-top: 2px; }
+  .roster { margin: 8px 0 48px; }
+  .roster-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+  .roster-filter { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #A7ADA8; background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 9px 16px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+  .roster-filter:hover { color: #F4F5F1; border-color: rgba(255,255,255,.35); }
+  .roster-filter.active { color: #121512; background: #B7F229; border-color: #B7F229; }
+  .roster-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .roster-day h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #F4F5F1; margin: 0 0 10px; text-align: center; }
+  .roster-day { display: flex; flex-direction: column; gap: 8px; }
+  .roster-day.roster-day-empty { opacity: .3; }
+  .roster-block { border-radius: 8px; padding: 12px 10px; display: flex; flex-direction: column; gap: 3px; min-height: 76px; justify-content: center; text-align: center; }
+  .roster-block.hidden { display: none; }
+  .roster-time { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .3px; }
+  .roster-sport { font-size: 12.5px; font-weight: 700; letter-spacing: .3px; }
+  .roster-trainer { font-size: 11.5px; opacity: .8; }
+  .roster-boksen { background: #B7F229; color: #121512; }
+  .roster-kickboksen { background: #C8302A; color: #F4F5F1; }
+  .roster-judo { background: #F4F5F1; color: #121512; }
+  .roster-combined { background: #191D1A; color: #F4F5F1; border: 1px solid rgba(183,242,41,.25); }
+  .roster-note { font-size: 12px; color: #A7ADA8; text-align: center; margin: 0; }
+  .roster-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; margin: 22px 0 0; padding: 0; font-size: 13px; color: #A7ADA8; }
+  .roster-legend li { display: flex; align-items: center; gap: 7px; }
+  .roster-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .roster-dot-boksen { background: #B7F229; }
+  .roster-dot-kickboksen { background: #C8302A; }
+  .roster-dot-judo { background: #F4F5F1; }
+  .roster-dot-combined { background: #191D1A; border: 1px solid rgba(183,242,41,.4); }
+  .roster-important { margin: 28px 0 0; background: #191D1A; border-radius: 10px; padding: 18px 20px; font-size: 14.5px; line-height: 1.6; color: #A7ADA8; }
+  .roster-important strong { color: #F4F5F1; }
+  .roster-footnote { margin: 16px 0 0; font-size: 14px; color: #A7ADA8; max-width: 620px; }
+  @media (max-width: 900px) {
+    .roster-grid { grid-template-columns: 1fr; }
+    .roster-day.roster-day-empty { display: none; }
+  }
   @media (max-width: 640px) {
     .youth-tiles { gap: 6px; }
     .youth-tiles figcaption { padding: 8px 4px; font-size: 16px; text-align: center; }
@@ -163,10 +196,63 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       </div>
     </div>
   </div>
+
+  <section class="roster">
+    <p class="youth-label">Voorlopig lesrooster</p>
+    <h2>Lesrooster jeugd</h2>
+    <p>Boksen, kickboksen en judo na schooltijd. Rooster vanaf januari 2027.</p>
+
+    <div class="roster-filters" role="group" aria-label="Filter op sport">
+      <button type="button" class="roster-filter active" data-filter="all">Alles</button>
+      <button type="button" class="roster-filter" data-filter="boksen">Boksen</button>
+      <button type="button" class="roster-filter" data-filter="kickboksen">Kickboksen</button>
+      <button type="button" class="roster-filter" data-filter="judo">Judo</button>
+    </div>
+
+    <div class="roster-grid" id="roster-grid">
+      <div class="roster-day">
+        <h3>Maandag</h3>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">15.30 - 16.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">16.30 - 17.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">17.30 - 18.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+      </div>
+      <div class="roster-day">
+        <h3>Dinsdag</h3>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">15.30 - 16.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">16.30 - 17.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">17.30 - 18.20</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+      </div>
+      <div class="roster-day">
+        <h3>Woensdag</h3>
+        <div class="roster-block roster-judo" data-sport="judo"><span class="roster-time">13.00 - 17.00</span><span class="roster-sport">Judo</span><span class="roster-trainer">Joni</span></div>
+      </div>
+      <div class="roster-day">
+        <h3>Donderdag</h3>
+        <div class="roster-block roster-judo" data-sport="judo"><span class="roster-time">16.00 - 20.00</span><span class="roster-sport">Judo</span><span class="roster-trainer">Joni</span></div>
+      </div>
+      <div class="roster-day">
+        <h3>Vrijdag</h3>
+        <div class="roster-block roster-combined" data-sport="boksen kickboksen"><span class="roster-time">Na schooltijd</span><span class="roster-sport">Boksen / kickboksen</span><span class="roster-trainer">Jemal &amp; Bibi</span></div>
+        <p class="roster-note">Exacte lestijden volgen.</p>
+      </div>
+    </div>
+
+    <ul class="roster-legend">
+      <li><span class="roster-dot roster-dot-boksen"></span>Boksen</li>
+      <li><span class="roster-dot roster-dot-kickboksen"></span>Kickboksen</li>
+      <li><span class="roster-dot roster-dot-judo"></span>Judo</li>
+      <li><span class="roster-dot roster-dot-combined"></span>Nog gecombineerd</li>
+    </ul>
+
+    <div class="roster-important"><strong>Belangrijk:</strong> de trainingsblokken voor judo staan vast; de afzonderlijke judolessen binnen deze blokken worden nog ingevuld. De tijden voor boksen en kickboksen zijn voorlopig en de definitieve verdeling tussen beide wordt nog vastgesteld.</div>
+    <p class="roster-footnote">De definitieve leeftijdsgroepen, groepsindelingen en lestijden worden binnenkort bekendgemaakt.</p>
+  </section>
+
   <h2>Waar heeft jouw kind interesse in?</h2>
-  <p>Meld je kind alvast aan voor judo, boksen of kickboksen. We nemen contact met je op over het rooster en de mogelijkheden.</p>
+  <p>Je kunt jouw kind nu alvast aanmelden voor boksen, kickboksen of judo. Na aanmelding nemen we contact met je op over de mogelijkheden.</p>
   <div class="youth-choice" style="grid-template-columns:1fr"><a href="/jeugd-aanmelden/">Meld je kind aan</a></div>
   <p>Liever eerst iets vragen? Appen kan ook: <a href="https://wa.me/31648776322?text=Hi%20Fit%20Up%2C%20ik%20heb%20een%20vraag%20over%20de%20jeugdsport." target="_blank" rel="noopener">WhatsApp</a> of mail <a href="mailto:patrick@fitupleiderdorp.nl?subject=Interesse%20jeugdsport">patrick@fitupleiderdorp.nl</a></p>
+  <p class="roster-footnote">Alle aanmeldingen verlopen voorlopig centraal via de website van Fit Up Leiderdorp.</p>
 </div></main>
 
 <footer>
@@ -217,6 +303,28 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); } });
   }, {threshold:0.1, rootMargin:'0px 0px -32px 0px'});
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  (function(){
+    var filters = document.querySelectorAll('.roster-filter');
+    var days = document.querySelectorAll('#roster-grid .roster-day');
+    if(!filters.length || !days.length) return;
+    filters.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        filters.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var sport = btn.getAttribute('data-filter');
+        days.forEach(function(day){
+          var blocks = day.querySelectorAll('.roster-block');
+          var visible = 0;
+          blocks.forEach(function(block){
+            var match = sport === 'all' || (block.getAttribute('data-sport') || '').indexOf(sport) !== -1;
+            block.classList.toggle('hidden', !match);
+            if(match) visible++;
+          });
+          day.classList.toggle('roster-day-empty', visible === 0);
+        });
+      });
+    });
+  })();
   (function(){
     var t = document.getElementById('nav-toggle'), d = document.getElementById('nav-drawer');
     if(!t||!d) return;
