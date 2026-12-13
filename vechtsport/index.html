@@ -143,6 +143,9 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .class-meta-value{font-family:var(--fd);font-size:14px;font-weight:900;color:var(--ink)}
   .class-instructor{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-top:0}
   .class-instructor-photo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:9px;color:var(--ink-mute);text-align:center;line-height:1.2}
+  .class-instructor-photos{display:flex;flex-shrink:0}
+  .class-instructor-photos img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid var(--white);margin-left:-12px;background:var(--paper2)}
+  .class-instructor-photos img:first-child{margin-left:0}
   .class-instructor-label{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
   .class-instructor-name{font-family:var(--fd);font-size:14px;font-weight:800;color:var(--ink);text-transform:uppercase}
   .class-instructor-affil{font-size:11px;color:var(--ink-mute);font-weight:400}
@@ -452,7 +455,10 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
             <div class="class-meta-item"><span class="class-meta-label">Leeftijd &amp; lestijden</span><span class="class-meta-value" style="font-size:12px">Binnenkort bekend</span></div>
           </div>
           <div class="class-instructor">
-            <div class="class-instructor-photo">[PLACEHOLDER]<br>foto</div>
+            <div class="class-instructor-photos">
+              <img src="../assets/images/instructeur-jemal.jpg" alt="Jemal, trainer boksen bij Fit Up Leiderdorp" loading="lazy" decoding="async">
+              <img src="../assets/images/instructeur-bibi.jpg" alt="Bibi, trainer boksen bij Fit Up Leiderdorp" loading="lazy" decoding="async">
+            </div>
             <div>
               <div class="class-instructor-label">Trainers</div>
               <div class="class-instructor-name">Jemal &amp; Bibi</div>
@@ -484,7 +490,10 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
             <div class="class-meta-item"><span class="class-meta-label">Leeftijd &amp; lestijden</span><span class="class-meta-value" style="font-size:12px">Binnenkort bekend</span></div>
           </div>
           <div class="class-instructor">
-            <div class="class-instructor-photo">[PLACEHOLDER]<br>foto</div>
+            <div class="class-instructor-photos">
+              <img src="../assets/images/instructeur-jemal.jpg" alt="Jemal, trainer kickboksen bij Fit Up Leiderdorp" loading="lazy" decoding="async">
+              <img src="../assets/images/instructeur-bibi.jpg" alt="Bibi, trainer kickboksen bij Fit Up Leiderdorp" loading="lazy" decoding="async">
+            </div>
             <div>
               <div class="class-instructor-label">Trainers</div>
               <div class="class-instructor-name">Jemal &amp; Bibi</div>
@@ -605,7 +614,7 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
     </div>
     <div class="team-grid">
       <article class="team-card reveal">
-        <div class="team-photo team-photo--placeholder">[PLACEHOLDER]<br>foto volgt</div>
+        <div class="team-photo"><img src="../assets/images/instructeur-jemal.jpg" alt="Jemal, trainer boksen en kickboksen bij Fit Up Leiderdorp" loading="lazy" decoding="async"></div>
         <div class="team-body">
           <div class="team-name">Jemal</div>
           <div class="team-role">Boksen · Kickboksen · Personal Training</div>
@@ -614,7 +623,7 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
         </div>
       </article>
       <article class="team-card reveal d1">
-        <div class="team-photo team-photo--placeholder">[PLACEHOLDER]<br>foto volgt</div>
+        <div class="team-photo"><img src="../assets/images/instructeur-bibi.jpg" alt="Bibi, trainer boksen bij Fit Up Leiderdorp" loading="lazy" decoding="async"></div>
         <div class="team-body">
           <div class="team-name">Bibi</div>
           <div class="team-role">Boksen · Personal Training</div>
