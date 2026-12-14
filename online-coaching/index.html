@@ -191,30 +191,12 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   /* INTAKE FORM */
   .intake{background:var(--paper);padding:100px 0}
   .intake-card{max-width:720px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-2);padding:44px 40px}
-  .intake-form fieldset{border:0;padding:0;margin:0 0 30px}
-  .intake-form legend{font-family:var(--fd);font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent-ink);margin-bottom:16px;padding:0;width:100%}
-  .if-grid{display:grid;gap:16px}
-  .if-grid-2{grid-template-columns:1fr 1fr}
-  .if-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-  .if-field:last-child{margin-bottom:0}
-  .if-field label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-mute)}
-  .if-field input,.if-field select,.if-field textarea{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius-btn);padding:12px 14px;font-family:var(--fb);font-size:14px;color:var(--ink);transition:border-color .2s;width:100%}
-  .if-field input:focus,.if-field select:focus,.if-field textarea:focus{outline:none;border-color:var(--accent-ink)}
-  .if-field textarea{resize:vertical;min-height:72px}
-  .if-radio-group{display:flex;gap:20px;flex-wrap:wrap}
-  .if-radio{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--ink-soft);cursor:pointer}
-  .if-radio input{accent-color:var(--accent-ink);width:18px;height:18px;flex-shrink:0}
-  .if-price-hint{font-size:11.5px;color:var(--ink-mute);margin-top:10px;line-height:1.6}
-  .if-app-intro{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:16px}
-  .if-app-download{margin-top:18px}
-  .if-app-btn{display:inline-flex}
-  .if-app-note{font-size:12.5px;color:var(--ink-mute);margin-top:10px;line-height:1.6}
-  .if-app-reminder{font-size:12.5px;font-weight:700;color:var(--accent-ink);margin-top:8px;line-height:1.5}
-  .if-submit{width:100%;justify-content:center;border:0;cursor:pointer}
-  .if-submit:disabled{opacity:.6;cursor:not-allowed}
-  .if-success{margin-top:20px;padding:16px 18px;background:rgba(183,242,41,.14);border:1px solid rgba(74,89,0,.28);border-radius:var(--radius-btn);font-size:14px;color:var(--ink);line-height:1.6}
-  .if-error{margin-top:16px;padding:14px 16px;background:rgba(217,45,32,.08);border:1px solid rgba(217,45,32,.25);border-radius:var(--radius-btn);font-size:13px;color:#d92d20;line-height:1.6}
-  .if-error a{color:inherit;text-decoration:underline}
+  .intake-dana{max-width:480px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .intake-dana-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center top;margin-bottom:18px}
+  .intake-dana-name{font-family:var(--fd);font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--ink);margin:0 0 12px}
+  .intake-dana-text{font-size:16px;color:var(--ink-soft);line-height:1.7;margin:0 0 28px}
+  .intake-dana-link{margin:18px 0 0;font-size:16px}
+  .intake-dana-link a{color:var(--accent-ink);font-weight:700;text-decoration:underline}
 
   /* FOOTER */
   footer{background:var(--mid);border-top:1px solid var(--border-dark);padding:64px 0 32px}
@@ -241,7 +223,6 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .faq-grid{grid-template-columns:1fr}
     .voordelen-grid{grid-template-columns:1fr 1fr;gap:32px 24px;padding-top:32px}
     .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
-    .if-grid-2{grid-template-columns:1fr}
     .nav-links{display:none}
     .nav-links li:last-child{display:block}
   }
@@ -287,8 +268,6 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .faq-grid,.modes-grid{grid-template-columns:1fr!important}
 
     .intake-card{padding:24px 20px}
-    .if-radio-group{flex-direction:column;gap:2px}
-    .intake-form fieldset{margin-bottom:22px}
 
     /* section padding: class-level padding beats the generic `section` mobile rule, so list it explicitly */
     .voordelen,.modes,.coaches,.pricing,.intake{padding:48px 0}
@@ -677,14 +656,10 @@ footer{border-top-color:var(--border-dark)}
 .f-bottom{border-top-color:var(--border-dark)}
 .f-bottom p{font-size:14px;color:var(--color-text-secondary-dark)}
 /* DS2 tekstmaten en formulier (alleen CSS) */
-.ds2 .voordelen-card p,.ds2 .route-content p,.ds2 .mode-card p,.ds2 .coaches-note,.ds2 .rescase-lead,.ds2 .faq-a,.ds2 .if-app-intro,.ds2 .if-price-hint,.ds2 .if-app-note,.ds2 .if-app-reminder,.ds2 .rescase-flow,.ds2 .if-success,.ds2 .if-error{font-size:16px}
+.ds2 .voordelen-card p,.ds2 .route-content p,.ds2 .mode-card p,.ds2 .coaches-note,.ds2 .rescase-lead,.ds2 .faq-a,.ds2 .rescase-flow{font-size:16px}
 .ds2 p.reveal{font-size:16px!important}
-.ds2 .hero-feature-title,.ds2 .sec-label,.ds2 .mode-label,.ds2 .if-field label,.ds2 .rescase-tag,.ds2 .rescase-range{font-size:12px}
-.ds2 .if-field input,.ds2 .if-field select,.ds2 .if-field textarea{font-size:16px;min-height:48px;border-color:rgba(0,0,0,.25);border-radius:var(--radius-btn)}
-.ds2 .if-field input:focus,.ds2 .if-field select:focus,.ds2 .if-field textarea:focus{box-shadow:0 0 0 3px rgba(74,89,0,.25)}
-.ds2 .if-radio{font-size:16px}
+.ds2 .hero-feature-title,.ds2 .sec-label,.ds2 .mode-label,.ds2 .rescase-tag,.ds2 .rescase-range{font-size:12px}
 .ds2 .btn-ghost{font-size:15px}
-.ds2 .if-submit{min-height:48px}
 .ds2 .page-hero-sub{font-size:16px}
 .ds2 .faq-q{font-size:16px}
 .ds2 .coach-desc{font-size:13px}
@@ -894,141 +869,20 @@ footer{border-top-color:var(--border-dark)}
   </div>
 </section>
 
-<!-- INTAKEFORMULIER -->
+<!-- AANMELDEN BIJ DANA -->
 <section class="intake" id="intake" aria-labelledby="intake-heading">
   <div class="container">
     <div class="sec-head">
       <div class="sec-label reveal"><span class="sec-label-line"></span>Aanmelden</div>
-      <h2 id="intake-heading" class="reveal d1">Start met <em>je intake</em></h2>
-      <p class="reveal d2">Dana bekijkt je intake persoonlijk en neemt contact met je op.</p>
+      <h2 id="intake-heading" class="reveal d1">Meld je aan bij <em>Dana</em></h2>
+      <p class="reveal d2">Stuur een WhatsApp-bericht en Dana neemt persoonlijk contact met je op.</p>
     </div>
-    <div class="intake-card reveal">
-      <form class="intake-form" id="intake-form" novalidate>
-        <fieldset>
-          <legend>Persoonlijk</legend>
-          <div class="if-grid if-grid-2">
-            <div class="if-field"><label for="if-voornaam">Voornaam</label><input type="text" id="if-voornaam" name="Voornaam" autocomplete="given-name" required></div>
-            <div class="if-field"><label for="if-achternaam">Achternaam</label><input type="text" id="if-achternaam" name="Achternaam" autocomplete="family-name" required></div>
-            <div class="if-field"><label for="if-email">E-mail</label><input type="email" id="if-email" name="E-mailadres" autocomplete="email" required></div>
-            <div class="if-field"><label for="if-telefoon">Telefoon</label><input type="tel" id="if-telefoon" name="Telefoonnummer" autocomplete="tel" required></div>
-            <div class="if-field"><label for="if-leeftijd">Leeftijd</label><input type="number" id="if-leeftijd" name="Leeftijd" min="14" max="99" required></div>
-            <div class="if-field"><label for="if-lengte">Lengte (cm)</label><input type="number" id="if-lengte" name="Lengte" min="120" max="230"></div>
-            <div class="if-field"><label for="if-gewicht">Gewicht (kg)</label><input type="number" id="if-gewicht" name="Huidig gewicht" min="30" max="300"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Doel</legend>
-          <div class="if-field"><label for="if-doel">Wat wil je bereiken?</label><textarea id="if-doel" name="Belangrijkste doel" rows="3" required></textarea></div>
-          <div class="if-grid if-grid-2">
-            <div class="if-field"><label for="if-doelgewicht">Doelgewicht (kg, optioneel)</label><input type="number" id="if-doelgewicht" name="Doelgewicht" min="30" max="300"></div>
-            <div class="if-field"><label for="if-uitdaging">Grootste uitdaging</label><input type="text" id="if-uitdaging" name="Grootste uitdaging"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Training</legend>
-          <div class="if-grid if-grid-2">
-            <div class="if-field"><label for="if-freq-nu">Hoe vaak train je nu?</label>
-              <select id="if-freq-nu" name="Huidige trainingsfrequentie">
-                <option value="">— Kies —</option>
-                <option>Niet</option><option>1x per week</option><option>2-3x per week</option><option>4x of vaker</option>
-              </select>
-            </div>
-            <div class="if-field"><label for="if-freq-wil">Hoe vaak wil/kun je trainen?</label>
-              <select id="if-freq-wil" name="Gewenste trainingsfrequentie">
-                <option value="">— Kies —</option>
-                <option>1x per week</option><option>2-3x per week</option><option>4x of vaker</option>
-              </select>
-            </div>
-            <div class="if-field"><label for="if-locatie">Waar train je?</label><input type="text" id="if-locatie" name="Trainingslocatie" placeholder="Thuis, sportschool, Fit Up..."></div>
-            <div class="if-field"><label for="if-blessures">Blessures of beperkingen</label><input type="text" id="if-blessures" name="Blessures / beperkingen" placeholder="Geen, of omschrijf kort"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Begeleiding</legend>
-          <div class="if-radio-group" role="radiogroup" aria-label="Gewenste begeleiding">
-            <label class="if-radio"><input type="radio" name="Voorkeur begeleiding" value="Volledig online" required> Volledig online</label>
-            <label class="if-radio"><input type="radio" name="Voorkeur begeleiding" value="Hybride"> Hybride</label>
-            <label class="if-radio"><input type="radio" name="Voorkeur begeleiding" value="Nog niet zeker"> Nog niet zeker</label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Pakketvoorkeur</legend>
-          <div class="if-radio-group" role="radiogroup" aria-label="Welk pakket heeft je voorkeur?">
-            <label class="if-radio"><input type="radio" name="Pakketvoorkeur" value="Basis" required> Basis</label>
-            <label class="if-radio"><input type="radio" name="Pakketvoorkeur" value="Plus"> Plus</label>
-            <label class="if-radio"><input type="radio" name="Pakketvoorkeur" value="Nog niet zeker"> Nog niet zeker</label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Looptijd</legend>
-          <div class="if-radio-group" role="radiogroup" aria-label="Welke looptijd heeft je voorkeur?">
-            <label class="if-radio"><input type="radio" name="Betaalvoorkeur" value="6 maanden" required> 6 maanden</label>
-            <label class="if-radio"><input type="radio" name="Betaalvoorkeur" value="3 maanden"> 3 maanden</label>
-            <label class="if-radio"><input type="radio" name="Betaalvoorkeur" value="Maandelijks opzegbaar"> Maandelijks opzegbaar</label>
-            <label class="if-radio"><input type="radio" name="Betaalvoorkeur" value="Nog niet zeker"> Nog niet zeker</label>
-          </div>
-          <p class="if-price-hint">Per maand bij 6 · 3 maanden · maandelijks — Basis: €120 · €130 · €140 &nbsp;|&nbsp; Plus: €150 · €160 · €170</p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Add-on (optioneel)</legend>
-          <label class="if-radio"><input type="checkbox" name="Add-on" value="Extra WhatsApp-contact (€20 per maand)"> Extra WhatsApp-contact · €20 per maand</label>
-          <p class="if-price-hint">Een extra wekelijkse check-in via WhatsApp en antwoord op vragen binnen 1 werkdag. ± €0,66 per dag.</p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Voorkeur intakegesprek</legend>
-          <div class="if-radio-group" role="radiogroup" aria-label="Hoe wil je het intakegesprek het liefst doen?">
-            <label class="if-radio"><input type="radio" name="Voorkeur intakegesprek" value="WhatsApp" required> WhatsApp</label>
-            <label class="if-radio"><input type="radio" name="Voorkeur intakegesprek" value="Telefonisch gesprek"> Telefonisch gesprek</label>
-            <label class="if-radio"><input type="radio" name="Voorkeur intakegesprek" value="Videocall"> Videocall</label>
-            <label class="if-radio"><input type="radio" name="Voorkeur intakegesprek" value="Geen voorkeur"> Geen voorkeur</label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Extra</legend>
-          <div class="if-grid if-grid-2">
-            <div class="if-field"><label for="if-startdatum">Gewenste startdatum</label><input type="date" id="if-startdatum" name="Gewenste startdatum"></div>
-            <div class="if-field"><label for="if-herkomst">Hoe ben je bij Fit Up terechtgekomen?</label><input type="text" id="if-herkomst" name="Hoe bij Fit Up terechtgekomen"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Download alvast de app</legend>
-          <p class="if-app-intro">Voor je coaching gebruiken we een app. Hierin vind je straks onder andere je trainingsschema, voeding, voortgang en check-ins.</p>
-          <div class="if-radio-group" role="radiogroup" aria-label="Welke telefoon gebruik je?">
-            <label class="if-radio"><input type="radio" name="phone_platform" value="Android" id="if-platform-android"> Android</label>
-            <label class="if-radio"><input type="radio" name="phone_platform" value="iPhone" id="if-platform-iphone"> iPhone</label>
-          </div>
-
-          <div class="if-app-download" id="if-app-android" hidden>
-            <a class="btn-accent if-app-btn" href="https://play.google.com/store/apps/details?id=digifit.android.virtuagym.pro.fitup1&pcampaignid=web_share" target="_blank" rel="noopener">Download de Fit Up-app</a>
-            <p class="if-app-note">Met Android kun je direct onze Fit Up-app installeren.</p>
-            <p class="if-app-reminder">Download 'm alvast via de knop hierboven, voordat je op "Verstuur mijn intake" klikt.</p>
-          </div>
-
-          <div class="if-app-download" id="if-app-iphone" hidden>
-            <a class="btn-accent if-app-btn" href="https://apps.apple.com/us/app/virtuagym-fitness-workouts/id808207399" target="_blank" rel="noopener">Download Virtuagym</a>
-            <p class="if-app-note">Onze eigen Fit Up-app is voor Apple nog niet gekoppeld. Maak daarom voorlopig een account aan in de Virtuagym-app. Na ontvangst van je intake voegen wij je handmatig toe aan Fit Up.</p>
-            <p class="if-app-reminder">Download 'm alvast via de knop hierboven, voordat je op "Verstuur mijn intake" klikt.</p>
-          </div>
-        </fieldset>
-
-        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
-          <label for="if-website">Website</label>
-          <input type="text" id="if-website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-
-        <button type="submit" class="btn-accent if-submit" id="if-submit-btn">Verstuur mijn intake <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </form>
-      <p class="if-success" id="if-success" role="status" hidden>Bedankt! Dana bekijkt je intake persoonlijk en neemt contact met je op. Daarna richten we jouw coaching in onze Fit Up-app in.</p>
-      <p class="if-error" id="if-error" role="alert" hidden>Er ging iets mis bij het versturen. Probeer het opnieuw, of app ons direct via <a href="https://wa.me/31648776322" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    <div class="intake-card intake-dana reveal">
+      <img class="intake-dana-photo" src="../assets/images/team-dana.webp" alt="Dana, personal trainer en online coach bij Fit Up" width="96" height="96" loading="lazy" decoding="async">
+      <h3 class="intake-dana-name">Dana</h3>
+      <p class="intake-dana-text">Dana begeleidt de online coaching bij Fit Up persoonlijk: trainings- en voedingsschema op maat, met wekelijkse check-ins. Stuur een appje met je naam en doel, dan neemt ze contact met je op.</p>
+      <a href="https://wa.me/31622052526?text=Hoi%20Dana%2C%20ik%20wil%20graag%20meer%20informatie%20over%20Online%20Coaching" target="_blank" rel="noopener" class="btn-accent">WhatsApp Dana <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="intake-dana-link">Ook eigen praktijk: <a href="https://coachedbydana.nl" target="_blank" rel="noopener">coachedbydana.nl</a></p>
     </div>
   </div>
 </section>
@@ -1143,90 +997,6 @@ footer{border-top-color:var(--border-dark)}
 </script>
 
 <script>
-/* === INTAKEFORMULIER: verstuurt naar dezelfde Make.com-webhooks als het contactformulier === */
-(function(){
-  var form = document.getElementById('intake-form');
-  if(!form) return;
-  var MAKE_WEBHOOK = 'https://hook.eu1.make.com/2gu1t19yn3tdkd9hz2ylf2jitg4r6y37';
-  var MAKE_EMAIL   = 'https://hook.eu1.make.com/95kilo0637shjh5ygzuk9t95dgbo1nde';
-  var FORM_EMAIL   = 'https://formsubmit.co/ajax/fitupleiderdorp@gmail.com';
-  var btn = document.getElementById('if-submit-btn');
-  var success = document.getElementById('if-success');
-  var errorBox = document.getElementById('if-error');
-
-  // FormSubmit geeft altijd HTTP 200 terug, ook bij "needs Activation" of een fout.
-  // Alleen success:true/"true" in de JSON-body betekent dat de mail echt is afgeleverd.
-  function postFormSubmit(url, data){
-    return fetch(url, { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) })
-      .then(function(res){
-        return res.json().then(function(json){
-          return { ok: !!json && (json.success === true || json.success === 'true') };
-        });
-      });
-  }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!form.checkValidity()){ form.reportValidity(); return; }
-    if(document.getElementById('if-website').value){
-      // Honeypot ingevuld -> vrijwel zeker een bot. Doe alsof het gelukt is, verstuur niets.
-      form.hidden = true;
-      success.hidden = false;
-      return;
-    }
-
-    var fd = new FormData(form);
-    fd.delete('website');
-    var data = { 'Aanvraag via': 'Online Coaching intakeformulier' };
-    fd.forEach(function(value, key){ data[key] = value; });
-    data['Add-on'] = data['Add-on'] || 'Geen';
-    var payload = JSON.stringify(data);
-    var emailData = Object.assign({}, data, {
-      _subject: 'Nieuwe intake: ' + (data['Voornaam'] || '') + ' ' + (data['Achternaam'] || ''),
-      _template: 'table',
-      _captcha: 'false'
-    });
-
-    btn.disabled = true;
-    btn.textContent = 'Versturen...';
-    errorBox.hidden = true;
-
-    Promise.allSettled([
-      fetch(MAKE_WEBHOOK, { method: 'POST', headers: {'Content-Type':'application/json'}, body: payload }),
-      fetch(MAKE_EMAIL,   { method: 'POST', headers: {'Content-Type':'application/json'}, body: payload }),
-      postFormSubmit(FORM_EMAIL, emailData)
-    ]).then(function(results){
-      var ok = results.some(function(r){ return r.status === 'fulfilled' && r.value.ok; });
-      if(ok){
-        form.hidden = true;
-        success.hidden = false;
-        success.scrollIntoView({behavior:'smooth', block:'center'});
-      } else {
-        errorBox.hidden = false;
-        btn.disabled = false;
-        btn.textContent = 'Verstuur mijn intake';
-      }
-    });
-  });
-})();
-/* === END INTAKEFORMULIER === */
-
-/* === APP-DOWNLOAD KEUZE: toont Fit Up-app (Android) of Virtuagym (iPhone) === */
-(function(){
-  var androidRadio = document.getElementById('if-platform-android');
-  var iphoneRadio = document.getElementById('if-platform-iphone');
-  var androidBox = document.getElementById('if-app-android');
-  var iphoneBox = document.getElementById('if-app-iphone');
-  if(!androidRadio || !iphoneRadio || !androidBox || !iphoneBox) return;
-  function update(){
-    androidBox.hidden = !androidRadio.checked;
-    iphoneBox.hidden = !iphoneRadio.checked;
-  }
-  androidRadio.addEventListener('change', update);
-  iphoneRadio.addEventListener('change', update);
-})();
-/* === END APP-DOWNLOAD KEUZE === */
-
 /* === RESULTATEN SWIPE-CAROUSEL PAGINATION (mobile/tablet only) === */
 (function(){
   var track = document.getElementById('oc-rescase-track');
