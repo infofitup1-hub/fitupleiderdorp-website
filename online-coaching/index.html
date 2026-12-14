@@ -34,15 +34,15 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Online Coaching | Persoonlijke Begeleiding | Fit Up</title>
-<meta name="description" content="Online coaching met structuur: persoonlijk trainingsplan, voedingsbegeleiding en wekelijkse coaching door een vaste coach. Vanaf €120 per maand.">
+<meta name="description" content="Online coaching met structuur: persoonlijk trainingsplan, voedingsbegeleiding en vaste check-ins door coach Dana. Vanaf €120 per maand.">
 <meta property="og:title" content="Online Coaching | Persoonlijke Begeleiding | Fit Up">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Online coaching met structuur: persoonlijk trainingsplan, voedingsbegeleiding en wekelijkse coaching door een vaste coach. Beschikbaar in heel Nederland, vanaf €120 per maand.">
+<meta property="og:description" content="Online coaching met structuur: persoonlijk trainingsplan, voedingsbegeleiding en vaste check-ins door coach Dana. Beschikbaar in heel Nederland, vanaf €120 per maand.">
 <meta property="og:url" content="https://fitupleiderdorp.nl/online-coaching/">
 <meta property="og:image" content="https://fitupleiderdorp.nl/assets/images/logo-mark-on-dark.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Online Coaching | Persoonlijke Begeleiding | Fit Up">
-<meta name="twitter:description" content="Online coaching met structuur: persoonlijk trainingsplan, voedingsbegeleiding en wekelijkse coaching door een vaste coach. Beschikbaar in heel Nederland, vanaf €120 per maand.">
+<meta name="twitter:description" content="Online coaching met structuur: persoonlijk trainingsplan, voedingsbegeleiding en vaste check-ins door coach Dana. Beschikbaar in heel Nederland, vanaf €120 per maand.">
 <meta name="twitter:image" content="https://fitupleiderdorp.nl/assets/images/logo-mark-on-dark.png">
 <link rel="canonical" href="https://fitupleiderdorp.nl/online-coaching/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,36 +97,12 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .hero-avail{display:flex;align-items:center;gap:7px;margin-top:18px;font-size:12.5px;font-weight:500;color:var(--color-text-secondary-dark);letter-spacing:.2px;opacity:0;animation:fadeUp .6s ease .85s forwards}
   .hero-avail svg{flex-shrink:0;color:var(--accent)}
   .page-hero-right{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px 40px}
-  .hero-phones{position:relative;z-index:1;width:100%;max-width:480px;opacity:0;animation:fadeUp .7s ease .3s forwards}
+  .hero-phones{position:relative;z-index:1;width:100%;max-width:440px;margin:0 auto;opacity:0;animation:fadeUp .7s ease .3s forwards}
   .hero-phones img{display:block;width:100%;height:auto}
   .hero-dana-photo{border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-hover)}
   .hero-dana-photo img{aspect-ratio:4/5;object-fit:cover;object-position:center top}
-  .hero-feature-visual .hero-phones.hero-dana-photo{max-width:340px}
 
-  /* HERO FEATURE VISUAL (features + smartphones) */
-  .hero-feature-visual{position:relative;z-index:1;display:grid;grid-template-columns:minmax(150px,28%) 1fr;align-items:center;gap:18px;width:100%}
-  .hero-features{display:flex;flex-direction:column;gap:8px;min-width:0}
-  .hero-feature{display:flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-btn);padding:5px 13px 5px 5px;text-decoration:none;box-shadow:0 3px 10px -4px rgba(18,21,18,.14);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;opacity:0;animation:fadeUp .6s ease forwards}
-  .hero-feature-icon{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:var(--black);transition:box-shadow .2s ease}
-  .hero-feature-icon svg{width:15px;height:15px}
-  .hero-feature-title{flex:1;min-width:0;font-family:var(--fd);font-weight:800;font-size:11.5px;letter-spacing:.2px;text-transform:none;color:var(--ink);line-height:1.15;white-space:nowrap}
-  .hero-feature-arrow{flex-shrink:0;color:var(--accent-ink);transition:transform .2s ease,color .2s ease;width:12px;height:12px}
-  .hero-feature:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 16px 34px -12px rgba(183,242,41,.45),var(--sh-hover);cursor:pointer}
-  .hero-feature:hover .hero-feature-icon{box-shadow:0 0 0 6px rgba(183,242,41,.28)}
-  .hero-feature:hover .hero-feature-arrow{transform:translateX(3px)}
-  .hero-feature:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .hero-feature-visual .hero-phones{min-width:0;max-width:480px;margin:0 auto}
-  .hero-feature:nth-child(1){animation-delay:.15s}
-  .hero-feature:nth-child(2){animation-delay:.22s}
-  .hero-feature:nth-child(3){animation-delay:.29s}
-  .hero-feature:nth-child(4){animation-delay:.36s}
-  .hero-feature:nth-child(5){animation-delay:.43s}
-  .hero-feature:nth-child(6){animation-delay:.5s}
-  @media (prefers-reduced-motion:reduce){
-    .hero-feature{transition:none;animation:none;opacity:1}
-    .hero-feature:hover{transform:none}
-    .hero-feature-arrow{transition:none}
-  }
+  .hero-photo-visual{position:relative;z-index:1;display:flex;justify-content:center;width:100%}
 
   /* SECTION HEADERS */
   .sec-head{text-align:center;margin-bottom:56px}
@@ -136,11 +112,25 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   /* WAT KRIJG JE */
   .voordelen{background:var(--paper);padding:90px 0}
   .voordelen .sec-head h2{max-width:760px;margin-left:auto;margin-right:auto}
-  .voordelen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 32px;border-top:1px solid var(--line);padding-top:40px}
-  .voordelen-card{display:flex;flex-direction:column;gap:14px}
-  .voordelen-icon{width:42px;height:42px;border-radius:var(--radius-btn);border:1px solid rgba(74,89,0,.28);background:rgba(183,242,41,.14);display:flex;align-items:center;justify-content:center;color:var(--accent-ink)}
-  .voordelen-card h3{font-family:var(--fd);font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--ink)}
-  .voordelen-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.65;font-weight:400}
+  .voordelen .sec-head p{max-width:760px;margin-left:auto;margin-right:auto}
+  .pkg-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--white);box-shadow:var(--sh-2);margin-bottom:48px}
+  .pkg-table{width:100%;border-collapse:collapse;min-width:560px}
+  .pkg-table th,.pkg-table td{padding:16px 20px;text-align:left;font-size:15px;line-height:1.5;border-bottom:1px solid var(--line)}
+  .pkg-table thead th{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:13px;color:var(--ink);background:var(--paper)}
+  .pkg-table thead th:first-child{color:var(--ink-soft)}
+  .pkg-table tbody th{font-weight:700;color:var(--ink);font-size:15px}
+  .pkg-table tbody td{color:var(--ink-soft)}
+  .pkg-table tbody td:nth-child(3){color:var(--accent-ink);font-weight:600}
+  .pkg-table tbody tr:last-child th,.pkg-table tbody tr:last-child td{border-bottom:none}
+  .pkg-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .pkg-detail-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-2);padding:36px 32px}
+  .pkg-detail-card.hl{border-color:rgba(74,89,0,.22);box-shadow:0 24px 60px -26px rgba(18,21,18,.22)}
+  .pkg-detail-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent-ink);margin-bottom:12px}
+  .pkg-detail-intro{font-size:16px;color:var(--ink-soft);line-height:1.7;margin:0 0 18px}
+  .pkg-detail-sub{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.3px;font-size:14px;color:var(--ink);margin:0 0 10px}
+  .pkg-detail-list{margin:0 0 18px;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--ink-soft);line-height:1.6}
+  .pkg-detail-for{font-size:16px;color:var(--ink-soft);line-height:1.6;margin:0}
+  .pkg-detail-for strong{color:var(--ink)}
 
   /* ROUTE — hoe werkt het */
   .how{background:var(--paper2)}
@@ -164,6 +154,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .mode-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent-ink);margin-bottom:12px}
   .mode-card h3{margin-bottom:14px}
   .mode-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.7}
+  .mode-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--ink-soft);line-height:1.6}
 
   /* COACHES */
   .coaches{background:var(--paper2);padding:100px 0}
@@ -219,22 +210,12 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .page-hero-left{padding:40px}
     .page-hero-right{min-height:0;padding:36px 20px}
     .hero-phones{max-width:400px}
-    .hero-feature-visual{grid-template-columns:1fr;gap:22px}
-    .hero-feature-visual .hero-phones{order:1;width:100%;max-width:400px;margin:0 auto}
-    .hero-features{order:2;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .modes-grid{grid-template-columns:1fr}
     .faq-grid{grid-template-columns:1fr}
-    .voordelen-grid{grid-template-columns:1fr 1fr;gap:32px 24px;padding-top:32px}
+    .pkg-detail-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
     .nav-links{display:none}
     .nav-links li:last-child{display:block}
-  }
-
-  @media (max-width:768px){
-    .hero-feature{padding:11px 12px;gap:9px;border-radius:var(--radius-card)}
-    .hero-feature-icon{width:28px;height:28px}
-    .hero-feature-icon svg{width:14px;height:14px}
-    .hero-feature-title{font-size:12px;white-space:normal;line-height:1.2}
   }
 
   /* ───── MOBILE (smartphone) ───── */
@@ -268,15 +249,13 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .btn-accent{padding:14px 22px;font-size:13px;letter-spacing:1.5px}
     .btn-dark{padding:14px 22px;font-size:13px}
 
-    .faq-grid,.modes-grid{grid-template-columns:1fr!important}
+    .faq-grid,.modes-grid,.pkg-detail-grid{grid-template-columns:1fr!important}
 
     .intake-card{padding:24px 20px}
 
     /* section padding: class-level padding beats the generic `section` mobile rule, so list it explicitly */
     .voordelen,.modes,.coaches,.pricing,.intake{padding:48px 0}
-    /* Wat krijg je: compacte 2x3 grid i.p.v. swipe — alle 6 voordelen in één oogopslag */
-    .voordelen-grid{grid-template-columns:1fr 1fr;gap:26px 18px;padding-top:28px}
-    .voordelen-icon{width:36px;height:36px}
+    .pkg-table th,.pkg-table td{padding:12px 14px;font-size:13.5px}
     .sec-head{margin-bottom:36px}
     .mode-card{padding:22px 20px}
     /* Coaches: compact 2-koloms i.p.v. twee volle stacked cards */
@@ -349,8 +328,8 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
 <script src="../assets/js/main.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Fit Up Leiderdorp","image":"https://fitupleiderdorp.nl/assets/images/logo-mark-on-dark.png","@id":"https://fitupleiderdorp.nl/","url":"https://fitupleiderdorp.nl/","telephone":"+31648776322","email":"patrick@fitupleiderdorp.nl","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Weversbaan 9","addressLocality":"Leiderdorp","postalCode":"2352 BZ","addressCountry":"NL"},"geo":{"@type":"GeoCoordinates","latitude":52.1564,"longitude":4.5252},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],"sameAs":["https://www.facebook.com/fitupleiderdorp","https://www.instagram.com/fitupleiderdorp/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fitupleiderdorp.nl/"},{"@type":"ListItem","position":2,"name":"Online Coaching","item":"https://fitupleiderdorp.nl/online-coaching/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Online Coaching Fit Up Leiderdorp","description":"Persoonlijk trainings- en voedingsschema, wekelijkse check-in en techniek-coaching op video, beschikbaar in heel Nederland.","url":"https://fitupleiderdorp.nl/online-coaching/","provider":{"@type":"SportsActivityLocation","name":"Fit Up Leiderdorp","url":"https://fitupleiderdorp.nl/","telephone":"+31648776322","address":{"@type":"PostalAddress","streetAddress":"Weversbaan 9","addressLocality":"Leiderdorp","postalCode":"2352 BZ","addressCountry":"NL"}},"offers":[{"@type":"Offer","name":"Basis (Online Coaching) 6 maanden","price":"120","priceCurrency":"EUR","description":"per maand bij een looptijd van 6 maanden"},{"@type":"Offer","name":"Basis (Online Coaching) 3 maanden","price":"130","priceCurrency":"EUR","description":"per maand bij een looptijd van 3 maanden"},{"@type":"Offer","name":"Basis (Online Coaching) maandelijks opzegbaar","price":"140","priceCurrency":"EUR","description":"per maand, maandelijks opzegbaar"},{"@type":"Offer","name":"Plus (Hybride Coaching) 6 maanden","price":"150","priceCurrency":"EUR","description":"per maand bij een looptijd van 6 maanden, online begeleiding plus fysieke check-ins in de club"},{"@type":"Offer","name":"Plus (Hybride Coaching) 3 maanden","price":"160","priceCurrency":"EUR","description":"per maand bij een looptijd van 3 maanden, online begeleiding plus fysieke check-ins in de club"},{"@type":"Offer","name":"Plus (Hybride Coaching) maandelijks opzegbaar","price":"170","priceCurrency":"EUR","description":"per maand, maandelijks opzegbaar, online begeleiding plus fysieke check-ins in de club"},{"@type":"Offer","name":"Add-on Extra WhatsApp-contact","price":"20","priceCurrency":"EUR","description":"per maand, extra wekelijkse check-in via WhatsApp en antwoord op vragen binnen 1 werkdag"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat is Online Coaching bij Fit Up?","acceptedAnswer":{"@type":"Answer","text":"Persoonlijke begeleiding op afstand: een trainingsschema, voedingsstructuur en wekelijkse check-in met een vaste coach, via de Fit Up-app. Je traint zelfstandig, maar nooit zonder sturing."}},{"@type":"Question","name":"Wat kost Online Coaching?","acceptedAnswer":{"@type":"Answer","text":"Basis: €120 per maand bij 6 maanden, €130 per maand bij 3 maanden, of €140 per maand maandelijks opzegbaar. Plus (Hybride): €150 / €160 / €170 per maand bij dezelfde looptijden. Add-on Extra WhatsApp-contact: €20 per maand."}},{"@type":"Question","name":"Is Online Coaching geschikt om af te vallen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Je krijgt een trainingsplan en voedingsstructuur die op elkaar zijn afgestemd, met wekelijkse bijsturing zodra het nodig is — dat is waar de meeste dieetpogingen op vastlopen."}},{"@type":"Question","name":"Kan ik overal in Nederland trainen, ook in mijn eigen sportschool?","acceptedAnswer":{"@type":"Answer","text":"Ja. Online Coaching is beschikbaar in heel Nederland. Je traint in je eigen sportschool, thuis of buiten; de begeleiding loopt via de app en je coach."}},{"@type":"Question","name":"Moet ik calorieën tellen?","acceptedAnswer":{"@type":"Answer","text":"Nee, dat hoeft niet. Je krijgt een praktische, haalbare voedingsstructuur — geen strak dieet of verplicht dagboek."}},{"@type":"Question","name":"Hoe vaak heb ik contact met mijn coach?","acceptedAnswer":{"@type":"Answer","text":"Minimaal wekelijks via een vaste check-in, en tussendoor gewoon een appje als je een vraag hebt."}},{"@type":"Question","name":"Wat gebeurt er als mijn voortgang stagneert?","acceptedAnswer":{"@type":"Answer","text":"Dat zien we terug in je wekelijkse check-in. Je coach past dan je training, voeding of aanpak aan — je staat er niet alleen voor."}},{"@type":"Question","name":"Wat is het verschil tussen Basis en Plus?","acceptedAnswer":{"@type":"Answer","text":"Basis is volledig online. Plus (Hybride) is dezelfde begeleiding, aangevuld met fysieke check-ins en metingen bij Fit Up Leiderdorp."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Online Coaching Fit Up Leiderdorp","description":"Persoonlijk trainings- en voedingsplan met vaste check-ins door coach Dana, beschikbaar in heel Nederland.","url":"https://fitupleiderdorp.nl/online-coaching/","provider":{"@type":"SportsActivityLocation","name":"Fit Up Leiderdorp","url":"https://fitupleiderdorp.nl/","telephone":"+31648776322","address":{"@type":"PostalAddress","streetAddress":"Weversbaan 9","addressLocality":"Leiderdorp","postalCode":"2352 BZ","addressCountry":"NL"}},"offers":[{"@type":"Offer","name":"Basic (Online Coaching) 6 maanden","price":"120","priceCurrency":"EUR","description":"per maand bij een looptijd van 6 maanden"},{"@type":"Offer","name":"Basic (Online Coaching) 3 maanden","price":"130","priceCurrency":"EUR","description":"per maand bij een looptijd van 3 maanden"},{"@type":"Offer","name":"Basic (Online Coaching) maandelijks opzegbaar","price":"140","priceCurrency":"EUR","description":"per maand, maandelijks opzegbaar"},{"@type":"Offer","name":"Premium (Online Coaching) 6 maanden","price":"190","priceCurrency":"EUR","description":"per maand bij een looptijd van 6 maanden, met dagelijks chatcontact en wekelijkse check-in"},{"@type":"Offer","name":"Premium (Online Coaching) 3 maanden","price":"200","priceCurrency":"EUR","description":"per maand bij een looptijd van 3 maanden, met dagelijks chatcontact en wekelijkse check-in"},{"@type":"Offer","name":"Premium (Online Coaching) maandelijks opzegbaar","price":"210","priceCurrency":"EUR","description":"per maand, maandelijks opzegbaar, met dagelijks chatcontact en wekelijkse check-in"},{"@type":"Offer","name":"Add-on Extra WhatsApp-contact","price":"20","priceCurrency":"EUR","description":"per maand, extra wekelijkse check-in via WhatsApp en antwoord op vragen binnen 1 werkdag"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat is Online Coaching bij Fit Up?","acceptedAnswer":{"@type":"Answer","text":"Persoonlijke begeleiding op afstand door Dana: een trainingsschema, voedingsplan en vaste check-ins, met contact via WhatsApp. Je traint zelfstandig, maar nooit zonder sturing."}},{"@type":"Question","name":"Wat kost Online Coaching?","acceptedAnswer":{"@type":"Answer","text":"Basic: €120 per maand bij 6 maanden, €130 per maand bij 3 maanden, of €140 per maand maandelijks opzegbaar. Premium, met dagelijks chatcontact en een wekelijkse, uitgebreide check-in: €190 / €200 / €210 per maand bij dezelfde looptijden. Add-on Extra WhatsApp-contact: €20 per maand."}},{"@type":"Question","name":"Is Online Coaching geschikt om af te vallen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Je krijgt een trainingsplan en voedingsstructuur die op elkaar zijn afgestemd, met check-ins en bijsturing zodra het nodig is — dat is waar de meeste dieetpogingen op vastlopen."}},{"@type":"Question","name":"Kan ik overal in Nederland trainen, ook in mijn eigen sportschool?","acceptedAnswer":{"@type":"Answer","text":"Ja. Online Coaching is beschikbaar in heel Nederland. Je traint in je eigen sportschool, thuis of buiten; de begeleiding loopt via WhatsApp en je coach."}},{"@type":"Question","name":"Moet ik calorieën tellen?","acceptedAnswer":{"@type":"Answer","text":"Nee, dat hoeft niet. Je krijgt een praktische, haalbare voedingsstructuur — geen strak dieet of verplicht dagboek."}},{"@type":"Question","name":"Hoe vaak heb ik contact met mijn coach?","acceptedAnswer":{"@type":"Answer","text":"Bij Basic elke 2 weken een check-in, met daarnaast op check-in dag contact. Bij Premium wekelijks een uitgebreide check-in en dagelijks chatcontact."}},{"@type":"Question","name":"Wat gebeurt er als mijn voortgang stagneert?","acceptedAnswer":{"@type":"Answer","text":"Dat zien we terug in je check-in. Je coach past dan je training, voeding of aanpak aan — je staat er niet alleen voor."}},{"@type":"Question","name":"Wat is het verschil tussen Basic en Premium?","acceptedAnswer":{"@type":"Answer","text":"Basic geeft je een persoonlijk plan met een check-in om de 2 weken en contact op check-in dag — ideaal als je zelfstandig kunt werken. Premium geeft je dagelijks chatcontact en een wekelijkse, uitgebreide check-in — voor wie maximale persoonlijke aandacht wil."}}]}</script>
 </head>
 <body class="ds2">
 
@@ -405,46 +384,14 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
   <div class="page-hero-left">
     <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Fit Up Online Coaching</div>
     <h1>Online coaching <br>met <em>structuur</em></h1>
-    <p class="page-hero-sub">Persoonlijke training, voeding en wekelijkse coaching. Geen standaard schema dat je zelf moet uitzoeken, maar begeleiding die wordt aangepast aan jouw voortgang.</p>
+    <p class="page-hero-sub">Persoonlijke training, voeding en vaste check-ins. Geen standaard schema dat je zelf moet uitzoeken, maar begeleiding die wordt aangepast aan jouw voortgang.</p>
     <div class="page-hero-ctas">
       <a href="#intake" class="btn-accent">Start met je intake <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <p class="hero-avail"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Beschikbaar in heel Nederland</p>
   </div>
   <div class="page-hero-right">
-    <div class="hero-feature-visual">
-      <div class="hero-features" role="navigation" aria-label="Snel naar een onderdeel van deze pagina">
-        <a class="hero-feature" href="#voordelen">
-          <span class="hero-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg></span>
-          <span class="hero-feature-title">Wat krijg je</span>
-          <svg class="hero-feature-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="hero-feature" href="#hoe-werkt">
-          <span class="hero-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></span>
-          <span class="hero-feature-title">Methode</span>
-          <svg class="hero-feature-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="hero-feature" href="#coaches">
-          <span class="hero-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span>
-          <span class="hero-feature-title">Coaches</span>
-          <svg class="hero-feature-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="hero-feature" href="#tarieven">
-          <span class="hero-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5L12.5 20 4 11.5V4h7.5L20 12.5z"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg></span>
-          <span class="hero-feature-title">Tarieven</span>
-          <svg class="hero-feature-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="hero-feature" href="#faq">
-          <span class="hero-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 114 2c-1 .7-1.5 1.3-1.5 2.5"/><path d="M12 17h.01"/></svg></span>
-          <span class="hero-feature-title">Q&amp;A</span>
-          <svg class="hero-feature-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="hero-feature" href="#intake">
-          <span class="hero-feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></span>
-          <span class="hero-feature-title">Intake</span>
-          <svg class="hero-feature-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
+    <div class="hero-photo-visual">
       <div class="hero-phones hero-dana-photo">
         <img src="../assets/images/team-dana.webp" alt="Dana, personal trainer en online coach bij Fit Up" width="720" height="900" fetchpriority="high" decoding="async">
       </div>
@@ -452,44 +399,61 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
   </div>
 </header>
 
-<!-- 2. WAT KRIJG JE -->
+<!-- 2. PAKKETVERGELIJKING -->
 <section class="voordelen" id="voordelen" aria-labelledby="voordelen-heading">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-label reveal"><span class="sec-label-line"></span>Wat krijg je</div>
-      <h2 id="voordelen-heading" class="reveal d1">Meer dan <em>alleen een schema</em></h2>
-      <p class="reveal d2">Een schema alleen verandert niets. Je coach beoordeelt wekelijks je voortgang en stuurt gericht bij — op basis van wat er echt gebeurt, niet op basis van een vast plan.</p>
+      <div class="sec-label reveal"><span class="sec-label-line"></span>Pakketten</div>
+      <h2 id="voordelen-heading" class="reveal d1">Basic of <em>Premium</em></h2>
+      <p class="reveal d2">Basic is voor wie structuur, een persoonlijk plan en begeleiding op afstand wil en zelf de regie houdt. Premium is voor wie dagelijkse begeleiding, maximale persoonlijke aandacht en een coach naast zich wil die continu bijstuurt waar nodig.</p>
     </div>
-    <div class="voordelen-grid">
-      <div class="voordelen-card reveal" id="training-op-maat">
-        <div class="voordelen-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-        <h3>Persoonlijk trainingsschema</h3>
-        <p>Afgestemd op jouw doel, niveau en trainingsomgeving.</p>
+    <div class="pkg-table-wrap reveal d2">
+      <table class="pkg-table">
+        <thead>
+          <tr><th scope="col">Onderdeel</th><th scope="col">Basic</th><th scope="col">Premium</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Persoonlijk trainingsplan</th><td>Ja, op basis van je doel</td><td>Ja, continu bijgesteld waar nodig</td></tr>
+          <tr><th scope="row">Voedingsplan</th><td>Berekende calorieën en macro's + receptenbundel</td><td>Persoonlijke recepten, maaltijdplan en leren over macro's</td></tr>
+          <tr><th scope="row">Voeding bijhouden</th><td>Zelf, met tips &amp; tricks</td><td>Zelf, met persoonlijke bijsturing waar nodig</td></tr>
+          <tr><th scope="row">Check-in (metingen, foto's, formulier)</th><td>Elke 2 weken</td><td>Wekelijks</td></tr>
+          <tr><th scope="row">Feedback op check-in</th><td>Spraakmemo</td><td>Uitgebreid en persoonlijk, met video- of spraakbericht</td></tr>
+          <tr><th scope="row">Chatcontact</th><td>Op check-in dag</td><td>Dagelijks</td></tr>
+          <tr><th scope="row">Calls</th><td>1x</td><td>Waar nodig</td></tr>
+          <tr><th scope="row">Leermomenten</th><td>Ja</td><td>Ja</td></tr>
+          <tr><th scope="row">Community met de groep</th><td>Ja</td><td>Ja</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pkg-detail-grid">
+      <div class="pkg-detail-card reveal">
+        <div class="pkg-detail-label">Basic coaching</div>
+        <p class="pkg-detail-intro">Je weet wat je wilt bereiken. Wat je nodig hebt is een plan dat werkt en iemand die checkt of je op koers zit. Jij doet het werk, Dana zorgt dat je weet wat je moet doen.</p>
+        <p class="pkg-detail-sub">Dit krijg je:</p>
+        <ul class="pkg-detail-list">
+          <li>Een persoonlijk trainingsplan, elke 4–6 weken bijgewerkt</li>
+          <li>Een voedingsplan met jouw calorieën en macro's, plus een receptenbundel</li>
+          <li>Een handleiding om je voeding zelf bij te houden en bij te sturen</li>
+          <li>Een check-in om de week, met korte, duidelijke feedback</li>
+          <li>Leermomenten, zodat je snapt waarom je doet wat je doet</li>
+          <li>Een community met mensen die dezelfde kant op gaan</li>
+          <li>Vragen stellen via de chat, met antwoord binnen 1–2 werkdagen</li>
+        </ul>
+        <p class="pkg-detail-for"><strong>Voor wie:</strong> je kunt zelfstandig werken en hebt geen dagelijks contact nodig. Jij krijgt de structuur, jij zorgt voor de uitvoering.</p>
       </div>
-      <div class="voordelen-card reveal d1" id="voeding-op-maat">
-        <div class="voordelen-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>Voedingsbegeleiding</h3>
-        <p>Praktisch en haalbaar, geen strak dieet.</p>
-      </div>
-      <div class="voordelen-card reveal d2" id="check-ins">
-        <div class="voordelen-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
-        <h3>Wekelijkse check-in</h3>
-        <p>Je coach beoordeelt je voortgang en stuurt gericht bij.</p>
-      </div>
-      <div class="voordelen-card reveal d3" id="voortgang">
-        <div class="voordelen-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <h3>Voortgang bijhouden</h3>
-        <p>Gewicht, foto's en resultaten overzichtelijk op één plek.</p>
-      </div>
-      <div class="voordelen-card reveal d4">
-        <div class="voordelen-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></div>
-        <h3>Direct contact met je coach</h3>
-        <p>Vragen? Een appje naar je vaste coach is genoeg.</p>
-      </div>
-      <div class="voordelen-card reveal d5">
-        <div class="voordelen-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-        <h3>Alles in onze eigen Fit Up-app</h3>
-        <p>Training, voeding, check-ins en coach-contact centraal op één plek.</p>
+      <div class="pkg-detail-card hl reveal d1">
+        <div class="pkg-detail-label">Premium coaching</div>
+        <p class="pkg-detail-intro">Geen standaardplan en geen gokwerk. Dana kijkt elke dag met je mee en stuurt elke week bij, zodat je niet blijft hangen waar de meeste mensen vastlopen.</p>
+        <p class="pkg-detail-sub">Dit krijg je:</p>
+        <ul class="pkg-detail-list">
+          <li>Een volledig persoonlijk trainingsplan, continu bijgesteld op jouw voortgang</li>
+          <li>Persoonlijke voedingsplannen en recepten die passen bij jouw smaak, agenda en doel</li>
+          <li>Een wekelijkse check-in (metingen, foto's en formulier) met uitgebreide, persoonlijke feedback</li>
+          <li>Dagelijks chatcontact: vragen en twijfels los je direct op</li>
+          <li>Calls waar nodig, zodat je nooit te lang vastzit</li>
+          <li>Leermomenten en toegang tot de community</li>
+        </ul>
+        <p class="pkg-detail-for"><strong>Voor wie:</strong> je wilt het maximale eruit halen en hecht aan houvast, verantwoording en snelle antwoorden.</p>
       </div>
     </div>
   </div>
@@ -530,7 +494,7 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
           <div class="route-dot">04</div>
           <div class="route-content">
             <h3>Resultaat</h3>
-            <p>Via wekelijkse check-ins volgen we je voortgang en sturen we gericht bij.</p>
+            <p>Via vaste check-ins volgen we je voortgang en sturen we gericht bij.</p>
           </div>
         </div>
         <div class="route-step">
@@ -545,24 +509,31 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- 4. ONLINE OF GECOMBINEERD MET DE CLUB -->
+<!-- 4. WELK PAKKET PAST BIJ MIJ -->
 <section class="modes" aria-labelledby="modes-heading">
   <div class="container">
     <div class="sec-head">
-      <div class="sec-label reveal"><span class="sec-label-line"></span>Waar train je</div>
-      <h2 id="modes-heading" class="reveal d1">Online of gecombineerd met <em>de club</em></h2>
-      <p class="reveal d2">Online Coaching van Fit Up is beschikbaar in heel Nederland. Je traint in je eigen sportschool, thuis of buiten en krijgt begeleiding via de Fit Up-app en je persoonlijke coach.</p>
+      <div class="sec-label reveal"><span class="sec-label-line"></span>Kiezen</div>
+      <h2 id="modes-heading" class="reveal d1">Welk pakket past <em>bij mij?</em></h2>
     </div>
     <div class="modes-grid">
       <div class="mode-card reveal">
-        <div class="mode-label">Online</div>
-        <h3>Volledig online</h3>
-        <p>Je traint waar jij wilt — thuis, buiten of in je eigen sportschool — en krijgt coaching via de app en je coach.</p>
+        <div class="mode-label">Basic</div>
+        <h3>Kies Basic als je:</h3>
+        <ul class="mode-list">
+          <li>zelfstandig kunt werken en graag je eigen tempo bepaalt</li>
+          <li>vooral behoefte hebt aan een goed plan en een vaste check-in</li>
+          <li>liever een paar keer per maand feedback krijgt dan dagelijks contact</li>
+        </ul>
       </div>
       <div class="mode-card hot reveal d1">
-        <div class="mode-label">Hybride</div>
-        <h3>Online + club</h3>
-        <p>Online begeleiding gecombineerd met fysieke meet- en contactmomenten bij Fit Up Leiderdorp.</p>
+        <div class="mode-label">Premium</div>
+        <h3>Kies Premium als je:</h3>
+        <ul class="mode-list">
+          <li>wilt dat iemand dagelijks met je meekijkt en bijstuurt</li>
+          <li>veel vragen hebt of snel afhaakt zonder begeleiding</li>
+          <li>het snelste en meest persoonlijke traject wilt</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -659,9 +630,9 @@ footer{border-top-color:var(--border-dark)}
 .f-bottom{border-top-color:var(--border-dark)}
 .f-bottom p{font-size:14px;color:var(--color-text-secondary-dark)}
 /* DS2 tekstmaten en formulier (alleen CSS) */
-.ds2 .voordelen-card p,.ds2 .route-content p,.ds2 .mode-card p,.ds2 .coaches-note,.ds2 .rescase-lead,.ds2 .faq-a,.ds2 .rescase-flow{font-size:16px}
+.ds2 .route-content p,.ds2 .mode-card p,.ds2 .coaches-note,.ds2 .rescase-lead,.ds2 .faq-a,.ds2 .rescase-flow{font-size:16px}
 .ds2 p.reveal{font-size:16px!important}
-.ds2 .hero-feature-title,.ds2 .sec-label,.ds2 .mode-label,.ds2 .rescase-tag,.ds2 .rescase-range{font-size:12px}
+.ds2 .sec-label,.ds2 .mode-label,.ds2 .rescase-tag,.ds2 .rescase-range{font-size:12px}
 .ds2 .btn-ghost{font-size:15px}
 .ds2 .page-hero-sub{font-size:16px}
 .ds2 .faq-q{font-size:16px}
@@ -732,8 +703,8 @@ footer{border-top-color:var(--border-dark)}
   <div class="tc-row">
     <div class="tc-id">
       <span class="tc-badge">★ Aanrader</span>
-      <p class="tc-label">Basis · volledig online</p>
-      <h3 class="tc-name">Online Coaching <span class="tc-freq">6 maanden</span></h3>
+      <p class="tc-label">Basic</p>
+      <h3 class="tc-name">Basic Coaching <span class="tc-freq">6 maanden</span></h3>
     </div>
     <div class="tc-cost">
       <p class="tc-amount"><span class="cur">€</span><span class="num">120</span></p>
@@ -746,8 +717,8 @@ footer{border-top-color:var(--border-dark)}
 <article class="tc reveal">
   <div class="tc-row">
     <div class="tc-id">
-      <p class="tc-label">Basis · volledig online</p>
-      <h3 class="tc-name">Online Coaching <span class="tc-freq">3 maanden</span></h3>
+      <p class="tc-label">Basic</p>
+      <h3 class="tc-name">Basic Coaching <span class="tc-freq">3 maanden</span></h3>
     </div>
     <div class="tc-cost">
       <p class="tc-amount"><span class="cur">€</span><span class="num">130</span></p>
@@ -760,8 +731,8 @@ footer{border-top-color:var(--border-dark)}
 <article class="tc reveal">
   <div class="tc-row">
     <div class="tc-id">
-      <p class="tc-label">Basis · volledig online</p>
-      <h3 class="tc-name">Online Coaching <span class="tc-freq">maandelijks opzegbaar</span></h3>
+      <p class="tc-label">Basic</p>
+      <h3 class="tc-name">Basic Coaching <span class="tc-freq">maandelijks opzegbaar</span></h3>
     </div>
     <div class="tc-cost">
       <p class="tc-amount"><span class="cur">€</span><span class="num">140</span></p>
@@ -775,24 +746,24 @@ footer{border-top-color:var(--border-dark)}
   <div class="tc-row">
     <div class="tc-id">
       <span class="tc-badge">★ Aanrader</span>
-      <p class="tc-label">Plus · online + club</p>
-      <h3 class="tc-name">Hybride Coaching <span class="tc-freq">6 maanden</span></h3>
+      <p class="tc-label">Premium</p>
+      <h3 class="tc-name">Premium Coaching <span class="tc-freq">6 maanden</span></h3>
     </div>
     <div class="tc-cost">
-      <p class="tc-amount"><span class="cur">€</span><span class="num">150</span></p>
+      <p class="tc-amount"><span class="cur">€</span><span class="num">190</span></p>
       <p class="tc-unit">per maand</p>
-      <p class="tc-alt">± €4,93 per dag</p>
+      <p class="tc-alt">± €6,24 per dag</p>
     </div>
     <a href="#intake" class="tc-btn">Start met je intake <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
   <details class="tc-more">
     <summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
     <div class="tc-body">
-      <p class="tc-desc">Online + in de club.</p>
+      <p class="tc-desc">Dagelijks contact en maximale persoonlijke aandacht.</p>
       <ul class="tc-features">
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Alles uit Basis</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fysieke check-in &amp; metingen bij Fit Up</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Techniek live beoordeeld</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dagelijks chatcontact met je coach</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wekelijkse check-in met video- of spraakbericht</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persoonlijke voedingsplannen en recepten</span></li>
       </ul>
     </div>
   </details>
@@ -800,24 +771,24 @@ footer{border-top-color:var(--border-dark)}
 <article class="tc reveal">
   <div class="tc-row">
     <div class="tc-id">
-      <p class="tc-label">Plus · online + club</p>
-      <h3 class="tc-name">Hybride Coaching <span class="tc-freq">3 maanden</span></h3>
+      <p class="tc-label">Premium</p>
+      <h3 class="tc-name">Premium Coaching <span class="tc-freq">3 maanden</span></h3>
     </div>
     <div class="tc-cost">
-      <p class="tc-amount"><span class="cur">€</span><span class="num">160</span></p>
+      <p class="tc-amount"><span class="cur">€</span><span class="num">200</span></p>
       <p class="tc-unit">per maand</p>
-      <p class="tc-alt">± €5,26 per dag</p>
+      <p class="tc-alt">± €6,57 per dag</p>
     </div>
     <a href="#intake" class="tc-btn">Start met je intake <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
   <details class="tc-more">
     <summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
     <div class="tc-body">
-      <p class="tc-desc">Online + in de club.</p>
+      <p class="tc-desc">Dagelijks contact en maximale persoonlijke aandacht.</p>
       <ul class="tc-features">
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Alles uit Basis</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fysieke check-in &amp; metingen bij Fit Up</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Techniek live beoordeeld</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dagelijks chatcontact met je coach</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wekelijkse check-in met video- of spraakbericht</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persoonlijke voedingsplannen en recepten</span></li>
       </ul>
     </div>
   </details>
@@ -825,24 +796,24 @@ footer{border-top-color:var(--border-dark)}
 <article class="tc reveal">
   <div class="tc-row">
     <div class="tc-id">
-      <p class="tc-label">Plus · online + club</p>
-      <h3 class="tc-name">Hybride Coaching <span class="tc-freq">maandelijks opzegbaar</span></h3>
+      <p class="tc-label">Premium</p>
+      <h3 class="tc-name">Premium Coaching <span class="tc-freq">maandelijks opzegbaar</span></h3>
     </div>
     <div class="tc-cost">
-      <p class="tc-amount"><span class="cur">€</span><span class="num">170</span></p>
+      <p class="tc-amount"><span class="cur">€</span><span class="num">210</span></p>
       <p class="tc-unit">per maand</p>
-      <p class="tc-alt">± €5,59 per dag</p>
+      <p class="tc-alt">± €6,90 per dag</p>
     </div>
     <a href="#intake" class="tc-btn">Start met je intake <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
   <details class="tc-more">
     <summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
     <div class="tc-body">
-      <p class="tc-desc">Online + in de club.</p>
+      <p class="tc-desc">Dagelijks contact en maximale persoonlijke aandacht.</p>
       <ul class="tc-features">
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Alles uit Basis</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fysieke check-in &amp; metingen bij Fit Up</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Techniek live beoordeeld</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dagelijks chatcontact met je coach</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wekelijkse check-in met video- of spraakbericht</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persoonlijke voedingsplannen en recepten</span></li>
       </ul>
     </div>
   </details>
@@ -860,14 +831,14 @@ footer{border-top-color:var(--border-dark)}
       <h2 id="faq-heading" class="reveal d1">Nog <em>vragen?</em></h2>
     </div>
     <div class="faq-grid">
-      <details class="faq-item reveal"><summary class="faq-q">Wat is Online Coaching bij Fit Up?</summary><div class="faq-a">Persoonlijke begeleiding op afstand: een trainingsschema, voedingsstructuur en wekelijkse check-in met een vaste coach, via de Fit Up-app. Je traint zelfstandig, maar nooit zonder sturing.</div></details>
-      <details class="faq-item reveal d1"><summary class="faq-q">Wat kost Online Coaching?</summary><div class="faq-a">Basis: €120 per maand bij 6 maanden, €130 per maand bij 3 maanden, of €140 per maand maandelijks opzegbaar. Plus (Hybride): €150 / €160 / €170 per maand bij dezelfde looptijden. Add-on Extra WhatsApp-contact: €20 per maand.</div></details>
-      <details class="faq-item reveal d2"><summary class="faq-q">Is Online Coaching geschikt om af te vallen?</summary><div class="faq-a">Ja. Je krijgt een trainingsplan en voedingsstructuur die op elkaar zijn afgestemd, met wekelijkse bijsturing zodra het nodig is — dat is waar de meeste dieetpogingen op vastlopen.</div></details>
-      <details class="faq-item reveal d3"><summary class="faq-q">Kan ik overal in Nederland trainen, ook in mijn eigen sportschool?</summary><div class="faq-a">Ja. Online Coaching is beschikbaar in heel Nederland. Je traint in je eigen sportschool, thuis of buiten; de begeleiding loopt via de app en je coach.</div></details>
+      <details class="faq-item reveal"><summary class="faq-q">Wat is Online Coaching bij Fit Up?</summary><div class="faq-a">Persoonlijke begeleiding op afstand door Dana: een trainingsschema, voedingsplan en vaste check-ins, met contact via WhatsApp. Je traint zelfstandig, maar nooit zonder sturing.</div></details>
+      <details class="faq-item reveal d1"><summary class="faq-q">Wat kost Online Coaching?</summary><div class="faq-a">Basic: €120 per maand bij 6 maanden, €130 per maand bij 3 maanden, of €140 per maand maandelijks opzegbaar. Premium, met dagelijks chatcontact en een wekelijkse, uitgebreide check-in: €190 / €200 / €210 per maand bij dezelfde looptijden. Add-on Extra WhatsApp-contact: €20 per maand.</div></details>
+      <details class="faq-item reveal d2"><summary class="faq-q">Is Online Coaching geschikt om af te vallen?</summary><div class="faq-a">Ja. Je krijgt een trainingsplan en voedingsstructuur die op elkaar zijn afgestemd, met check-ins en bijsturing zodra het nodig is — dat is waar de meeste dieetpogingen op vastlopen.</div></details>
+      <details class="faq-item reveal d3"><summary class="faq-q">Kan ik overal in Nederland trainen, ook in mijn eigen sportschool?</summary><div class="faq-a">Ja. Online Coaching is beschikbaar in heel Nederland. Je traint in je eigen sportschool, thuis of buiten; de begeleiding loopt via WhatsApp en je coach.</div></details>
       <details class="faq-item reveal"><summary class="faq-q">Moet ik calorieën tellen?</summary><div class="faq-a">Nee, dat hoeft niet. Je krijgt een praktische, haalbare voedingsstructuur — geen strak dieet of verplicht dagboek.</div></details>
-      <details class="faq-item reveal d1"><summary class="faq-q">Hoe vaak heb ik contact met mijn coach?</summary><div class="faq-a">Minimaal wekelijks via een vaste check-in, en tussendoor gewoon een appje als je een vraag hebt.</div></details>
-      <details class="faq-item reveal d2"><summary class="faq-q">Wat gebeurt er als mijn voortgang stagneert?</summary><div class="faq-a">Dat zien we terug in je wekelijkse check-in. Je coach past dan je training, voeding of aanpak aan — je staat er niet alleen voor.</div></details>
-      <details class="faq-item reveal d3"><summary class="faq-q">Wat is het verschil tussen Basis en Plus?</summary><div class="faq-a">Basis is volledig online. Plus (Hybride) is dezelfde begeleiding, aangevuld met fysieke check-ins en metingen bij Fit Up Leiderdorp.</div></details>
+      <details class="faq-item reveal d1"><summary class="faq-q">Hoe vaak heb ik contact met mijn coach?</summary><div class="faq-a">Bij Basic elke 2 weken een check-in, met daarnaast op check-in dag contact. Bij Premium wekelijks een uitgebreide check-in en dagelijks chatcontact.</div></details>
+      <details class="faq-item reveal d2"><summary class="faq-q">Wat gebeurt er als mijn voortgang stagneert?</summary><div class="faq-a">Dat zien we terug in je check-in. Je coach past dan je training, voeding of aanpak aan — je staat er niet alleen voor.</div></details>
+      <details class="faq-item reveal d3"><summary class="faq-q">Wat is het verschil tussen Basic en Premium?</summary><div class="faq-a">Basic geeft je een persoonlijk plan met een check-in om de 2 weken en contact op check-in dag — ideaal als je zelfstandig kunt werken. Premium geeft je dagelijks chatcontact en een wekelijkse, uitgebreide check-in — voor wie maximale persoonlijke aandacht wil.</div></details>
     </div>
   </div>
 </section>
@@ -883,7 +854,7 @@ footer{border-top-color:var(--border-dark)}
     <div class="intake-card intake-dana reveal">
       <img class="intake-dana-photo" src="../assets/images/team-dana.webp" alt="Dana, personal trainer en online coach bij Fit Up" width="96" height="96" loading="lazy" decoding="async">
       <h3 class="intake-dana-name">Dana</h3>
-      <p class="intake-dana-text">Dana begeleidt de online coaching bij Fit Up persoonlijk: trainings- en voedingsschema op maat, met wekelijkse check-ins. Stuur een appje met je naam en doel, dan neemt ze contact met je op.</p>
+      <p class="intake-dana-text">Dana begeleidt de online coaching bij Fit Up persoonlijk: trainings- en voedingsschema op maat, met vaste check-ins bij Basic of Premium. Stuur een appje met je naam en doel, dan neemt ze contact met je op.</p>
       <a href="https://wa.me/31622052526?text=Hoi%20Dana%2C%20ik%20wil%20graag%20meer%20informatie%20over%20Online%20Coaching" target="_blank" rel="noopener" class="btn-accent">WhatsApp Dana <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="intake-dana-link">Ook eigen praktijk: <a href="https://coachedbydana.nl" target="_blank" rel="noopener">coachedbydana.nl</a></p>
     </div>
