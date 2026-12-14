@@ -99,6 +99,9 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .page-hero-right{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px 40px}
   .hero-phones{position:relative;z-index:1;width:100%;max-width:480px;opacity:0;animation:fadeUp .7s ease .3s forwards}
   .hero-phones img{display:block;width:100%;height:auto}
+  .hero-dana-photo{border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-hover)}
+  .hero-dana-photo img{aspect-ratio:4/5;object-fit:cover;object-position:center top}
+  .hero-feature-visual .hero-phones.hero-dana-photo{max-width:340px}
 
   /* HERO FEATURE VISUAL (features + smartphones) */
   .hero-feature-visual{position:relative;z-index:1;display:grid;grid-template-columns:minmax(150px,28%) 1fr;align-items:center;gap:18px;width:100%}
@@ -442,8 +445,8 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
           <svg class="hero-feature-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      <div class="hero-phones">
-        <img src="../assets/images/app-phones-hero.webp" alt="Twee smartphones met de Fit Up online coaching-app: voortgang, gewicht en coachprofiel" width="1351" height="1164" fetchpriority="high" decoding="async">
+      <div class="hero-phones hero-dana-photo">
+        <img src="../assets/images/team-dana.webp" alt="Dana, personal trainer en online coach bij Fit Up" width="720" height="900" fetchpriority="high" decoding="async">
       </div>
     </div>
   </div>
