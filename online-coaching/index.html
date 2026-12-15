@@ -165,6 +165,10 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .coach-body{padding:22px 26px 26px}
   .coach-name{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:24px;letter-spacing:.3px;line-height:1;color:var(--ink)}
   .coach-desc{font-size:12.5px;font-weight:700;letter-spacing:.5px;color:var(--accent-ink);margin-top:8px}
+  .coach-bio{display:flex;flex-direction:column;gap:16px;justify-content:center}
+  .coach-bio p{font-size:16px;color:var(--ink-soft);line-height:1.75;margin:0}
+  .coach-bio-sign{font-family:var(--fd);font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.3px}
+  .coach-bio-sign span{color:var(--accent-ink)}
   .coaches-note{max-width:640px;margin:32px auto 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink);line-height:1.7}
   .coaches-note-arrow{display:inline-block;width:34px;height:28px;color:var(--accent-ink);transform:rotate(-9deg);vertical-align:-8px;margin-right:6px}
 
@@ -213,6 +217,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .modes-grid{grid-template-columns:1fr}
     .faq-grid{grid-template-columns:1fr}
     .pkg-detail-grid{grid-template-columns:1fr}
+    .coaches-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
     .nav-links{display:none}
     .nav-links li:last-child{display:block}
@@ -258,8 +263,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .pkg-table th,.pkg-table td{padding:12px 14px;font-size:13.5px}
     .sec-head{margin-bottom:36px}
     .mode-card{padding:22px 20px}
-    /* Coaches: compact 2-koloms i.p.v. twee volle stacked cards */
-    .coaches-grid{gap:14px}
+    .coaches-grid{gap:28px}
     .coach-name{font-size:19px}
     .coach-desc{font-size:11px}
     .faq-q{padding:18px 18px;font-size:15px}
@@ -553,6 +557,12 @@ body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
           <h3 class="coach-name">Dana</h3>
           <div class="coach-desc">Personal trainer &amp; online coach</div>
         </div>
+      </div>
+      <div class="coach-bio reveal d1">
+        <p>Hoi, ik ben Dana, 24 jaar en online fitness coach voor vrouwen. Voeding en fitness hebben altijd een grote rol in mijn leven gespeeld, en al snel wist ik welke kant ik op wilde. Wat begon als passie is nu mijn werk.</p>
+        <p>Mijn eigen weg was niet altijd makkelijk. Ik heb diepe dalen gekend met voeding, maar ik ben er sterker uitgekomen. Precies daarom weet ik hoe het voelt om te worstelen, en hoe mooi het is om weer vertrouwen te krijgen in jezelf en je lichaam.</p>
+        <p>Nu help ik andere vrouwen hun doelen te bereiken, op een manier die past bij hun leven en bij wie ze zijn. Je hoeft het niet perfect te doen en je hoeft het niet alleen te doen. Ik loop met je mee, stap voor stap.</p>
+        <p class="coach-bio-sign">Laten we samen beginnen! <span>x Dana</span></p>
       </div>
     </div>
     <p class="coaches-note reveal d2"><svg class="coaches-note-arrow" viewBox="0 0 40 28" fill="none" aria-hidden="true"><path d="M4 22Q14 6 27 13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M27 7L36 14L28 19Z" fill="currentColor"/></svg>Onze online coaching komt rechtstreeks uit de dagelijkse praktijk van een fysieke sportschool. Geen anoniem platform, maar begeleiding door een coach die dagelijks met klanten in de PT-studio werkt.</p>
