@@ -1009,6 +1009,8 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
           <button type="button" class="fc-option" data-value="duo">Samen met een partner of vriend(in)<span class="chk"></span></button>
           <button type="button" class="fc-option" data-value="sgpt">In een klein, vast groepje<span class="chk"></span></button>
           <button type="button" class="fc-option" data-value="groep">In een groepsles op een vast moment<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="zelfstandig">Zelfstandig, op mijn eigen tempo en tijden<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="online">Online, met een coach die op afstand meekijkt<span class="chk"></span></button>
         </div>
         <button type="button" class="fc-back">← Vorige</button>
       </div>
@@ -1100,6 +1102,16 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       title:'Gerichte Groepslessen',
       desc:'Je traint op een vast moment in de week, in een les die je coach voor je begeleidt. Geen plan nodig, wel structuur, ritme en resultaat.',
       href:'trainingsaanbod/groepslessen/index.html', label:'Bekijk groepslessen'
+    },
+    zelfstandig: {
+      title:'24/7 Fitness (zelfstandig)',
+      desc:'Je traint zelfstandig, op de momenten die jou uitkomen, in een moderne club met begeleiding zodra je die nodig hebt.',
+      href:'trainingsaanbod/24-7-fitness/index.html', label:'Bekijk 24/7 Fitness'
+    },
+    online: {
+      title:'Online Coaching',
+      desc:'Je traint op jouw eigen plek en moment, met een vast online coachingstraject: trainingsschema, voeding en persoonlijke check-ins op afstand.',
+      href:'online-coaching/index.html', label:'Bekijk Online Coaching'
     }
   };
   var GOAL_TO_DOEL = {afvallen:'afvallen',sterker:'spier',energie:'conditie',structuur:'onderhoud'};
@@ -1134,6 +1146,21 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       {cond: function(){return state.q3==='gezelligheid';}, text:'je haalt motivatie uit de energie van een groep'},
       {cond: function(){return state.q1==='energie';}, text:'je hebt baat bij ritme en afwisseling om fitter en energieker te worden'},
       {cond: function(){return state.q1==='structuur';}, text:'een vast lesmoment geeft je meteen structuur in je week'}
+    ],
+    zelfstandig: [
+      {cond: function(){return state.q1==='structuur';}, text:'je wilt structuur, maar wel op jouw eigen tijden trainen'},
+      {cond: function(){return state.q1==='afvallen';}, text:'je wilt gericht afvallen en strakker worden, in je eigen tempo'},
+      {cond: function(){return state.q1==='sterker';}, text:'je wilt sterker en gespierder worden, op de momenten die jou uitkomen'},
+      {cond: function(){return state.q1==='energie';}, text:'je wilt fitter en energieker worden, zonder vaste lestijden'},
+      {cond: function(){return state.q3==='opmaat';}, text:'je kunt altijd om begeleiding vragen zodra je die nodig hebt'}
+    ],
+    online: [
+      {cond: function(){return state.q3==='opmaat';}, text:'je wilt een aanpak die volledig op jou is afgestemd'},
+      {cond: function(){return state.q3==='correctie';}, text:'je hebt iemand nodig die op afstand meekijkt en je scherp houdt'},
+      {cond: function(){return state.q1==='afvallen';}, text:'je wilt gericht afvallen en strakker worden'},
+      {cond: function(){return state.q1==='sterker';}, text:'je wilt sterker en gespierder worden'},
+      {cond: function(){return state.q1==='energie';}, text:'je wilt fitter en energieker worden'},
+      {cond: function(){return state.q1==='structuur';}, text:'je wilt structuur en discipline terugvinden, met een coach die met je meedenkt'}
     ]
   };
 
@@ -1160,7 +1187,8 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
 
     var reasonsText = advice.reasons.join(' | ');
     var doel = GOAL_TO_DOEL[advice.goal] || '';
-    var ctaUrl = 'gratis-intake/index.html?fc=' + encodeURIComponent(advice.primary) +
+    var ctaUrl = advice.primary === 'online' ? 'online-coaching/index.html#intake' :
+      'gratis-intake/index.html?fc=' + encodeURIComponent(advice.primary) +
       '&fct=' + encodeURIComponent(svc.title) +
       '&fcr=' + encodeURIComponent(reasonsText) +
       (doel ? '&fcg=' + encodeURIComponent(doel) : '');
