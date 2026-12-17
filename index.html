@@ -2207,5 +2207,27 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
 })();
 </script>
 <script src="/assets/js/nav-drawer.js" defer></script>
+<style id="ui-refactor-1">
+/* UI-refactor checkpoint 1: slot-CTA, FAQ-spacing, leesbaarheid en uitlijning resultaten */
+.intake-tile-section{padding:clamp(72px,9vw,128px) 0!important}
+.intake-tile-section .intake-tile h3{font-size:clamp(44px,7.5vw,104px);line-height:.9;margin-bottom:24px}
+.intake-tile-section .intake-tile-actions{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;max-width:none;margin-top:36px}
+.intake-tile-section .intake-tile-actions .btn-accent{width:auto!important;flex:0 0 100%;max-width:320px;margin-bottom:8px}
+.intake-tile-section .intake-tile-whatsapp,.intake-tile-section .intake-tile-mail{width:auto;min-width:200px;background:transparent;color:var(--color-text-light);border:1px solid var(--border-dark-strong);box-shadow:none}
+.intake-tile-section .intake-tile-whatsapp svg{color:#25D366}
+.intake-tile-section .intake-tile-whatsapp:hover,.intake-tile-section .intake-tile-mail:hover{transform:none;border-color:var(--accent);color:var(--accent);box-shadow:none}
+@media(max-width:560px){.intake-tile-section .intake-tile-whatsapp,.intake-tile-section .intake-tile-mail{flex:0 0 100%;max-width:320px}}
+.faq-home .faq-wrap{margin-top:48px}
+.rwall .frame-card.reveal,.rwall .frame-card.reveal:hover{--rot:0deg}
+.rwall .frame-card{--mt:0px!important;margin-top:0!important}
+.rwall .frame-card.reveal{transform:none}
+.rwall .frame-card.reveal:hover{transform:translateY(-6px)}
+.rwall .frame-name,.rwall .frame-person-name{font-style:normal}
+.rwall .frame-sub{color:rgba(8,10,9,.68)}
+.rwall .frame-lead,.rwall .frame-more-body p{color:rgba(8,10,9,.8)}
+.rwall .frame-person-line{font-size:16px;color:rgba(8,10,9,.75)}
+.rwall .frame-quote-who{font-size:16px;letter-spacing:.3px;color:rgba(8,10,9,.62)}
+.rwall .frame-more summary{font-size:16px;letter-spacing:1px;color:rgba(8,10,9,.78)}
+</style>
 </body>
 </html>
