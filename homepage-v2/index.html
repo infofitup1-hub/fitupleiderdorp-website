@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" as="image" href="/assets/images/moment-hero-final-poster.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1319457633346909');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2SMP15M8YK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2SMP15M8YK');
+</script>
+
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Homepage v2 (test) | Fit Up Leiderdorp</title>
+<meta name="description" content="Testversie van de vernieuwde homepage van Fit Up Leiderdorp.">
+<link rel="canonical" href="https://fitupleiderdorp.nl/">
+<style>
+
+:root{
+  --color-black:#080A09;--color-black-soft:#101311;--color-graphite:#191D1A;
+  --color-white-warm:#F4F5F1;--color-white-warm-alt:#ECEEE8;
+  --color-text-light:#F4F5F1;--color-text-secondary-dark:#A7ADA8;
+  --color-text-dark:#121512;--color-text-muted-light:#606660;
+  --color-lime:#B7F229;--color-lime-hover:#9EDB20;--color-lime-ink:#4a5900;
+  --border-dark:rgba(255,255,255,.10);--border-dark-strong:rgba(255,255,255,.24);--border-light:rgba(0,0,0,.08);
+  --radius-btn:6px;--radius-card:10px;
+  --black:var(--color-black);--mid:var(--color-black-soft);--white:var(--color-white-warm);--off:var(--color-white-warm-alt);
+  --accent:var(--color-lime);--gray:var(--color-text-secondary-dark);
+  --fd:'Barlow Condensed',sans-serif;--fb:'DM Sans',sans-serif;
+  /* ritme: 8px-schaal */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--sec:clamp(72px,9vw,128px);--gut:clamp(20px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--white);font-family:var(--fb);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-lime);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:400;background:var(--color-lime);color:var(--color-black);padding:12px 18px;font-weight:700;border-radius:var(--radius-btn);text-decoration:none}
+.skip:focus{top:12px}
+.container{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+section{padding:var(--sec) 0}
+h1,h2,h3{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-style:normal;letter-spacing:.2px;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,68px);line-height:.95}
+h3{line-height:1}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--color-lime);margin-bottom:var(--s2)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.on-light{background:var(--color-white-warm);color:var(--color-text-dark)}
+.on-light .eyebrow{color:var(--color-lime-ink)}
+.on-soft{background:var(--color-black-soft)}
+.on-graphite{background:var(--color-graphite)}
+.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--color-text-secondary-dark);max-width:52ch}
+.on-light .lead{color:var(--color-text-muted-light)}
+
+/* knoppen: 1 primair, 1 secundair */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:var(--radius-btn);font-family:var(--fd);font-weight:800;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:background-color .2s,border-color .2s,color .2s,transform .2s;cursor:pointer}
+.btn-primary{background:var(--color-lime);color:var(--color-black)}
+.btn-primary:hover{background:var(--color-lime-hover)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-secondary{background:transparent;color:var(--color-text-light);border-color:var(--border-dark-strong)}
+.btn-secondary:hover{border-color:var(--color-lime);color:var(--color-lime)}
+.on-light .btn-secondary{color:var(--color-text-dark);border-color:rgba(8,10,9,.28)}
+.on-light .btn-secondary:hover{border-color:var(--color-text-dark);color:var(--color-text-dark)}
+.btn-primary svg,.btn-secondary svg{transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:rgba(183,242,41,.7);text-underline-offset:5px;text-decoration-thickness:2px;transition:text-decoration-color .2s}
+.link:hover{text-decoration-color:var(--color-lime)}
+.on-light .link{text-decoration-color:var(--color-lime-ink)}
+.link svg{transition:transform .2s}.link:hover svg{transform:translateX(3px)}
+
+/* HERO */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;padding:0;background:var(--color-black);isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,9,.55) 0%,rgba(8,10,9,.25) 35%,rgba(8,10,9,.88) 100%)}
+@media(min-width:768px){.hero-media::after{background:linear-gradient(90deg,rgba(8,10,9,.9) 0%,rgba(8,10,9,.6) 45%,rgba(8,10,9,.1) 100%)}}
+.hero-inner{width:100%;padding:128px var(--gut) clamp(40px,6vw,72px);max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(46px,8.6vw,104px);line-height:.9;max-width:15ch;margin-bottom:var(--s3)}
+.hero h1 span{color:var(--color-lime)}
+.hero .lead{color:rgba(244,245,241,.86);margin-bottom:var(--s4)}
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+.hero-rating{display:flex;align-items:center;gap:10px;margin-top:var(--s4);font-size:16px;color:rgba(244,245,241,.86)}
+.stars{display:inline-flex;gap:2px;color:var(--color-lime)}
+.stars svg{width:18px;height:18px}
+@media(max-width:560px){.hero-ctas .btn{width:100%}.hero-ctas{gap:var(--s2)}}
+
+/* vertrouwensstrip */
+.facts{background:var(--color-graphite);padding:0;border-top:1px solid var(--border-dark)}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr)}
+.facts li{padding:var(--s3) var(--gut);border-bottom:1px solid var(--border-dark)}
+.facts li:nth-child(odd){border-right:1px solid var(--border-dark)}
+.facts strong{display:block;font-family:var(--fd);font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--color-lime);text-transform:uppercase}
+.facts span{display:block;font-size:16px;color:var(--color-text-secondary-dark);margin-top:6px;line-height:1.4}
+@media(min-width:900px){.facts ul{grid-template-columns:repeat(4,1fr);max-width:1240px;margin:0 auto}.facts li{border-bottom:0;padding:var(--s4) var(--gut)}.facts li:nth-child(odd){border-right:0}.facts li+li{border-left:1px solid var(--border-dark)}}
+
+/* AANBOD */
+.head{max-width:1240px;margin:0 auto var(--s6);display:grid;gap:var(--s2)}
+@media(min-width:900px){.head{grid-template-columns:1fr 1fr;align-items:end;gap:var(--s6)}.head .lead{justify-self:end}}
+.offer{display:grid;gap:var(--s3);padding:var(--s5) 0;border-top:1px solid var(--border-light)}
+.offer:last-of-type{border-bottom:1px solid var(--border-light)}
+.offer-img{aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-card);background:var(--color-graphite)}
+.offer-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.offer:hover .offer-img img{transform:scale(1.03)}
+.offer-tag{display:inline-block;font-family:var(--fd);font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--color-lime-ink);margin-bottom:var(--s1)}
+.offer-tag.hot{background:var(--color-black);color:var(--color-lime);padding:4px 10px;border-radius:var(--radius-btn)}
+.offer h3{font-size:clamp(34px,4.6vw,56px);margin-bottom:var(--s2)}
+.offer p{color:var(--color-text-muted-light);max-width:44ch}
+.offer-price{margin-top:var(--s2);font-weight:700;color:var(--color-text-dark)}
+.offer-price span{font-weight:400;color:var(--color-text-muted-light)}
+.offer .link{margin-top:var(--s3)}
+.offer details{margin-top:var(--s2);max-width:44ch}
+.offer summary{cursor:pointer;font-weight:600;color:var(--color-text-dark);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border-light);list-style:none}
+.offer summary::-webkit-details-marker{display:none}
+.offer summary::after{content:"+";font-size:22px;line-height:1}
+.offer details[open] summary::after{content:"−"}
+.offer details p{margin-top:var(--s1)}
+@media(min-width:900px){
+  .offer{grid-template-columns:repeat(12,1fr);align-items:center;gap:var(--s5);padding:var(--s6) 0}
+  .offer-img{grid-column:1/8;aspect-ratio:3/2}
+  .offer-body{grid-column:8/13}
+  .offer:nth-of-type(even) .offer-img{grid-column:6/13;grid-row:1}
+  .offer:nth-of-type(even) .offer-body{grid-column:1/6;grid-row:1}
+}
+.also{display:grid;gap:var(--s2);margin-top:var(--s5)}
+.also a{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3);border:1px solid var(--border-light);border-radius:var(--radius-card);text-decoration:none;color:var(--color-text-dark);transition:border-color .2s,background-color .2s;min-height:72px}
+.also a:hover{border-color:var(--color-text-dark);background:#fff}
+.also strong{font-family:var(--fd);font-weight:900;font-size:26px;text-transform:uppercase;line-height:1;display:block}
+.also span{font-size:16px;color:var(--color-text-muted-light)}
+@media(min-width:700px){.also{grid-template-columns:1fr 1fr}}
+.more-row{margin-top:var(--s5);display:flex;justify-content:center}
+
+/* FITCHECK (donker, compact) */
+.fitcheck .container{display:grid;gap:var(--s5)}
+@media(min-width:900px){.fitcheck .container{grid-template-columns:.8fr 1.2fr;gap:var(--s6);align-items:start}}
+.fitcheck h2{margin-bottom:var(--s2)}
+.fc-wrap{border-top:1px solid var(--border-dark);padding-top:var(--s3)}
+.fc-progress{display:flex;gap:6px;margin-bottom:var(--s1)}
+.fc-progress i{flex:1;height:3px;background:var(--border-dark);display:block;position:relative;overflow:hidden}
+.fc-progress i::after{content:'';position:absolute;inset:0;background:var(--color-text-light);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.fc-progress i.done::after{transform:scaleX(1);background:var(--color-lime)}
+.fc-progress i.active::after{transform:scaleX(1)}
+.fc-counter{font-size:16px;color:var(--color-text-secondary-dark);margin-bottom:var(--s3)}
+.fc-step{display:none}.fc-step.active{display:block}
+.fc-q{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:1;margin-bottom:var(--s3)}
+.fc-options{display:flex;flex-direction:column;border-top:1px solid var(--border-dark)}
+.fc-option{font:inherit;font-size:clamp(18px,1.8vw,21px);font-weight:500;color:var(--color-text-light);background:transparent;border:0;border-bottom:1px solid var(--border-dark);padding:20px 4px;min-height:60px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);cursor:pointer;transition:background-color .2s,padding-left .25s,color .2s}
+.fc-option:hover{background:rgba(255,255,255,.04);padding-left:16px}
+.fc-option .chk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border-dark-strong);flex-shrink:0}
+.fc-option.active{background:var(--color-graphite);padding-left:16px;color:var(--color-lime)}
+.fc-option.active .chk{background:var(--color-lime);border-color:var(--color-lime)}
+.fc-back,.fc-restart{background:none;border:0;color:var(--color-text-secondary-dark);font:inherit;font-size:16px;cursor:pointer;margin-top:var(--s3);min-height:44px;padding:0}
+.fc-back:hover,.fc-restart:hover{color:var(--color-text-light)}
+.fc-restart{text-decoration:underline;display:block}
+.fc-result{display:none}.fc-result.show{display:block}
+.fc-result-eyebrow{font-family:var(--fd);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:16px;color:var(--color-lime);margin-bottom:var(--s1)}
+.fc-result-title{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.5vw,54px);line-height:.95;margin-bottom:var(--s2)}
+.fc-result-desc{color:var(--color-text-secondary-dark);margin-bottom:var(--s3);max-width:56ch}
+.fc-result-reasons{list-style:none;display:grid;gap:12px;margin-bottom:var(--s3)}
+.fc-result-reasons li{display:flex;gap:12px;align-items:flex-start}
+.fc-result-reasons svg{flex-shrink:0;margin-top:5px;color:var(--color-lime)}
+.fc-result-alt{border-top:1px solid var(--border-dark);padding-top:var(--s2);margin-bottom:var(--s3);color:var(--color-text-secondary-dark)}
+.fc-result-alt a{color:var(--color-lime)}
+.fc-result-actions{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.fc-result-actions .btn-accent{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:var(--radius-btn);background:var(--color-lime);color:var(--color-black);font-family:var(--fd);font-weight:800;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
+.fc-result-actions .btn-accent:hover{background:var(--color-lime-hover)}
+.fc-result-actions .btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:var(--radius-btn);border:1px solid var(--border-dark-strong);color:var(--color-text-light);font-family:var(--fd);font-weight:800;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
+.fc-result-actions .btn-ghost:hover{border-color:var(--color-lime);color:var(--color-lime)}
+
+/* REVIEWS */
+.reviews-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s5)}
+.score{display:flex;align-items:center;gap:var(--s2)}
+.score b{font-family:var(--fd);font-weight:900;font-size:clamp(64px,9vw,96px);line-height:.85}
+.score .stars{color:var(--color-lime-ink)}
+.score small{display:block;font-size:16px;color:var(--color-text-muted-light);margin-top:4px}
+.review-lead{font-size:clamp(20px,2vw,25px);line-height:1.45;font-weight:500;max-width:40ch;margin-bottom:var(--s2);text-wrap:pretty}
+.review-lead cite,.review-small cite{display:block;font-style:normal;font-size:16px;color:var(--color-text-muted-light);margin-top:var(--s2)}
+.review-lead cite b,.review-small cite b{color:var(--color-text-dark)}
+.review-badge{display:inline-block;font-weight:700;font-size:16px;color:var(--color-lime-ink);border:1px solid var(--color-lime-ink);padding:4px 12px;border-radius:var(--radius-btn);margin-bottom:var(--s2)}
+.reviews-grid{display:grid;gap:var(--s5);border-top:1px solid var(--border-light);padding-top:var(--s5)}
+@media(min-width:900px){.reviews-grid{grid-template-columns:1.25fr 1fr 1fr;gap:var(--s5)}.review-small{padding-left:var(--s5);border-left:1px solid var(--border-light)}}
+.review-small p{font-size:18px;line-height:1.55;text-wrap:pretty}
+.reviews .more-row{justify-content:flex-start}
+
+/* RESULTATEN */
+.results .head{margin-bottom:var(--s5)}
+.results-grid{display:grid;gap:var(--s5)}
+@media(min-width:900px){.results-grid{grid-template-columns:1fr 1.25fr 1fr;align-items:start;gap:var(--s4)}}
+.res{display:flex;flex-direction:column;gap:var(--s2)}
+@media(max-width:899px){.results-grid{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:var(--s2);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:var(--s2);margin-right:calc(var(--gut) * -1);padding-right:var(--gut);scrollbar-width:thin}.res{scroll-snap-align:start}}
+.res-photo{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--color-graphite);aspect-ratio:4/5}
+.res-photo.wide{aspect-ratio:347/255}
+.res-photo img{width:100%;height:100%;object-fit:cover}
+.res-badge{position:absolute;left:12px;bottom:12px;background:var(--color-black);color:var(--color-lime);font-family:var(--fd);font-weight:900;font-size:34px;line-height:1;padding:8px 14px;border-radius:var(--radius-btn)}
+.res-badge small{font-size:16px;margin-left:2px;color:var(--color-text-light)}
+.res-badge.r{left:auto;right:12px}
+.res figcaption{display:grid;gap:var(--s2);align-content:start}
+.res h3{font-size:clamp(28px,3vw,36px)}
+.res .sub{color:var(--color-text-secondary-dark);margin-top:-8px}
+.res p{color:rgba(244,245,241,.82)}
+.res blockquote{border-left:2px solid var(--color-lime);padding-left:var(--s2);font-size:19px;line-height:1.45;color:var(--color-text-light)}
+.res blockquote cite{display:block;font-style:normal;font-size:16px;color:var(--color-text-secondary-dark);margin-top:6px}
+.res ul{list-style:none;display:grid;gap:6px}
+.res li b{font-family:var(--fd);text-transform:uppercase;font-size:20px;letter-spacing:.3px;margin-right:8px}
+.res li{color:rgba(244,245,241,.82)}
+.res details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--color-lime)}
+.res details summary::after{content:" →";margin-left:8px}
+.res details div{display:grid;gap:12px;margin-top:var(--s1)}
+.res details p{font-size:17px}
+
+/* CLUB / RONDLEIDING */
+.club .container{display:grid;gap:var(--s5)}
+@media(min-width:900px){.club .container{grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:center}}
+.club video{width:100%;aspect-ratio:9/16;max-height:78vh;object-fit:cover;border-radius:var(--radius-card);background:var(--color-black);margin:0 auto}
+@media(max-width:899px){.club video{aspect-ratio:16/10;max-height:none}}
+.club h2{margin-bottom:var(--s2)}
+.club .lead{margin-bottom:var(--s4)}
+.club-photo{padding:0}
+.club-photo img{width:100%;aspect-ratio:16/9;max-height:80vh;object-fit:cover;object-position:50% 58%}
+@media(max-width:640px){.club-photo img{aspect-ratio:4/5}}
+
+/* SLOT-CTA */
+.final{text-align:center}
+.final h2{font-size:clamp(48px,9vw,120px);line-height:.88;margin-bottom:var(--s3)}
+.final h2 span{color:var(--color-lime)}
+.final .lead{margin:0 auto var(--s4)}
+.final-actions{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
+.final-actions .btn-primary{min-width:min(320px,100%)}
+.final-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin-top:var(--s1)}
+.final-sub a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--color-text-light);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--border-dark-strong)}
+.final-sub a:hover{text-decoration-color:var(--color-lime);color:var(--color-lime)}
+.final-sub svg{color:#25D366}
+
+/* FAQ */
+.faq .container{max-width:860px}
+.faq h2{margin-bottom:var(--s5)}
+.faq-item{border-top:1px solid var(--border-light)}
+.faq-item:last-child{border-bottom:1px solid var(--border-light)}
+.faq-q{width:100%;background:none;border:0;color:var(--color-text-dark);text-align:left;padding:24px 0;min-height:64px;font-family:var(--fd);font-size:clamp(21px,2.4vw,26px);font-weight:800;text-transform:uppercase;letter-spacing:.3px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.faq-q:hover{color:var(--color-lime-ink)}
+.faq-q .plus{width:32px;height:32px;border:1px solid rgba(8,10,9,.28);border-radius:var(--radius-btn);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s,background-color .25s}
+.plus svg{transition:transform .25s}
+.faq-item.open .plus{background:var(--color-lime);border-color:var(--color-lime)}
+.faq-item.open .plus svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-a{max-height:400px}
+.faq-a-inner{padding:0 var(--s5) 24px 0;color:var(--color-text-muted-light);max-width:62ch}
+.faq-a-inner a{color:var(--color-lime-ink)}
+
+/* LOKAAL + FOOTER */
+footer{background:var(--color-black-soft);border-top:1px solid var(--border-dark);padding:var(--s6) 0 var(--s4)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--s5);margin-bottom:var(--s5)}
+.f-brand .f-logo{font-family:var(--fd);font-size:26px;font-weight:900;letter-spacing:4px;margin-bottom:14px}
+.f-brand .f-logo span{color:var(--color-lime)}
+.f-brand p{font-size:16px;color:var(--color-text-secondary-dark);max-width:34ch}
+.f-col h4{font-size:14px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--color-text-secondary-dark);margin-bottom:var(--s2)}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.f-col ul a{font-size:16px;color:rgba(244,245,241,.72);text-decoration:none;display:inline-block;padding:4px 0}
+.f-col ul a:hover{color:var(--color-lime)}
+.f-bottom{border-top:1px solid var(--border-dark);padding-top:var(--s3);display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
+.f-bottom p{font-size:14px;color:var(--color-text-secondary-dark)}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;gap:var(--s4) var(--s3)}.f-brand{grid-column:1/-1}}
+.wa-float{position:fixed;bottom:16px;right:16px;z-index:198;display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;text-decoration:none;padding:14px 18px 14px 14px;border-radius:var(--radius-btn);font-family:var(--fd);font-weight:800;font-size:15px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.wa-float.show{opacity:1;pointer-events:auto;transform:none}
+@media(min-width:769px){.wa-float{bottom:28px;right:28px}}
+@media(max-width:400px){.wa-float span{display:none}.wa-float{padding:14px;border-radius:50%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* nav (ongewijzigd uit de huidige homepage) */
+  #nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .35s}
+  nav.scrolled{background:rgba(8,10,9,.96);backdrop-filter:blur(18px);padding:14px 40px;border-bottom:1px solid rgba(183,242,41,.1)}
+  .logo{font-family:var(--fd);font-size:28px;font-weight:900;letter-spacing:4px;color:var(--white);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+  .nav-links a{color:rgba(255,255,255,.55);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--white)}
+  .nav-btn{background:var(--accent)!important;color:var(--black)!important;padding:11px 24px;font-weight:700!important;letter-spacing:1px!important;border-radius:var(--radius-btn);transition:background .2s!important}
+  .nav-btn:hover{background:var(--color-lime-hover)!important}
+
+  /* nav dropdown (desktop) */
+  .nav-links .has-sub{position:relative}
+  .nav-links .has-sub > a{display:inline-flex;align-items:center;gap:6px;cursor:default}
+  .nav-links .has-sub > a::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s,border-color .2s;opacity:.6}
+  .nav-links .has-sub:hover > a::after,.nav-links .has-sub:focus-within > a::after{border-color:var(--accent);transform:rotate(225deg) translate(-2px,-2px);opacity:1}
+  .nav-submenu{position:absolute;top:100%;left:-18px;min-width:280px;background:rgba(8,10,9,.97);backdrop-filter:blur(20px);border:1px solid rgba(183,242,41,.12);padding:14px;display:flex;flex-direction:column;list-style:none;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:210;margin-top:14px}
+  .nav-links .has-sub:hover .nav-submenu,.nav-links .has-sub:focus-within .nav-submenu{opacity:1;visibility:visible;transform:none}
+  .nav-submenu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:transparent}
+  .nav-submenu li{margin:0}
+  .nav-submenu a{display:flex;flex-direction:column;gap:3px;padding:13px 14px;font-size:15px;font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-submenu a:last-child{border-bottom:0}
+  .nav-submenu a small{font-family:var(--fb);font-size:13px;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.3px;text-transform:none}
+  .nav-submenu a:hover{color:var(--accent);background:rgba(183,242,41,.04)}
+
+  /* mobile hamburger + drawer */
+  .nav-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--white);cursor:pointer;transition:border-color .2s,background .2s}
+  .nav-toggle:hover{border-color:var(--accent);background:rgba(183,242,41,.06)}
+  .nav-toggle svg{display:block}
+  .nav-toggle .icon-close{display:none}
+  body.nav-open .nav-toggle .icon-open{display:none}
+  body.nav-open .nav-toggle .icon-close{display:block}
+  body.nav-open{overflow:hidden}
+  .nav-drawer{position:fixed;inset:0;background:rgba(8,10,9,.97);backdrop-filter:blur(20px);z-index:190;padding:96px 28px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;border-bottom:1px solid rgba(183,242,41,.12)}
+  body.nav-open .nav-drawer{opacity:1;transform:none;pointer-events:auto}
+  .nav-drawer a{display:flex;align-items:center;justify-content:space-between;padding:18px 4px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--white);text-decoration:none;font-family:var(--fd);font-weight:800;font-size:24px;letter-spacing:1px;text-transform:uppercase;transition:color .2s,padding .2s}
+  .nav-drawer a::after{content:"→";color:rgba(255,255,255,.25);transition:color .2s,transform .2s}
+  .nav-drawer a:hover,.nav-drawer a:focus-visible{color:var(--accent);padding-left:10px}
+  .nav-drawer a:hover::after,.nav-drawer a:focus-visible::after{color:var(--accent);transform:translateX(4px)}
+  .nav-drawer .drawer-cta{margin-top:22px;background:var(--accent);color:var(--black);border:0;padding:18px 22px;justify-content:center;font-size:14px;letter-spacing:2px}
+  .nav-drawer .drawer-cta::after{color:var(--black)}
+  .nav-drawer .drawer-foot{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:6px;font-family:var(--fb);font-size:14px;font-weight:500;color:rgba(255,255,255,.45);letter-spacing:.3px;text-transform:none;border:0}
+  .nav-drawer .drawer-foot::after{display:none}
+  .nav-drawer .drawer-foot a{font-family:var(--fb);font-size:14px;font-weight:500;padding:6px 0;border:0;color:rgba(255,255,255,.55);text-transform:none;letter-spacing:.3px}
+  .nav-drawer .drawer-foot a::after{display:none}
+  .nav-drawer .drawer-foot a:hover{color:var(--accent);padding-left:0}
+
+  /* mobile drawer submenu */
+  .nav-drawer .drawer-group{border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-drawer .drawer-group > a{border-bottom:0}
+  .nav-drawer .drawer-sub{list-style:none;display:flex;flex-direction:column;padding:0 0 14px 4px;margin:-6px 0 0 0}
+  .nav-drawer .drawer-sub a{font-family:var(--fb);font-weight:500;font-size:16px;letter-spacing:.3px;text-transform:none;color:rgba(255,255,255,.65);padding:13px 0 13px 18px;min-height:44px;display:flex;align-items:center;border-bottom:0;position:relative}
+  .nav-drawer .drawer-sub a::before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:rgba(183,242,41,.6);transform:translateY(-50%)}
+  .nav-drawer .drawer-sub a::after{display:none}
+  .nav-drawer .drawer-sub a:hover{color:var(--accent);padding-left:24px}
+
+#nav{padding:16px var(--gut)}
+nav.scrolled{padding:12px var(--gut)}
+@media(max-width:1100px){.nav-links{display:none}.nav-toggle{display:inline-flex}}
+
+</style>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a href="#aanbod" class="skip">Direct naar het aanbod</a>
+<nav id="nav" role="navigation" aria-label="Hoofdnavigatie">
+  <a href="/" class="logo" aria-label="Fit Up Leiderdorp homepage"><img src="/assets/images/logo-mark-on-dark.webp" alt="Fit Up Leiderdorp" style="height:34px;width:auto;display:block"></a>
+  <ul class="nav-links">
+    <li><a href="/" class="active" aria-current="page">Home</a></li>
+    <li class="has-sub">
+      <a href="/trainingsaanbod/">Trainingsaanbod</a>
+      <ul class="nav-submenu">
+        <li><a href="/trainingsaanbod/personal-training/">1-op-1 PT <small>Volledig persoonlijke coaching</small></a></li>
+        <li><a href="/trainingsaanbod/personal-training/#duo-training">Duo Training <small>Samen trainen, 1-op-2</small></a></li>
+        <li><a href="/trainingsaanbod/sgpt-small-group-personal-training/">Small Group <small>Kleine vaste groep, max. 4</small></a></li>
+        <li><a href="/trainingsaanbod/groepslessen/">Groepslessen <small>Gecoacht, op vaste tijden</small></a></li>
+      </ul>
+    </li>
+    <li><a href="/online-coaching/">Online Coaching</a></li><li><a href="/calorie-calculator/">Calculator</a></li>
+    <li><a href="/tarieven/">Tarieven</a></li>
+    <li><a href="/over-fit-up/">Over Fit Up</a></li>
+    <li><a href="/jeugdsport-leiderdorp/">Jeugdsport</a></li>
+    <li><a href="/nieuws/">Nieuws</a></li>
+    <li><a href="/gratis-intake/" class="nav-btn">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-drawer">
+    <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</nav>
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <a href="/" class="active">Home</a>
+  <div class="drawer-group">
+    <a href="/trainingsaanbod/">Trainingsaanbod</a>
+    <ul class="drawer-sub">
+      <li><a href="/trainingsaanbod/personal-training/">1-op-1 PT</a></li>
+      <li><a href="/trainingsaanbod/personal-training/#duo-training">Duo Training</a></li>
+      <li><a href="/trainingsaanbod/sgpt-small-group-personal-training/">Small Group</a></li>
+      <li><a href="/trainingsaanbod/groepslessen/">Groepslessen</a></li>
+    </ul>
+  </div>
+  <a href="/online-coaching/">Online Coaching</a><a href="/calorie-calculator/">Calculator</a>
+  <a href="/tarieven/">Tarieven</a>
+  <a href="/over-fit-up/">Over Fit Up</a>
+  <a href="/jeugdsport-leiderdorp/">Jeugdsport</a>
+  <a href="/nieuws/">Nieuws</a>
+  <a href="/gratis-intake/" class="drawer-cta">Contact</a>
+</div>
+
+<header class="hero" role="banner">
+  <div class="hero-media" aria-hidden="true">
+    <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/images/moment-hero-final-poster.webp">
+      <source src="/assets/videos/moment-hero-final-mobile-9x16.mp4?v=2" type="video/mp4" media="(max-width: 767px)">
+      <source src="/assets/videos/moment-hero-final-desktop-16x9.mp4?v=2" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow">Rust. Structuur. Resultaat.</p>
+    <h1>Sportschool &amp; personal training in <span>Leiderdorp</span></h1>
+    <p class="lead">Kleinschalige fitnessclub met persoonlijke begeleiding. Train met een coach, in een kleine groep of zelfstandig.</p>
+    <div class="hero-ctas">
+      <a href="/gratis-intake/" class="btn btn-primary">Plan gratis intake <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#aanbod" class="link">Bekijk het aanbod</a>
+    </div>
+    <div class="hero-rating" aria-label="Beoordeeld met 4,9 van 5 sterren op basis van 86 Google-reviews">
+      <span class="stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+      <span><strong>4,9</strong> uit 86 Google-reviews</span>
+    </div>
+  </div>
+</header>
+
+<section class="facts" aria-label="Fit Up in het kort">
+  <ul>
+    <li><strong>24/7</strong><span>Toegang met een 24/7-abonnement</span></li>
+    <li><strong>Max. 4</strong><span>Personen per Small Group PT</span></li>
+    <li><strong>4,9</strong><span>Gemiddeld, uit 86 Google-reviews</span></li>
+    <li><strong>Gratis</strong><span>Parkeren voor de deur</span></li>
+  </ul>
+</section>
+
+
+<section class="on-light" id="aanbod" aria-labelledby="aanbod-h">
+  <div class="container">
+    <div class="head">
+      <div><p class="eyebrow">Trainingsaanbod</p><h2 id="aanbod-h">Kies jouw aanpak</h2></div>
+      <p class="lead">Van 1-op-1 tot samen trainen. Alles met een plan, en altijd een coach die weet wie je bent.</p>
+    </div>
+    
+    <article class="offer">
+      <a class="offer-img" href="/trainingsaanbod/sgpt-small-group-personal-training/" tabindex="-1" aria-hidden="true"><img src="/assets/images/ad-sgpt-squat.webp" alt="" loading="lazy" decoding="async" style="object-position:35% 62%"></a>
+      <div class="offer-body">
+        <span class="offer-tag hot">Meest gekozen</span>
+        <h3>Small Group<br>Personal Training</h3>
+        <p>Persoonlijke coaching in groepen van maximaal 4 personen. Inclusief voedingsbegeleiding en 24/7 fitness.</p>
+        
+        <p class="offer-price">Vanaf €149 <span>per 4 weken</span></p>
+        <a href="/trainingsaanbod/sgpt-small-group-personal-training/" class="link">Bekijk Small Group Training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+    
+    <article class="offer">
+      <a class="offer-img" href="/trainingsaanbod/personal-training/" tabindex="-1" aria-hidden="true"><img src="/assets/images/ad-pt-squat2.jpg" alt="" loading="lazy" decoding="async" style="object-position:55% 50%"></a>
+      <div class="offer-body">
+        <span class="offer-tag">1-op-1</span>
+        <h3>Personal<br>Training</h3>
+        <p>Maximale aandacht en maatwerk voor jouw specifieke doel. Volledig persoonlijk schema en voedingsplan.</p>
+        
+        <p class="offer-price">Vanaf €300 <span>per 4 weken</span></p>
+        <a href="/trainingsaanbod/personal-training/" class="link">Bekijk Personal Training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+    
+    <article class="offer">
+      <a class="offer-img" href="/trainingsaanbod/groepslessen/" tabindex="-1" aria-hidden="true"><img src="/assets/images/groepslessen-zaal.webp" alt="" loading="lazy" decoding="async" style="object-position:60% 55%"></a>
+      <div class="offer-body">
+        <span class="offer-tag">Samen trainen</span>
+        <h3>Groeps&shy;lessen</h3>
+        <p>Boksfit, HIIT, Hyrox-style, Bodypump en meer. Energie en motivatie in kleinschalig groepsverband.</p>
+        
+        <p class="offer-price">All-Inclusive <span>vanaf €53,50 per 4 weken</span></p>
+        <a href="/trainingsaanbod/groepslessen/" class="link">Ontdek onze groepslessen <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+    
+    <article class="offer">
+      <a class="offer-img" href="/trainingsaanbod/24-7-fitness/" tabindex="-1" aria-hidden="true"><img src="/assets/images/247-fitnessvloer.webp" alt="" loading="lazy" decoding="async" style="object-position:62% 50%"></a>
+      <div class="offer-body">
+        <span class="offer-tag">Zelfstandig</span>
+        <h3>Trainen<br>&amp; 24/7</h3>
+        <p>Train zelfstandig wanneer het jou uitkomt, als aanvulling op je coaching.</p>
+        <details><summary>Wat staat er in de zaal?</summary><p>Dumbbells tot 40 kg en Concept2 rowers. Plate-loaded en pin-loaded apparaten: 11 voor de benen (o.a. pendulum squat, smithmachine, hip thrust, leg curl) en 14 voor de bovenkant (o.a. lat pulldown, seated row, incline chest press).</p></details>
+        <p class="offer-price">Vanaf €48,50 <span>per 4 weken</span></p>
+        <a href="/trainingsaanbod/24-7-fitness/" class="link">Ontdek 24/7 fitness <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+    <div class="also">
+      <a href="/online-coaching/"><div><strong>Online coaching</strong><span>Persoonlijk plan met vaste check-ins. Vanaf €120 per maand.</span></div><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="/jeugdsport-leiderdorp/"><div><strong>Jeugdsport</strong><span>Judo, kickboksen en boksen na schooltijd.</span></div><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="more-row"><a href="/tarieven/" class="btn btn-secondary">Bekijk alle tarieven <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+
+
+<section class="fitcheck" id="fitcheck" aria-labelledby="fitcheck-h">
+  <div class="container">
+    <div>
+      <p class="eyebrow">Fitcheck</p>
+      <h2 id="fitcheck-h">Wat past bij jou?</h2>
+      <p class="lead">Drie korte vragen, direct een persoonlijk advies. Geen naam of e-mail nodig.</p>
+    </div>
+    <div class="fc-wrap">
+      <div class="fc-progress" id="fc-progress" aria-hidden="true"></div>
+      <div class="fc-counter" id="fc-counter">Vraag 1 van 3</div>
+
+      <div class="fc-step active" data-step="1">
+        <div class="fc-q">Wat is je belangrijkste doel?</div>
+        <div class="fc-options" data-q="q1">
+          <button type="button" class="fc-option" data-value="afvallen">Afvallen en strakker worden<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="sterker">Sterker en gespierder worden<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="energie">Fitter en energieker worden<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="structuur">Weer structuur en discipline in mijn week<span class="chk"></span></button>
+        </div>
+      </div>
+
+      <div class="fc-step" data-step="2">
+        <div class="fc-q">Hoe train je het liefst?</div>
+        <div class="fc-options" data-q="q2">
+          <button type="button" class="fc-option" data-value="pt">Helemaal 1-op-1, alleen ik en de coach<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="duo">Samen met een partner of vriend(in)<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="sgpt">In een klein, vast groepje<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="groep">In een groepsles op een vast moment<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="zelfstandig">Zelfstandig, op mijn eigen tempo en tijden<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="online">Online, met een coach die op afstand meekijkt<span class="chk"></span></button>
+        </div>
+        <button type="button" class="fc-back">← Vorige</button>
+      </div>
+
+      <div class="fc-step" data-step="3">
+        <div class="fc-q">Wat heb je het meeste nodig?</div>
+        <div class="fc-options" data-q="q3">
+          <button type="button" class="fc-option" data-value="correctie">Iemand die me scherp houdt en corrigeert<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="vastmoment">Een vast moment dat ik niet oversla<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="gezelligheid">Gezelligheid en motivatie van anderen<span class="chk"></span></button>
+          <button type="button" class="fc-option" data-value="opmaat">Een schema dat volledig op mij is afgestemd<span class="chk"></span></button>
+        </div>
+        <button type="button" class="fc-back">← Vorige</button>
+      </div>
+
+      <div class="fc-result" id="fc-result">
+        <div class="fc-result-eyebrow">Dit past waarschijnlijk het beste bij jou</div>
+        <div class="fc-result-title" id="fc-result-title"></div>
+        <p class="fc-result-desc" id="fc-result-desc"></p>
+        <ul class="fc-result-reasons" id="fc-result-reasons"></ul>
+        <div class="fc-result-actions">
+          <a href="#" id="fc-result-cta" class="btn-accent">Bespreek mijn advies</a>
+          <a href="#" id="fc-result-link" class="btn-ghost">Bekijk deze trainingsvorm</a>
+        </div>
+        <button type="button" class="fc-restart" id="fc-restart">Opnieuw beginnen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="reviews on-light" aria-labelledby="reviews-h">
+  <div class="container">
+    <div class="reviews-top">
+      <div><p class="eyebrow">Google reviews</p><h2 id="reviews-h">Wat sporters zeggen</h2></div>
+      <div class="score"><b>4,9</b><div><span class="stars" aria-label="4,9 van de 5 sterren"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><small>86 beoordelingen</small></div></div>
+    </div>
+    <div class="reviews-grid">
+      <figure class="review-lead-wrap">
+        <span class="review-badge">−20 kg in een half jaar</span>
+        <blockquote class="review-lead">Ik sport inmiddels al 2,5 jaar met veel plezier bij deze fijne sportschool. Onder begeleiding van Patrick Hollander ben ik destijds gestart met krachttraining en ben ik binnen een half jaar 20 kilo afgevallen. … Patrick maakt net dat verschil om door te zetten om je doelen te behalen en daarna je behaalde resultaten te behouden.
+          <cite><b>Sandra Ginter</b> · Google, juni 2026</cite></blockquote>
+      </figure>
+      <figure class="review-small"><blockquote><p>Vanaf het kennismakingsgesprek voelde ik mij welkom bij Fit-Up Leiderdorp. Er werd direct meegedacht wat ik met enkele blessures wel kon doen. Als beginner in de sportschool had ik nooit verwacht na enkele maanden helemaal zelfstandig te gaan sporten. …</p><cite><b>Raymond Kooij</b> · Google, december 2026</cite></blockquote></figure>
+      <figure class="review-small"><blockquote><p>Hele fijne sportschool. … Ik doe de SGPT en diverse lessen of ga zelf trainen. Alsof je de huiskamer binnen stapt. Een sportschool met oprechte aandacht en waar je geen nummer bent en ze je kennen bij naam. …</p><cite><b>Miriam Pronk-Bakker</b> · Google, december 2026</cite></blockquote></figure>
+    </div>
+    <div class="more-row"><a href="https://www.google.com/maps/place/Fit+Up/@52.1635236,4.5206114,17z/data=!4m8!3m7!1s0x47c5c56b933b1965:0x573b4f38b4018ef5!8m2!3d52.1635236!4d4.5206114!9m1!1b1!16s%2Fg%2F11fspzjr86?hl=nl" class="link" target="_blank" rel="noopener">Lees alle 86 reviews op Google <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+
+
+<section class="results on-soft" aria-labelledby="results-h">
+  <div class="container">
+    <div class="head">
+      <div><p class="eyebrow">Resultaten</p><h2 id="results-h">Echte mensen.<br>Echte resultaten.</h2></div>
+      <p class="lead">Geen standaard aanpak. We kijken naar jouw doel, jouw leven en wat jij nodig hebt om resultaat vol te houden.</p>
+    </div>
+    <div class="results-grid" role="region" aria-label="Resultaten van klanten" tabindex="0">
+      <figure class="res">
+        <div class="res-photo"><picture><source media="(max-width:767px)" type="image/webp" srcset="/assets/images/testi-danielle-sq-480.webp 480w, /assets/images/testi-danielle-sq-800.webp 800w" sizes="100vw"><img src="/assets/images/result-danielle.webp" alt="Danielle samen met coach Patrick bij Fit Up Leiderdorp" width="1127" height="2000" loading="lazy" decoding="async"></picture><span class="res-badge">−15,5<small>kg</small></span></div>
+        <figcaption>
+          <h3>Danielle</h3>
+          <p class="sub">Meer discipline, structuur en energie</p>
+          <p>Ze begon zonder sportervaring en zocht vooral discipline en structuur. Vooral het mentale gedeelte van afvallen vond ze lastig — tot de wekelijkse weging en persoonlijke begeleiding haar precies de stok achter de deur gaven die ze nodig had.</p>
+          <blockquote>Doen! Patrick en zijn team geven je precies het duwtje dat je nodig hebt.</blockquote>
+          <details>
+            <summary>Lees haar verhaal</summary>
+            <div >
+              <p>Danielle stond echt op nul: weinig sportervaring en geen idee waar te beginnen. Ze wilde vooral meer discipline en structuur, en afvallen. Niet de training was het lastigst, maar het mentale gedeelte — het volhouden als het even tegenzit.</p>
+              <p>Bij de hybride coaching van Fit Up gaat ze zelf aan de slag met haar voeding en training, en komt ze wekelijks wegen en meten bij de studio. Die wekelijkse afspraak werd al snel een moment om naar uit te kijken: niet alleen een check, maar een moment om samen te kijken hoe het gaat en waar nodig nieuwe doelen te stellen.</p>
+              <p>Omdat haar voeding en training steeds werden afgestemd op haar voortgang, voelde de begeleiding nooit algemeen — ze kreeg complimenten als het goed ging, en een steuntje in de rug op de momenten dat ze dat nodig had.</p>
+              <p>Het resultaat: 15,5 kg lichter, meer conditie en energie, en beter inzicht in hoe haar eigen lichaam werkt.</p>
+              <p>&ldquo;De begeleiding, de motivatie wanneer ik het nodig had en een stevig gesprek als het even niet ging — dat heeft het grootste verschil gemaakt,&rdquo; vertelt Danielle.</p>
+            </div>
+          </details>
+        </figcaption>
+      </figure>
+      <figure class="res">
+        <div class="res-photo"><picture><source media="(max-width:767px)" type="image/webp" srcset="/assets/images/testi-julia-monique-sq-480.webp 480w, /assets/images/testi-julia-monique-sq-800.webp 800w" sizes="100vw"><img src="/assets/images/result-julia-monique.webp" alt="Julia en Monique samen tijdens personal training bij Fit Up Leiderdorp" width="760" height="950" loading="lazy" decoding="async"></picture><span class="res-badge">−4<small>kg</small></span><span class="res-badge r">−15<small>kg</small></span></div>
+        <figcaption>
+          <h3>Samen gestart. Ieder een eigen plan.</h3>
+          <p class="sub">Julia &amp; Monique</p>
+          <p>Samen trainen. Elkaar motiveren. Ieder een plan dat past bij je eigen leven.</p>
+          <ul>
+            <li><b>Julia</b>−4 kg · fitter · meer energie · meer vertrouwen</li>
+            <li><b>Monique</b>−15 kg · meer energie · betere conditie · meer zelfvertrouwen</li>
+          </ul>
+          <blockquote>Voorheen begon ik iedere maandag opnieuw. Nu weet ik wat voor mij werkt en kan ik het volhouden.<cite>— Julia</cite></blockquote>
+          <blockquote>Ik weet zeker dat ik dit niet in mijn eentje had volgehouden.<cite>— Monique</cite></blockquote>
+          <details>
+            <summary>Lees hun verhaal</summary>
+            <div >
+              <p>Monique was degene die als eerste bij Fit Up begon. Na lange tijd weinig aan sport te hebben gedaan, wilde ze fitter worden, afvallen en eindelijk weer structuur krijgen. Krachttraining met persoonlijke begeleiding gaf haar precies de stok achter de deur die ze nodig had.</p>
+              <p>Ze dacht eerst dat afvallen vooral betekende dat ze minder moest eten. Inmiddels weet ze dat het juist gaat om beter eten, voldoende eiwitten en een structuur die ze kan volhouden. Patrick denkt met haar mee hoe ze dat zo eenvoudig mogelijk volhoudt, en helpt haar weer op weg als ze haar structuur even kwijt is — zonder dat het voelt als pushen.</p>
+              <p>Julia zag die verandering van dichtbij en besloot zelf ook te beginnen. Samen trainen bleek voor allebei een groot voordeel: als één van hen geen zin heeft, zegt de ander gewoon &ldquo;kom op, we gaan sporten.&rdquo; Toch volgen ze niet hetzelfde plan — Julia wilde af van het patroon waarin iedere maandag opnieuw een streng dieet begon en zocht een aanpak die past bij haar eigen leven. Training, voeding en begeleiding worden daarom voor allebei apart afgestemd op leeftijd, lichaam en doelen.</p>
+              <p>&ldquo;Anders was ik waarschijnlijk alweer afgehaakt en sponsorde ik alleen nog maar de sportschool,&rdquo; lacht Monique.</p>
+            </div>
+          </details>
+        </figcaption>
+      </figure>
+      <figure class="res">
+        <div class="res-photo wide"><picture><source media="(max-width:767px)" type="image/webp" srcset="/assets/images/testi-marja-sq-480.webp 480w, /assets/images/testi-marja-sq-800.webp 800w" sizes="100vw"><img src="/assets/images/result-marja.webp" alt="Marja — voor en na 13 kilo afvallen bij Fit Up Leiderdorp" width="347" height="255" loading="lazy" decoding="async"></picture><span class="res-badge">−13<small>kg</small></span></div>
+        <figcaption>
+          <h3>Marja</h3>
+          <p class="sub">Meer energie, plezier in sporten terug</p>
+          <p>Ze voelde zich niet fit en had weinig energie. Wandelen en fietsen alleen gaven onvoldoende motivatie — groepstraining en begeleiding bij Fit Up hielpen haar weer structuur en plezier te vinden. Inmiddels is ze 13 kg afgevallen.</p>
+          <blockquote>Ik heb mijn zin in sporten weer teruggevonden.</blockquote>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section class="club on-graphite" aria-labelledby="club-h">
+  <div class="container">
+    <video controls playsinline preload="metadata" aria-label="Rondleiding door Fit Up Leiderdorp">
+      <source src="/assets/videos/rondleiding-fit-up.mp4" type="video/mp4">
+    </video>
+    <div>
+      <p class="eyebrow">Virtuele rondleiding</p>
+      <h2 id="club-h">Loop alvast naar binnen</h2>
+      <p class="lead">Nieuwsgierig hoe het eruitziet voordat je langskomt? In deze korte rondleiding neemt Patrick je mee door de club, van de entree tot de trainingsruimte.</p>
+      <a href="/gratis-intake/" class="btn btn-primary">Plan gratis intake <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="club-photo"><img src="/assets/images/club-strip-new.webp" width="1440" height="1388" loading="lazy" decoding="async" alt="Toorx smith machine met verstelbaar bankje in de trainingsruimte van Fit Up Leiderdorp"></section>
+
+
+<section class="final on-soft" id="intake-plannen" aria-labelledby="final-h">
+  <div class="container">
+    <p class="eyebrow">Gratis &amp; vrijblijvend</p>
+    <h2 id="final-h">Plan je <span>gratis intake</span></h2>
+    <p class="lead">Kies direct een moment dat jou uitkomt, of stuur een appje of mail. Geen verplichtingen, geen inschrijfgeld.</p>
+    <div class="final-actions">
+      <a href="/gratis-intake/" class="btn btn-primary">Kies een moment <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="final-sub">
+        <a href="https://wa.me/31648776322?text=Hi%20Fit%20Up%2C%20ik%20wil%20graag%20een%20gratis%20intake%20inplannen." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg> Appen via WhatsApp</a>
+        <a href="mailto:patrick@fitupleiderdorp.nl">Mail ons</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="faq on-light" aria-labelledby="faq-h">
+  <div class="container">
+    <p class="eyebrow">Veelgestelde vragen</p>
+    <h2 id="faq-h">Goed om te weten</h2>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="true">
+          Wat kost Fit Up Leiderdorp?
+          <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Dat hangt af van de begeleiding die bij je past: Small Group PT vanaf €149, Personal Training vanaf €300 en 24/7 Fitness vanaf €48,50 — steeds per 4 weken. Bekijk de <a href="/tarieven/">volledige tarieven</a> of vraag het tijdens je gratis intake.</div></div>
+      </div>
+<div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is Fit Up Leiderdorp 24 uur per dag open?
+          <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Met een 24/7 Fitness-abonnement wel: je traint dag en nacht met je persoonlijke QR-code. Personal training en groepslessen volgen een vast rooster.</div></div>
+      </div>
+<div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Wat is een gratis intake bij Fit Up?
+          <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Een vrijblijvend gesprek waarin we je doel, situatie en agenda bespreken. Daarna adviseren we eerlijk welke vorm van begeleiding het beste bij je past — zonder verplichtingen.</div></div>
+      </div>
+<div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Waar is Fit Up Leiderdorp?
+          <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Weversbaan 9 in Leiderdorp, met gratis parkeren voor de deur. Goed bereikbaar vanuit Leiden, Zoeterwoude, Alphen aan den Rijn en Voorschoten.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOKALE PAGINA'S -->
+<section style="background:var(--color-black-soft);padding:32px 0" aria-labelledby="lokaal-heading">
+  <style>
+    .ll-accordion { border-top: 1px solid rgba(255,255,255,.08); }
+    .ll-accordion-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; font-family: var(--fd); font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.75); padding: 18px 4px; min-height: 44px; }
+    .ll-accordion-summary::-webkit-details-marker { display: none; }
+    .ll-accordion-icon { flex-shrink: 0; color: var(--accent); transition: transform .25s ease; }
+    .ll-accordion[open] .ll-accordion-icon { transform: rotate(180deg); }
+    .ll-accordion-body { padding: 8px 4px 28px; }
+    .seo-ll-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; margin-top: 12px; }
+    .seo-ll-group-label { font-family: var(--fd); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-secondary-dark); margin-bottom: 14px; }
+    .seo-ll-group ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .seo-ll-group a { color: var(--color-text-secondary-dark); text-decoration: none; font-size: 15px; line-height: 1.4; transition: color .2s; }
+    .seo-ll-group a:hover { color: var(--accent); }
+    @media (max-width: 780px) { .seo-ll-groups { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .seo-ll-groups { grid-template-columns: 1fr; } }
+  </style>
+  <div class="container">
+    <details class="ll-accordion" id="lokaal-heading">
+      <summary class="ll-accordion-summary">
+        Meer over onze programma&apos;s en regio&apos;s
+        <svg class="ll-accordion-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="ll-accordion-body">
+    <div class="seo-ll-groups">
+      <div class="seo-ll-group">
+        <div class="seo-ll-group-label">Trainingsvormen</div>
+        <ul>
+          <li><a href="/sportschool-leiderdorp/">Sportschool Leiderdorp</a></li>
+          <li><a href="/fitnessclub-leiderdorp/">Fitnessclub Leiderdorp</a></li>
+          <li><a href="/personal-training-leiderdorp/">Personal Training Leiderdorp</a></li>
+          <li><a href="/small-group-personal-training-leiderdorp/">Small Group PT Leiderdorp</a></li>
+          <li><a href="/krachttraining-leiderdorp/">Krachttraining Leiderdorp</a></li>
+          <li><a href="/calorie-calculator/">Calorie calculator</a></li>
+        </ul>
+      </div>
+      <div class="seo-ll-group">
+        <div class="seo-ll-group-label">Voor jouw doel</div>
+        <ul>
+          <li><a href="/fitness-voor-beginners-leiderdorp/">Fitness voor beginners</a></li>
+          <li><a href="/fitness-40-plus-leiderdorp/">Fitness 40+</a></li>
+          <li><a href="/veteranenkorting/">Veteranenkorting</a></li>
+          <li><a href="/bedrijfsfitness/">Bedrijfsfitness</a></li>
+          <li><a href="/vrouwen-fitness-leiderdorp/">Vrouwen fitness</a></li>
+          <li><a href="/spiermassa-opbouwen-leiderdorp/">Spiermassa opbouwen</a></li>
+          <li><a href="/hyrox-training-leiderdorp/">Hyrox training</a></li>
+          <li><a href="/afvallen-leiderdorp/">Afvallen Leiderdorp</a></li>
+          <li><a href="/voedingscoach-leiderdorp/">Voedingscoach Leiderdorp</a></li>
+          <li><a href="/krachttraining-vrouwen-40-plus/">Krachttraining vrouwen 40+</a></li>
+          <li><a href="/spieropbouw-na-40/">Spieropbouw na je 40e</a></li>
+          <li><a href="/afvallen-na-40/">Afvallen na 40</a></li>
+          <li><a href="/afvallen-tijdens-overgang/">Afvallen tijdens de overgang</a></li>
+          <li><a href="/hyrox-voorbereiding-schema/">Hyrox voorbereiding schema</a></li>
+          <li><a href="/kosten-personal-trainer/">Kosten personal trainer</a></li>
+          <li><a href="/beste-personal-trainer-leiderdorp/">Beste personal trainer Leiderdorp</a></li>
+        </ul>
+      </div>
+      <div class="seo-ll-group">
+        <div class="seo-ll-group-label">In de regio</div>
+        <ul>
+          <li><a href="/personal-training-leiderdorp/">Personal training Leiderdorp</a></li>
+          <li><a href="/personal-trainer-leiden/">Personal Trainer Leiden</a></li>
+          <li><a href="/personal-trainer-oegstgeest/">Personal trainer Oegstgeest</a></li>
+          <li><a href="/personal-trainer-voorschoten/">Personal trainer Voorschoten</a></li>
+          <li><a href="/personal-trainer-alphen-aan-den-rijn/">Personal trainer Alphen aan den Rijn</a></li>
+          <li><a href="/sportschool-zoeterwoude/">Sportschool Zoeterwoude</a></li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    </details>
+  </div>
+</section>
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="f-logo">FIT<span>UP</span></div>
+        <p>Kleinschalige premium fitnessclub aan de Weversbaan 9 in Leiderdorp. 24/7 fitness, Small Group Personal Training, groepslessen en personal training. Gratis parkeren voor de deur.</p>
+        <div class="f-social"><a href="https://www.instagram.com/fitupleiderdorp" target="_blank" rel="noopener" aria-label="Fit Up Leiderdorp op Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/fitupleiderdorp" target="_blank" rel="noopener" aria-label="Fit Up Leiderdorp op Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3.6l.4-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div>
+      </div>
+      <div class="f-col"><h4>Trainingsaanbod</h4><ul>
+        <li><a href="/trainingsaanbod/sgpt-small-group-personal-training/">Small Group PT</a></li>
+        <li><a href="/trainingsaanbod/personal-training/">Personal Training</a></li>
+        <li><a href="/trainingsaanbod/24-7-fitness/">24/7 Fitness</a></li>
+        <li><a href="/trainingsaanbod/groepslessen/">Groepslessen</a></li>
+        <li><a href="/afvallen-leiderdorp/">Afvallen Leiderdorp</a></li>
+        <li><a href="/hyrox-training-leiderdorp/">Hyrox Training Leiderdorp</a></li>
+        <li><a href="/online-coaching/">Online Coaching</a></li>
+      </ul></div>
+      <div class="f-col"><h4>Informatie</h4><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/trainingsaanbod/">Trainingsaanbod</a></li>
+        <li><a href="/tarieven/">Tarieven</a></li>
+        <li><a href="/gratis-intake/">Contact</a></li>
+      </ul></div>
+      <div class="f-col"><h4>Contact</h4><ul>
+        <li><a href="https://maps.google.com/?q=Weversbaan+9+Leiderdorp" target="_blank" rel="noopener">Weversbaan 9, Leiderdorp</a></li>
+        <li><a href="tel:0648776322">06 - 48 77 63 22</a></li>
+        <li><a href="mailto:patrick@fitupleiderdorp.nl">patrick@fitupleiderdorp.nl</a></li>
+        <li><a href="https://wa.me/31648776322" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul></div>
+    </div>
+
+    <div class="f-bottom">
+      <p>© 2020–2026 Fit Up Leiderdorp · KvK 60617268 · BTW NL178744876B01</p>
+      <p><a href="https://www.google.com/preferences/favorites?q=fitupleiderdorp.nl" target="_blank" rel="noopener" style="color:inherit">Fit Up als voorkeursbron in Google</a></p>
+    </div>
+    <div style="text-align:center;padding:16px 0 0;border-top:1px solid rgba(255,255,255,0.06);margin-top:16px">
+    <a href="/privacybeleid/" style="font-size:12px;color:rgba(255,255,255,0.35);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s" onmouseover="this.style.color='var(--color-lime)'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Privacybeleid</a>
+    <span style="font-size:12px;color:rgba(255,255,255,0.2);margin:0 6px">·</span>
+    <a href="/intake/" style="font-size:12px;color:rgba(255,255,255,0.35);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s" onmouseover="this.style.color='var(--color-lime)'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Intake</a>
+    <span style="font-size:12px;color:rgba(255,255,255,0.2);margin:0 6px">·</span>
+    <a href="/jeugd-aanmelden/" style="font-size:12px;color:rgba(255,255,255,0.35);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s" onmouseover="this.style.color='var(--color-lime)'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">Jeugd aanmelden</a>
+  </div>
+</div>
+</footer>
+<a href="https://wa.me/31648776322?text=Hi%20Fit%20Up%2C%20ik%20wil%20graag%20een%20gratis%20intake%20inplannen." target="_blank" rel="noopener" class="wa-float" id="wa-float" aria-label="App ons via WhatsApp">
+  <svg viewBox="0 0 32 32" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.2.6 2.5.9 3.8.9 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-1.2 0-2.4-.3-3.5-.8l-.5-.3-4.9 1 1-4.7-.3-.5c-.9-1.5-1.4-3.2-1.4-4.9 0-5.3 4.3-9.6 9.6-9.6s9.6 4.3 9.6 9.6-4.3 9.7-9.6 9.7zm5.3-7.2c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+  <span>App ons</span>
+</a>
+<script>
+(function(){
+  var TOTAL = 3;
+  var state = {};
+  var current = 1;
+
+  var progressWrap = document.getElementById('fc-progress');
+  for (var i=1;i<=TOTAL;i++){ var bar=document.createElement('i'); bar.dataset.i=i; progressWrap.appendChild(bar); }
+
+  function renderProgress(){
+    progressWrap.querySelectorAll('i').forEach(function(bar){
+      var n = parseInt(bar.dataset.i,10);
+      bar.classList.toggle('done', n < current);
+      bar.classList.toggle('active', n === current);
+    });
+    document.getElementById('fc-counter').textContent = 'Vraag ' + Math.min(current,TOTAL) + ' van ' + TOTAL;
+  }
+
+  function goToStep(n){
+    document.querySelectorAll('.fc-step').forEach(function(s){ s.classList.toggle('active', parseInt(s.dataset.step,10) === n); });
+    current = n;
+    renderProgress();
+  }
+
+  document.querySelectorAll('.fc-step').forEach(function(stepEl){
+    var n = parseInt(stepEl.dataset.step,10);
+    var group = stepEl.querySelector('.fc-options');
+    var qKey = group.dataset.q;
+    group.querySelectorAll('.fc-option').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        group.querySelectorAll('.fc-option').forEach(function(o){ o.classList.remove('active'); });
+        btn.classList.add('active');
+        state[qKey] = btn.dataset.value;
+        setTimeout(function(){
+          if (n < TOTAL) { goToStep(n+1); } else { showResult(); }
+        }, 220);
+      });
+    });
+    var back = stepEl.querySelector('.fc-back');
+    if (back) back.addEventListener('click', function(){ goToStep(n-1); });
+  });
+
+  var SERVICES = {
+    pt: {
+      title:'Personal Training (1-op-1)',
+      desc:'Je traint volledig op jouw tempo, met een coach die alleen naar jou kijkt. Elk onderdeel van je schema is op jou persoonlijk afgestemd.',
+      href:'/trainingsaanbod/personal-training/index.html', label:'Bekijk Personal Training'
+    },
+    duo: {
+      title:'Duo Training (1-op-2)',
+      desc:'Je traint samen met één vaste partner, onder dezelfde scherpe begeleiding. Zo houd je elkaar scherp, met een schema dat op jullie beiden is afgestemd.',
+      href:'/trainingsaanbod/personal-training/index.html#duo-training', label:'Bekijk Personal Training (Duo)'
+    },
+    sgpt: {
+      title:'Small Group PT (1-op-4)',
+      desc:'Je traint in een klein, vast groepje met persoonlijke aandacht van je coach. Genoeg sturing, met de energie van een paar bekende gezichten om je heen.',
+      href:'/trainingsaanbod/sgpt-small-group-personal-training/index.html', label:'Bekijk Small Group PT'
+    },
+    groep: {
+      title:'Gerichte Groepslessen',
+      desc:'Je traint op een vast moment in de week, in een les die je coach voor je begeleidt. Geen plan nodig, wel structuur, ritme en resultaat.',
+      href:'/trainingsaanbod/groepslessen/index.html', label:'Bekijk groepslessen'
+    },
+    zelfstandig: {
+      title:'24/7 Fitness (zelfstandig)',
+      desc:'Je traint zelfstandig, op de momenten die jou uitkomen, in een moderne club met begeleiding zodra je die nodig hebt.',
+      href:'/trainingsaanbod/24-7-fitness/index.html', label:'Bekijk 24/7 Fitness'
+    },
+    online: {
+      title:'Online Coaching',
+      desc:'Je traint op jouw eigen plek en moment, met een vast online coachingstraject: trainingsschema, voeding en persoonlijke check-ins op afstand.',
+      href:'/online-coaching/index.html', label:'Bekijk Online Coaching'
+    }
+  };
+  var GOAL_TO_DOEL = {afvallen:'afvallen',sterker:'spier',energie:'conditie',structuur:'onderhoud'};
+
+  var REASON_BANK = {
+    pt: [
+      {cond: function(){return state.q1==='afvallen';}, text:'je wilt gericht afvallen en strakker worden'},
+      {cond: function(){return state.q1==='sterker';}, text:'je wilt sterker en gespierder worden'},
+      {cond: function(){return state.q1==='energie';}, text:'je wilt fitter en energieker worden'},
+      {cond: function(){return state.q1==='structuur';}, text:'je wilt structuur en discipline terugvinden'},
+      {cond: function(){return state.q3==='correctie';}, text:'je hebt iemand nodig die je scherp houdt en corrigeert'},
+      {cond: function(){return state.q3==='opmaat';}, text:'je wilt een schema dat volledig op jou is afgestemd'},
+      {cond: function(){return state.q3==='vastmoment';}, text:'je hebt een vast moment nodig dat je niet overslaat'}
+    ],
+    duo: [
+      {cond: function(){return state.q3==='gezelligheid';}, text:'je haalt motivatie uit het trainen met iemand anders'},
+      {cond: function(){return state.q1==='structuur';}, text:'je wilt structuur en discipline terugvinden — samen lukt dat beter'},
+      {cond: function(){return state.q1==='afvallen';}, text:'je wilt gericht afvallen en strakker worden'},
+      {cond: function(){return state.q1==='sterker';}, text:'je wilt sterker en gespierder worden'},
+      {cond: function(){return state.q3==='vastmoment';}, text:'je hebt een vast moment nodig dat je niet overslaat'},
+      {cond: function(){return state.q3==='correctie';}, text:'je hebt iemand nodig die je scherp houdt en corrigeert'}
+    ],
+    sgpt: [
+      {cond: function(){return state.q3==='gezelligheid';}, text:'je haalt motivatie uit de energie van een klein groepje'},
+      {cond: function(){return state.q3==='vastmoment';}, text:'je hebt een vast moment nodig dat je niet overslaat'},
+      {cond: function(){return state.q1==='structuur';}, text:'je wilt weer structuur opbouwen — dat lukt goed met een vaste afspraak'},
+      {cond: function(){return state.q1==='afvallen'||state.q1==='sterker';}, text:'je hebt een concreet doel waar gerichte begeleiding bij helpt'},
+      {cond: function(){return state.q3==='correctie';}, text:'je krijgt ook in een kleine groep persoonlijke aandacht en correctie'}
+    ],
+    groep: [
+      {cond: function(){return state.q3==='vastmoment';}, text:'je hebt een vast moment nodig dat je niet overslaat'},
+      {cond: function(){return state.q3==='gezelligheid';}, text:'je haalt motivatie uit de energie van een groep'},
+      {cond: function(){return state.q1==='energie';}, text:'je hebt baat bij ritme en afwisseling om fitter en energieker te worden'},
+      {cond: function(){return state.q1==='structuur';}, text:'een vast lesmoment geeft je meteen structuur in je week'}
+    ],
+    zelfstandig: [
+      {cond: function(){return state.q1==='structuur';}, text:'je wilt structuur, maar wel op jouw eigen tijden trainen'},
+      {cond: function(){return state.q1==='afvallen';}, text:'je wilt gericht afvallen en strakker worden, in je eigen tempo'},
+      {cond: function(){return state.q1==='sterker';}, text:'je wilt sterker en gespierder worden, op de momenten die jou uitkomen'},
+      {cond: function(){return state.q1==='energie';}, text:'je wilt fitter en energieker worden, zonder vaste lestijden'},
+      {cond: function(){return state.q3==='opmaat';}, text:'je kunt altijd om begeleiding vragen zodra je die nodig hebt'}
+    ],
+    online: [
+      {cond: function(){return state.q3==='opmaat';}, text:'je wilt een aanpak die volledig op jou is afgestemd'},
+      {cond: function(){return state.q3==='correctie';}, text:'je hebt iemand nodig die op afstand meekijkt en je scherp houdt'},
+      {cond: function(){return state.q1==='afvallen';}, text:'je wilt gericht afvallen en strakker worden'},
+      {cond: function(){return state.q1==='sterker';}, text:'je wilt sterker en gespierder worden'},
+      {cond: function(){return state.q1==='energie';}, text:'je wilt fitter en energieker worden'},
+      {cond: function(){return state.q1==='structuur';}, text:'je wilt structuur en discipline terugvinden, met een coach die met je meedenkt'}
+    ]
+  };
+
+  function computeAdvice(){
+    var primary = state.q2;
+    var reasons = REASON_BANK[primary].filter(function(r){ return r.cond(); }).map(function(r){ return r.text; }).slice(0,3);
+    if (reasons.length < 2) reasons.push('op basis van je antwoorden past dit het best bij jouw situatie');
+    return {primary:primary, reasons:reasons, goal:state.q1};
+  }
+
+  function showResult(){
+    document.querySelectorAll('.fc-step').forEach(function(s){ s.classList.remove('active'); });
+    var advice = computeAdvice();
+    var svc = SERVICES[advice.primary];
+    document.getElementById('fc-result-title').textContent = svc.title;
+    document.getElementById('fc-result-desc').textContent = svc.desc;
+    var list = document.getElementById('fc-result-reasons');
+    list.innerHTML = '';
+    advice.reasons.forEach(function(r){
+      var li = document.createElement('li');
+      li.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>' + r.charAt(0).toUpperCase() + r.slice(1) + '.</span>';
+      list.appendChild(li);
+    });
+
+    var reasonsText = advice.reasons.join(' | ');
+    var doel = GOAL_TO_DOEL[advice.goal] || '';
+    var ctaUrl = advice.primary === 'online' ? '/online-coaching/index.html#intake' :
+      '/gratis-intake/index.html?fc=' + encodeURIComponent(advice.primary) +
+      '&fct=' + encodeURIComponent(svc.title) +
+      '&fcr=' + encodeURIComponent(reasonsText) +
+      (doel ? '&fcg=' + encodeURIComponent(doel) : '');
+    document.getElementById('fc-result-cta').href = ctaUrl;
+    var link = document.getElementById('fc-result-link');
+    link.href = svc.href;
+    link.textContent = svc.label;
+
+    var result = document.getElementById('fc-result');
+    result.classList.add('show');
+    progressWrap.querySelectorAll('i').forEach(function(bar){ bar.classList.add('done'); });
+    document.getElementById('fc-counter').textContent = 'Klaar — jouw advies';
+    if (typeof fbq === 'function') fbq('trackCustom', 'FitcheckCompleted', {advies: advice.primary});
+  }
+
+  document.getElementById('fc-restart').addEventListener('click', function(){
+    state = {};
+    document.querySelectorAll('.fc-option.active').forEach(function(o){ o.classList.remove('active'); });
+    document.getElementById('fc-result').classList.remove('show');
+    goToStep(1);
+  });
+
+  renderProgress();
+})();
+</script>
+
+<script>
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 50); }, {passive:true});
+  var navToggle = document.getElementById('nav-toggle');
+  var navDrawer = document.getElementById('nav-drawer');
+  function setNavOpen(open){
+    document.body.classList.toggle('nav-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+    navDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  navToggle.addEventListener('click', function(){ setNavOpen(!document.body.classList.contains('nav-open')); });
+  navDrawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setNavOpen(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setNavOpen(false); });
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement; var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open);
+    });
+  });
+  /* verlopen meerdere antwoorden: eerste open houden voor scanbaarheid */
+  var first = document.querySelector('.faq-item'); if (first){ first.classList.add('open'); first.querySelector('.faq-q').setAttribute('aria-expanded','true'); }
+
+  /* reduced motion: hero-video niet afspelen */
+  var hv = document.getElementById('hero-video');
+  if (hv && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); }
+
+  var waFloat = document.getElementById('wa-float');
+  if (waFloat) {
+    var heroEl = document.querySelector('.hero');
+    var zones = [document.getElementById('intake-plannen'), document.querySelector('footer')].filter(Boolean);
+    function inView(el){ var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+    function updateWa(){
+      var pastHero = !heroEl || heroEl.getBoundingClientRect().bottom < 0;
+      waFloat.classList.toggle('show', pastHero && !zones.some(inView));
+    }
+    window.addEventListener('scroll', updateWa, {passive:true});
+    window.addEventListener('resize', updateWa);
+    updateWa();
+  }
+</script>
+
+<script src="/assets/js/nav-drawer.js" defer></script>
+</body>
+</html>
