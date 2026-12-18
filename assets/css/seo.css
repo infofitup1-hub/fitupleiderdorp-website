@@ -321,3 +321,26 @@ h2 em { background: linear-gradient(transparent 58%, rgba(183,242,41,.5) 58%); }
 /* homepage-verfijning: leesbaardere hero-tekst */
 .seo-hero-sub { color: rgba(244,245,241,.9); font-weight: 400; font-size: 17px; }
 .seo-hero-sub strong { color: var(--color-text-light); font-weight: 600; }
+
+/* hero met foto (landingspagina's): foto onder een donkere overlay, tekst blijft leidend */
+.seo-hero.has-photo::before { content: ""; position: absolute; inset: 0; background: var(--hero-img) var(--hero-pos, center) / cover no-repeat; }
+.seo-hero.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,10,9,.94) 0%, rgba(8,10,9,.80) 42%, rgba(8,10,9,.40) 100%), linear-gradient(180deg, rgba(8,10,9,.55) 0%, rgba(8,10,9,0) 28%, rgba(8,10,9,.75) 100%); }
+.seo-hero.has-photo > .container { position: relative; z-index: 1; }
+@media (max-width: 980px) { .seo-hero.has-photo::after { background: linear-gradient(180deg, rgba(8,10,9,.86) 0%, rgba(8,10,9,.80) 55%, rgba(8,10,9,.92) 100%); } }
+
+/* verfijning volgens .claude/skills/refactoring-ui: ruimteschaal, 16px-tekst, rustiger diepte */
+section { padding-block: clamp(64px, 8vw, 104px); }
+.local-band { padding: clamp(64px, 8vw, 104px) 0; }
+.cta-block { padding: clamp(72px, 9vw, 112px) 0; }
+.for-card, .werk-card { padding: 32px 28px; }
+.ps-card { padding: 32px 28px; }
+.for-desc, .ps-prob-text, .ps-sol-text, .werk-desc, .local-item-desc, .faq-a-inner { font-size: 16px; line-height: 1.7; }
+.linklist-sub { font-size: 14px; }
+.for-card, .werk-card, .faq-item, .linklist a, .ps-card, .local-photo { box-shadow: none; }
+.for-card:hover, .werk-card:hover, .linklist a:hover { transform: translateY(-2px); box-shadow: none; border-color: rgba(18, 21, 18, .22); }
+.werk-num { color: rgba(18, 21, 18, .05); }
+.faq-q { padding: 22px 28px; }
+.faq-a-inner { padding: 0 28px 24px; }
+/* vier kaarten: 2x2 in plaats van 3 + 1 wees */
+.for-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 640px) { .for-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; } }
