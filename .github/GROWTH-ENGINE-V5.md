@@ -22,7 +22,7 @@ website-, deployment-, AutoSEO V3- of V4-bestanden worden gewijzigd.
 ## Uitvoeren
 Vanaf de repository-root met Node 22:
 
-    node --test .github/autoseo-v5-growth.test.mjs
+    node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs
     node .github/autoseo-v5-growth.mjs
 
 Rapport: artifacts/growth-v5/growth-report.json
@@ -60,3 +60,20 @@ De doelpagina’s en termen zijn een eerste zakelijke hypothese, niet bewezen zo
 5. Voeg goedkeuringswachtrij voor verbeteringen toe; niets automatisch live publiceren.
 
 Geen positie 1-garantie. Success meten op organische intakes, proeflessen en nieuwe leden.
+
+## Lokale rankhistorie — importmodule
+De rankmodule accepteert JSON met echte metingen van een gekozen, toegestane bron:
+een lijst snapshots met `source`, `query`, `market`, `device`, `platform`
+(google_maps / google_organic / other_search), `resultDepth`, `observedAt` (ISO timestamp)
+en `points` (lijst van id, latitude, longitude, status en rank).
+Status: ranked (1..resultDepth), not_found (rank null), unavailable (rank null).
+Coördinaten en posities moeten uit echte metingen komen; geen demo als productiedata.
+
+    node .github/autoseo-v5-rank.mjs /pad/naar/private-rankmetingen.json
+
+Output: local-rank-history.json met top-1/top-3 dekking, datum, bron, gridpunten en
+trend uitsluitend over gepaarde beschikbare punten uit vergelijkbare grids. Een nieuwe
+bron, platform, apparaat, markt, meetdiepte of grid start een aparte tijdreeks.
+Met `GROWTH_RANK_INPUT=/pad/naar/private-rankmetingen.json` in de normale V5 audit
+worden deze metingen ook in het dashboard weergegeven. Bewaar privé-exports lokaal.
+Zonder metingen blijven de rankings onbekend; er is nog geen automatische rankprovider.
