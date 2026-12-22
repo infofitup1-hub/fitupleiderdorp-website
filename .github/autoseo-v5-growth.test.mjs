@@ -58,3 +58,7 @@ test('dashboard escapes external text and includes working filter',()=>{
   const report={audit:{site:SITE,measuredAt:'test',scope:{complete:true,sitemapUrls:1},summary:{observedPages:1,issuePages:1,brokenLinks:0}},baseline:{scope:'x',targets:[]},actions:[{priority:'P0',type:'x',target:'<script>alert(1)</script>',reason:'x'}]};
   const page=renderDashboard(report);assert.ok(page.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));assert.ok(!page.includes('<script>alert(1)</script>'));assert.ok(page.includes('addEventListener("input"'));
 });
+test('dashboard shows imported source with unavailable percentages as unknown',()=>{
+ const report={audit:{site:SITE,measuredAt:'test',scope:{complete:true,sitemapUrls:1},summary:{observedPages:1,issuePages:0,brokenLinks:0}},baseline:{scope:'x',targets:[]},actions:[],rankSeries:[{query:'imported query',platform:'google_maps',source:'test provider',latestAt:'2026-01-01',latest:{top1Percent:null,top3Percent:null,coveragePercent:0}}]};
+ const page=renderDashboard(report);assert.ok(page.includes('imported query'));assert.ok(page.includes('test provider'));assert.ok(!page.includes('—%'));
+});
