@@ -22,7 +22,7 @@ website-, deployment-, AutoSEO V3- of V4-bestanden worden gewijzigd.
 ## Uitvoeren
 Vanaf de repository-root met Node 22:
 
-    node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs
+    node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs .github/autoseo-v5-market.test.mjs
     node .github/autoseo-v5-growth.mjs
 
 Rapport: artifacts/growth-v5/growth-report.json
@@ -77,3 +77,22 @@ bron, platform, apparaat, markt, meetdiepte of grid start een aparte tijdreeks.
 Met `GROWTH_RANK_INPUT=/pad/naar/private-rankmetingen.json` in de normale V5 audit
 worden deze metingen ook in het dashboard weergegeven. Bewaar privé-exports lokaal.
 Zonder metingen blijven de rankings onbekend; er is nog geen automatische rankprovider.
+
+
+## Concurrentie-intelligence (V5.2)
+Optioneel: GROWTH_MARKET=1 node .github/autoseo-v5-growth.mjs.
+De handmatige publieke workflow gebruikt deze optie. De module vergelijkt 16
+onderwerpclusters (titels, meta descriptions en H1–H3) op Fit Up en een expliciete
+steekproef van zes openbare pagina’s bij vier lokale aanbieders:
+EasyActive Leiderdorp, Personal Motion, Sportcentrum van Houdt en Bokshuis.
+Bron-URLs gecontroleerd via publieke webzoekresultaten op 22 december 2026;
+zie COMPETITORS voor de exacte URLs. Bokshuis-homepage bevat meerdere locaties.
+Geen volledige concurrentiecrawl, geen Google-scraping, geen betaalde API.
+Per domein wordt robots.txt gecontroleerd, met conservatieve fallback; redirects
+worden niet gevolgd, verzoeken zijn achtereenvolgend en begrensd. Onbereikbare
+of uitgesloten pagina’s worden als onbekend gemeld. Geziene onderwerpen bewijzen
+geen zoekvolume, zoekpositie, dienstverlening per vestiging of omzetpotentie.
+Een inhoudelijke kans wordt alleen gemeld als Fit Up-crawldekking volledig is,
+er geen vermelding op de gemeten velden is en minimaal één concurrent deze wel heeft.
+Controleer aanbod, zoekintentie en bestaande content vóór een wijziging.
+Het dashboard en JSON-rapport tonen bron-URLs, dekking en datum; geen publicatie.
