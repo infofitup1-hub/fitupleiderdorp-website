@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/autoseo-v5-growth*'
       - '.github/autoseo-v5-rank*'
+      - '.github/autoseo-v5-market*'
       - '.github/autoseo-v4-technical.mjs'
       - '.github/workflows/growth-engine-v5.yml'
   workflow_dispatch:
@@ -24,7 +25,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check .github/autoseo-v5-growth.mjs
-      - run: node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs
+      - run: node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs .github/autoseo-v5-market.test.mjs
   public-audit:
     if: github.event_name == 'workflow_dispatch'
     needs: test
@@ -38,6 +39,8 @@ jobs:
         with:
           node-version: '22'
       - name: Audit public pages (no secrets, no writes)
+        env:
+          GROWTH_MARKET: '1'
         run: node .github/autoseo-v5-growth.mjs
       - name: Upload public-site-only report even if coverage is incomplete
         if: always()
