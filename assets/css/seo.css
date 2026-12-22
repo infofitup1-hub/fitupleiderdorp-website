@@ -344,3 +344,9 @@ section { padding-block: clamp(64px, 8vw, 104px); }
 /* vier kaarten: 2x2 in plaats van 3 + 1 wees */
 .for-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 640px) { .for-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; } }
+
+/* hero-bold (proef): zwaardere, grotere H1 en lichtere foto-overlay; alleen op pagina's met class "hero-bold" */
+.seo-hero.hero-bold h1 { font-weight: 900; font-size: clamp(46px, 7.2vw, 78px); line-height: .95; letter-spacing: 0; text-shadow: 0 2px 24px rgba(8,10,9,.45); }
+.seo-hero.hero-bold h1 em { margin-top: .04em; }
+.seo-hero.hero-bold.has-photo::after { background: linear-gradient(90deg, rgba(8,10,9,.84) 0%, rgba(8,10,9,.50) 40%, rgba(8,10,9,.10) 100%), linear-gradient(180deg, rgba(8,10,9,.45) 0%, rgba(8,10,9,0) 24%, rgba(8,10,9,.55) 100%); }
+@media (max-width: 980px) { .seo-hero.hero-bold.has-photo::after { background: linear-gradient(180deg, rgba(8,10,9,.55) 0%, rgba(8,10,9,.62) 50%, rgba(8,10,9,.88) 100%); } }
