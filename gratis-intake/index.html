@@ -66,6 +66,17 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .planner-card h2 { color: var(--white); margin-bottom: 10px; font-size: clamp(26px, 3.4vw, 34px); }
   .planner-card > p { color: var(--color-text-secondary-dark); line-height: 1.65; font-size: 16px; margin-bottom: 24px; }
   .planner-widget-wrap { max-width: 480px; margin: 0 auto 22px; }
+  /* COACHKEUZE (alleen zichtbaar als er meer dan één widget-key is ingesteld) */
+  .coach-pick { margin-bottom: 24px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .coach-pick-label { font-family: var(--fd); font-size: 12px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--color-text-secondary-dark); margin-bottom: 12px; }
+  .coach-pick-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .coach-pick-item { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: center; padding: 12px 14px; min-height: 48px; background: rgba(255,255,255,.04); border: 1.5px solid rgba(255,255,255,.15); border-radius: var(--radius-card); text-decoration: none; transition: border-color .15s ease, background .15s ease; }
+  .coach-pick-item img { grid-row: 1 / 3; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+  .coach-pick-name { align-self: end; font-family: var(--fd); font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: .3px; line-height: 1.1; color: var(--white); }
+  .coach-pick-role { align-self: start; font-size: 14px; color: var(--color-text-secondary-dark); line-height: 1.3; }
+  .coach-pick-item:hover { border-color: rgba(183,242,41,.5); }
+  .coach-pick-item.is-active { border-color: var(--accent); background: rgba(183,242,41,.06); }
+  .coach-pick-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .planner-closed { position: relative; max-width: 460px; margin: 0 auto 28px; background: var(--charcoal); border: 1px solid rgba(183,242,41,.18); border-radius: var(--r-card); padding: 30px 26px; text-align: center; }
   .planner-closed-icon { width: 46px; height: 46px; margin: 0 auto 16px; background: var(--mid); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
   .planner-closed-title { font-family: var(--fd); font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; color: var(--white); margin-bottom: 8px; }
@@ -419,12 +430,52 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       </div>
 
       <div id="planner-widget-wrap" class="planner-widget-wrap" style="display:none">
-        <vg-guest-booking widget-key="6aa40f4a2473e7ca71ee5a4e" club-id="104091" lang="nl" source="website-gratis-intake"></vg-guest-booking>
+        <div id="coach-pick" class="coach-pick" hidden>
+          <div class="coach-pick-label" id="coach-pick-label">Met welke coach wil je je intake?</div>
+          <div class="coach-pick-list" role="group" aria-labelledby="coach-pick-label">
+            <a class="coach-pick-item" data-coach="patrick" href="?coach=patrick#planner">
+              <img src="../assets/images/team-patrick.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="coach-pick-name">Patrick</span>
+              <span class="coach-pick-role">Eigenaar</span>
+            </a>
+            <a class="coach-pick-item" data-coach="benjamin" href="?coach=benjamin#planner">
+              <img src="../assets/images/team-benjamin.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="coach-pick-name">Benjamin</span>
+              <span class="coach-pick-role">Headcoach</span>
+            </a>
+          </div>
+        </div>
+        <div id="vg-mount"></div>
         <p class="intake-note" style="margin-top:22px">Gratis &amp; vrijblijvend · direct een bevestiging in je mail</p>
       </div>
 
       <script>
         (function(){
+          // Eén Virtuagym-widget per coach. Een coach met lege key wordt niet getoond;
+          // met één key blijft de pagina zoals voorheen (geen keuzeblok).
+          // Benjamin: widget-key uit Virtuagym (gastboekingswidget voor zijn intake-afspraken) hier invullen.
+          var COACHES = {
+            patrick:  { key: '6aa40f4a2473e7ca71ee5a4e' },
+            benjamin: { key: '' }
+          };
+          var CLUB_ID = '104091';
+          var available = Object.keys(COACHES).filter(function(n){ return COACHES[n].key; });
+          var wanted = new URLSearchParams(window.location.search).get('coach');
+          var coach = (wanted && COACHES[wanted] && COACHES[wanted].key) ? wanted : 'patrick';
+
+          if (available.length > 1) {
+            var pick = document.getElementById('coach-pick');
+            var qs = new URLSearchParams(window.location.search);
+            pick.querySelectorAll('.coach-pick-item').forEach(function(a){
+              var n = a.getAttribute('data-coach');
+              if (!COACHES[n].key) { a.remove(); return; }
+              qs.set('coach', n);
+              a.setAttribute('href', '?' + qs.toString() + '#planner');
+              if (n === coach) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+            });
+            pick.hidden = false;
+          }
+
           var opensAt = new Date(2026, 8, 29); // 29 september 2026, lokale tijd
           var notice = document.getElementById('planner-closed-notice');
           var widgetWrap = document.getElementById('planner-widget-wrap');
@@ -439,6 +490,12 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
             if (intro) intro.textContent = 'Online inplannen kan tijdelijk niet — je kunt wel gewoon appen, we reageren altijd binnen een uur.';
           } else {
             widgetWrap.style.display = '';
+            var vg = document.createElement('vg-guest-booking');
+            vg.setAttribute('widget-key', COACHES[coach].key);
+            vg.setAttribute('club-id', CLUB_ID);
+            vg.setAttribute('lang', 'nl');
+            vg.setAttribute('source', 'website-gratis-intake');
+            document.getElementById('vg-mount').appendChild(vg);
             var s = document.createElement('script');
             s.src = 'https://static.virtuagym.com/vg-guest-booking-widget/dist/js/app.js';
             document.body.appendChild(s);
