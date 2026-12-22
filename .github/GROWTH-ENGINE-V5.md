@@ -1,0 +1,62 @@
+# Fit Up Growth Engine V5 — fase 1
+Doel: meer gekwalificeerde organische leads in Leiderdorp, met zichtbaarheid als middel.
+Deze eerste release is een alleen-lezen uitbreiding naast AutoSEO V4; geen bestaande
+website-, deployment-, AutoSEO V3- of V4-bestanden worden gewijzigd.
+
+## Wat werkt
+- Ontdek alle URLs in sitemap en geneste sitemapindexen (standaard maximaal 200 pagina’s,
+  20 sitemapdocumenten), same-origin, timeouts, beperkte paralleliteit, geen OAuth.
+- Hergebruik V4 HTML-inspectie: titels, meta descriptions, H1, canonicals, noindex,
+  herhaalde tekst. Detecteer duplicaten over de volledige bezochte sitemapset.
+- Controleer interne HTML-links, kapotte 404/410-doelen, redirects, ontoegankelijke doelen
+  en mogelijk niet intern gelinkte sitemaproutes. Niet-gemeten zaken zijn expliciet onbekend.
+- Houd 18 voorgestelde lokale commerciële zoektermen en doelpagina’s bij. Controleer
+  paginastatus en, indien lokaal een bestaand V4-exportbestand is opgegeven, de exact
+  gemeten zoekterm/pagina-prestaties. Een ontbrekende term in het exportbestand is
+  geen bewijs van nul zoekvolume of slechte ranking.
+- Prioriteer controleerbare bevindingen in een JSON-rapport plus een offline HTML-dashboard
+  met filterbare actielijst en duidelijke datadekking.
+- Geen externe betaalde providers, geen automatische contentpublicatie en geen wijzigingen
+  aan Google Bedrijfsprofiel.
+
+## Uitvoeren
+Vanaf de repository-root met Node 22:
+
+    node --test .github/autoseo-v5-growth.test.mjs
+    node .github/autoseo-v5-growth.mjs
+
+Rapport: artifacts/growth-v5/growth-report.json
+Dashboard: artifacts/growth-v5/dashboard.html
+
+Voor bestaande V4-data, alleen lokaal (privédataset, niet committen of publiceren):
+
+    GROWTH_V4_INPUT=artifacts/autoseo-v4/intelligence-input.json node .github/autoseo-v5-growth.mjs
+
+De bestaande V4-export is beperkt tot de geëxporteerde zoekterm/pagina-rijen. Gemiddelde
+GSC-positie per pagina is geen lokale Maps-rank; deze gegevens blijven strikt gescheiden.
+GA4-conversies zijn nog niet organisch gefilterd en worden in V5 daarom niet gepresenteerd.
+
+Optioneel: GROWTH_MAX_PAGES=200 (max 500), GROWTH_MAX_LINKS=150 (max 500),
+GROWTH_OUTPUT_DIR. Uitgangscode 2 betekent onvolledige crawl/ontoegankelijke pagina’s;
+rapporten blijven beschikbaar. Uitgangscode 1 is een fatale uitvoeringsfout.
+
+De nieuwe Actions-workflow draait alleen tests bij een relevante PR; de live audit is
+handmatig na opname van de workflow op de default branch. Geen schrijfrechten, secrets
+of automatische deploy. Het audit-artifact in deze publieke repository bevat uitsluitend
+publieke webdata; geen GSC/GA4-export. Private rapporten lokaal bewaren.
+
+## Beperkingen
+Statische HTML, geen JavaScript-rendering, geen robots-regel-evaluatie, geen afbeeldingen-
+audit, geen Google-indexinspectie, geen geolokaliseerde rankings, geen concurrentie-
+of backlinkprovider. Niet gevonden in statische linkstructuur betekent alleen kandidaat
+voor controle, geen bewezen orphan URL. P0/P1/P2 zijn triageheuristieken, geen voorspelling.
+De doelpagina’s en termen zijn een eerste zakelijke hypothese, niet bewezen zoekvolume.
+
+## Volgende bouwfasen
+1. Verifieer live V4-uitvoeringen en meet GSC/GA4-nulmeting met organische kanaalfilter.
+2. Voeg een toegestane rankbron toe (locatie, tijd, apparaat en bron per meting).
+3. Koppel Google Bedrijfsprofiel met read-only toegang en lokale concurrentieonderzoek.
+4. Houd trends bij in private opslag; verbind leads met bron en uiteindelijk lidmaatschap.
+5. Voeg goedkeuringswachtrij voor verbeteringen toe; niets automatisch live publiceren.
+
+Geen positie 1-garantie. Success meten op organische intakes, proeflessen en nieuwe leden.
