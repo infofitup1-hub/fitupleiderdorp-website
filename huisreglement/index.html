@@ -1,0 +1,271 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Huisreglement | Fit Up Leiderdorp</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"><style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-black:#080A09;
+      --color-black-soft:#101311;
+      --color-graphite:#191D1A;
+      --color-white-warm:#F4F5F1;
+      --color-white-warm-alt:#ECEEE8;
+      --color-text-light:#F4F5F1;
+      --color-text-secondary-dark:#A7ADA8;
+      --color-text-dark:#121512;
+      --color-text-muted-light:#606660;
+      --color-lime:#B7F229;
+      --color-lime-hover:#9EDB20;
+      --color-lime-ink:#4a5900;
+      --border-dark:rgba(255,255,255,.10);
+      --border-dark-strong:rgba(255,255,255,.24);
+      --border-light:rgba(0,0,0,.08);
+      --radius-btn:6px;
+      --radius-card:10px;
+      --black: var(--color-black);
+      --mid: var(--color-black-soft);
+      --accent: var(--color-lime);
+      --white: var(--color-text-light);
+      --gray: var(--color-text-secondary-dark);
+      --border: var(--border-dark);
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* NAV */
+    .nav {
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Barlow Condensed', 'Impact', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .logo span { color: var(--accent); }
+    .nav-back {
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
+
+    /* HERO */
+    .hero {
+      padding: 80px 40px 60px;
+      border-bottom: 1px solid var(--border);
+      max-width: 860px;
+    }
+    .hero-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', 'Impact', sans-serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 600px;
+    }
+    .update-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(183,242,41,0.08);
+      border: 1px solid rgba(183,242,41,0.2);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: var(--radius-btn);
+      margin-top: 24px;
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 40px 100px;
+    }
+
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-num {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', 'Impact', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    p {
+      color: var(--color-text-secondary-dark);
+      margin-bottom: 16px;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      padding-left: 0;
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    li {
+      color: var(--color-text-secondary-dark);
+      font-size: 16px;
+      line-height: 1.8;
+      padding: 6px 0 6px 24px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    li:last-child { border-bottom: none; }
+    li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    .highlight-box {
+      background: rgba(183,242,41,0.04);
+      border: 1px solid rgba(183,242,41,0.15);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .highlight-box p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--color-text-light);
+    }
+    .highlight-box strong {
+      color: var(--accent);
+    }
+
+    .contact-card {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px 32px;
+      margin-top: 24px;
+    }
+    .contact-card p {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+    th {
+      background: rgba(183,242,41,0.08);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 16px;
+      color: var(--color-text-secondary-dark);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* FOOTER */
+    footer {
+      background: var(--mid);
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      text-align: center;
+    }
+    footer p {
+      font-size: 14px;
+      color: var(--gray);
+      margin: 0;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .nav { padding: 16px 20px; }
+      .hero { padding: 48px 20px 40px; padding-left: 20px !important; padding-right: 20px !important; }
+      .content { padding: 40px 20px 80px; }
+      footer { padding: 32px 20px; }
+      .contact-card { padding: 20px; }
+    }
+
+    ol.leden { counter-reset: lid; margin-bottom: 0; }
+    ol.leden > li { counter-increment: lid; padding-left: 40px; border-bottom: 1px solid var(--border); }
+    ol.leden > li::before { content: counter(lid) "."; color: var(--accent); font-weight: 700; }
+    ol.leden ul { margin: 12px 0 0; }
+    .concept-note { font-size: 16px; }
+  </style></head><body><nav class="nav"><a href="/" class="logo">FIT <span>UP</span></a><a href="/algemene-voorwaarden/" class="nav-back">Algemene voorwaarden</a></nav><header class="hero" style="margin:auto"><h1>Huisreglement</h1><p>Fit Up Leiderdorp</p></header><main class="content"><div class="highlight-box"><p><strong>Concept – 22 december 2026.</strong> Niet vastgesteld; controle en goedkeuring vereist vóór publicatie.</p></div><section class="section"><h2>Toegang</h2><p>Gebruik uitsluitend je eigen persoonlijke QR-code. Laat niemand zonder eigen geldige toegang binnen. Meld verlies en storingen meteen. Breng geen bezoekers of minderjarigen zonder toestemming mee. Gebruik alleen de zones die bij jouw pakket horen.</p></section><section class="section"><h2>Veilig trainen</h2><p>Volg nood- en veiligheidsaanwijzingen. Bij onbemande uren is geen trainer gegarandeerd. Kies veilige gewichten en vraag bij twijfel om instructie. Gebruik waar nodig beveiligingssteunen en een spotter. Gebruik geen defecte apparatuur; meld schade. Houd nooduitgangen vrij; bel 112 in noodgevallen.</p></section><section class="section"><h2>Hygiëne en orde</h2><p>Draag passende schone sportkleding en schoeisel, gebruik een handdoek waar passend, maak apparatuur schoon en ruim losse materialen en gewichten veilig op. Eet en drink alleen waar toegestaan; geen glas op de trainingsvloer.</p></section><section class="section"><h2>Respect en privacy</h2><p>Respecteer andere leden, coaches en bezoekers. Intimidatie, discriminatie, ongewenst lichamelijk contact, agressie en gevaarlijk gedrag zijn niet toegestaan. Film of fotografeer geen herkenbare derden zonder toestemming; nooit in kleed- of sanitaire ruimten.</p></section><section class="section"><h2>Commerciële activiteiten en eigendommen</h2><p>Geen ongeautoriseerde betaalde coaching, advertenties, verkoop of gebruik van ruimtes voor eigen commerciële activiteiten. Sporten met een trainingspartner is toegestaan. Bewaar spullen zorgvuldig, meld gevonden spullen en schade; aansprakelijkheid volgt de wet.</p></section><section class="section"><h2>Maatregelen</h2><p>Bij een overtreding beoordeelt Fit Up de feiten en kiest een redelijke proportionele maatregel. Bij acuut gevaar kan toegang onmiddellijk worden beperkt. De betrokkene kan reageren; eventuele schadevergoeding steunt op werkelijke, aantoonbare schade en toepasselijk recht. Zie artikelen 13, 14 en 21 van de algemene voorwaarden.</p></section></main><footer><p>Fit Up Leiderdorp · Weversbaan 9 · <a href="mailto:patrick@fitupleiderdorp.nl">patrick@fitupleiderdorp.nl</a></p></footer></body></html>
