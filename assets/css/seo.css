@@ -357,7 +357,8 @@ section { padding-block: clamp(64px, 8vw, 104px); }
   .seo-hero.hero-bold .seo-hero-grid > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
   .seo-hero.hero-bold .seo-hero-grid > div:first-child > * { order: 2; }
   .seo-hero.hero-bold .seo-hero-grid > div:first-child > .hero-eyebrow, .seo-hero.hero-bold .seo-hero-grid > div:first-child > h1 { order: 0; }
-  .seo-hero.hero-bold .seo-hero-grid > div:first-child > .hero-review { order: 1; margin: 0 0 22px; }
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child > .hero-review { order: 0; margin: 0 0 22px; }
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child > .seo-hero-ctas { order: 1; margin-bottom: 28px; }
   .seo-hero.hero-bold .seo-hero-grid > div:first-child > .trust-row { order: 3; margin: 28px 0 0; }
 }
 /* hero-bold mobiel: foto als eigen vlak bovenaan, tekst daaronder op zwart */
