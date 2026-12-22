@@ -1502,7 +1502,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- TESTIMONIALMUUR — Echte mensen, echte resultaten (Danielle · Julia & Monique · Marja) -->
+<!-- TESTIMONIALMUUR — Echte mensen, echte resultaten (Danielle · Julia & Monique · Marja · Lotte) -->
 <section class="rwall" aria-labelledby="rwall-heading">
   <style>
     .rwall{background:var(--black);padding:120px 0 112px;overflow:hidden;position:relative;border-top:1px solid rgba(183,242,41,.18);border-bottom:1px solid rgba(183,242,41,.18)}
@@ -1527,6 +1527,8 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
     .frame-badge small{font-size:12px;font-weight:800;margin-left:2px;text-transform:uppercase;color:var(--color-text-light);letter-spacing:.5px}
     .frame-badge--static{position:static;display:inline-flex;align-items:baseline;margin-bottom:20px}
 
+    .frame-card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:center;max-width:900px;width:100%;justify-self:center;padding:10px}
+    .frame-card--wide .frame-cap{padding:20px 24px}
     .frame-card--story{padding:0}
     .frame-cap--story{padding:34px 30px 30px}
 
@@ -1576,6 +1578,8 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
       .rwall .frame-card.reveal{transform:none}
       .rwall .frame-card.reveal:hover{transform:translateY(-4px)}
       .frame-card--hero{order:-1}
+      .frame-card--wide{display:block;padding:10px 10px 0}
+      .frame-card--wide .frame-cap{padding:26px 16px 24px}
     }
     @media(max-width:640px){
       .rwall{padding:64px 0 56px}
@@ -1673,12 +1677,34 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
           <blockquote class="frame-quote">Ik heb mijn zin in sporten weer teruggevonden.</blockquote>
         </figcaption>
       </figure>
+
+      <!-- Lotte — personal training, fitter en sterker zonder extreme diëten -->
+      <figure class="frame-card frame-card--wide swipe-slide reveal d1 is-extra" style="--rot:0deg;--mt:0px">
+        <div class="frame-photo">
+          <picture><source media="(max-width:767px)" type="image/webp" srcset="assets/images/testi-benjamin-klant-sq-480.webp 480w, assets/images/testi-benjamin-klant-sq-800.webp 800w" sizes="100vw"><img src="assets/images/result-benjamin-klant.webp" alt="Lotte en coach Benjamin met een halterschijf in de trainingsruimte van Fit Up Leiderdorp" width="1000" height="1378" loading="lazy" decoding="async"></picture>
+        </div>
+        <figcaption class="frame-cap">
+          <div class="frame-name">Lotte</div>
+          <div class="frame-sub">Fitter en sterker, zonder extreme diëten</div>
+          <p class="frame-lead">Ze zocht balans in plaats van een streng dieet: gezond eten, blijven bewegen en volhouden. Ze traint 5× per week, waarvan 2× personal training bij Benjamin.</p>
+          <blockquote class="frame-quote">Super blij met de coaching en de progressie!</blockquote>
+          <details class="frame-more">
+            <summary>Lees haar verhaal</summary>
+            <div class="frame-more-body">
+              <p>&ldquo;De afgelopen periode heb ik hard gewerkt om fitter en sterker te worden; niet door extreme diëten, maar juist door een goede balans te vinden. Gezond eten, blijven bewegen en vooral volhouden.&rdquo;</p>
+              <p>&ldquo;Nog steeds train ik 5× per week, waarvan 2× personal training. De trainingen bij Ben blijven mij motiveren om iedere keer weer het beste uit mezelf te halen. Daarnaast leer ik van Ben veel over krachttraining en wat dit voor mijn lichaam en gezondheid kan betekenen.&rdquo;</p>
+              <p>&ldquo;Super blij met de coaching en de progressie. Op naar nog meer gezonde stappen en mooie resultaten! Thanks Ben!&rdquo;</p>
+            </div>
+          </details>
+        </figcaption>
+      </figure>
     </div>
     <button type="button" class="more-toggle more-toggle--dark" data-more=".rwall" data-label="Nog een resultaat tonen" hidden aria-expanded="false">Nog een resultaat tonen</button>
     <div class="rwall-dots" data-swipe-dots="resultaten" role="tablist" aria-label="Resultaten van klanten">
       <button type="button" class="dot is-active" aria-label="Resultaat 1" aria-selected="true"></button>
       <button type="button" class="dot" aria-label="Resultaat 2" aria-selected="false"></button>
       <button type="button" class="dot" aria-label="Resultaat 3" aria-selected="false"></button>
+      <button type="button" class="dot" aria-label="Resultaat 4" aria-selected="false"></button>
     </div>
 
     <div class="rwall-cta reveal d4">
