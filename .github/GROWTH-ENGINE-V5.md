@@ -139,3 +139,16 @@ en onlogische aantallen worden geweigerd. Lead-to-member = nieuwe leden / leads 
 Geen individuele klantgegevens, geen automatische koppeling met CRM of Virtuagym.
 Bron en methode moeten vooraf gecontroleerd zijn; software kan de bron niet valideren.
 Bewaar input én rapport met privédata uitsluitend lokaal; nooit als GitHub artifact.
+
+
+## Automatische publieke audit (V5.5 workflow)
+De workflow draait ook voor PRs uit dezelfde repository en, na opname op de
+default branch, elke maandag om 05:15 UTC (06:15 CET / 07:15 CEST). De testjob
+moet eerst slagen. Geen fork-PR crawls, geen tokens of privé-export, geen
+schrijfrechten, geen publicatie van wijzigingen; parallelle runs op dezelfde
+ref/event worden geannuleerd. Het publieke audit-artifact blijft 14 dagen
+beschikbaar, ook bij onvolledige crawl. Dit artifact bevat alleen openbare
+website-informatie; niet importeren van GSC/CRM in deze workflow.
+Het online dashboard ondersteunt import van het JSON-artifact; automatische
+overdracht naar het dashboard is nog niet ingericht. De website en bestaande
+V4-workflows worden niet aangepast.
