@@ -152,3 +152,17 @@ website-informatie; niet importeren van GSC/CRM in deze workflow.
 Het online dashboard ondersteunt import van het JSON-artifact; automatische
 overdracht naar het dashboard is nog niet ingericht. De website en bestaande
 V4-workflows worden niet aangepast.
+
+
+## V5.6: veilige herstelvoorstellen
+De werkvoorraad krijgt een repair-plan.json. Herhaalde tekst blijft altijd een
+review-signaal, niet een verwijderopdracht. Uit de nulmeting bleken vier
+tekstsignalen nuttige pakket-, voorwaarden- of FAQ-herhalingen. In twee pagina’s
+stond wel een inconsistente PT-periode: per maand versus vier weken.
+De routine controleert de exacte tekst, controleert bevestigende ankers in de
+huidige broncode, bewaart SHA-256 van de bron, en stelt alleen expliciet bekende
+vervangingen voor. Brondrift, gewijzigde aantallen of ongeldige JSON-LD blokkeren
+het voorstel. Links en eurobedragen blijven ongewijzigd. De source checker werkt
+alleen voor de twee expliciet gecontroleerde HTML-paden; hij is geen universele
+automatische reparatie-engine en mag niets live publiceren. De PR met de concrete
+correctie staat los van deze tool (PR #70).
