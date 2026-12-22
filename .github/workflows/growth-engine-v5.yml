@@ -1,0 +1,48 @@
+name: Fit Up Growth Engine V5
+
+on:
+  pull_request:
+    paths:
+      - '.github/autoseo-v5-growth*'
+      - '.github/autoseo-v4-technical.mjs'
+      - '.github/workflows/growth-engine-v5.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check .github/autoseo-v5-growth.mjs
+      - run: node --test .github/autoseo-v5-growth.test.mjs
+  public-audit:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit public pages (no secrets, no writes)
+        run: node .github/autoseo-v5-growth.mjs
+      - name: Upload public-site-only report even if coverage is incomplete
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-v5-public-audit
+          path: artifacts/growth-v5/
+          if-no-files-found: warn
+          retention-days: 7
