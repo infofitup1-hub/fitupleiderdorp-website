@@ -7,6 +7,7 @@ import { rankHistory } from './autoseo-v5-rank.mjs';
 import { marketFields, collectMarket, compareMarket } from './autoseo-v5-market.mjs';
 import { buildContentPlan, renderContentBriefs } from './autoseo-v5-planner.mjs';
 import { acquisitionFunnel } from './autoseo-v5-funnel.mjs';
+import { collectRepairPlan } from './autoseo-v5-repair.mjs';
 
 export const SITE = 'https://fitupleiderdorp.nl/';
 const clamp = (v, fallback, max) => Number.isInteger(Number(v)) && Number(v) > 0 ? Math.min(Number(v), max) : fallback;
@@ -202,11 +203,13 @@ export async function main(){
   const actions=actionQueue(audit,baseline);
   const contentPlan=buildContentPlan({audit,baseline,market,actions});
   const funnel=process.env.GROWTH_FUNNEL_INPUT?acquisitionFunnel(JSON.parse(await readFile(process.env.GROWTH_FUNNEL_INPUT,'utf8'))):null;
-  const report={schemaVersion:'5.4.0',audit,baseline,rankSeries,market,actions,contentPlan,funnel};
+  const repairPlan=await collectRepairPlan(audit);
+  const report={schemaVersion:'5.4.1',audit,baseline,rankSeries,market,actions,contentPlan,funnel,repairPlan};
   await mkdir(output,{recursive:true});
   await writeFile(resolve(output,'growth-report.json'),JSON.stringify(report,null,2));
   await writeFile(resolve(output,'dashboard.html'),renderDashboard(report));
   await writeFile(resolve(output,'content-briefs.md'),renderContentBriefs(contentPlan));
+  await writeFile(resolve(output,'repair-plan.json'),JSON.stringify(repairPlan,null,2));
   console.log(JSON.stringify({scope:audit.scope,summary:audit.summary,actions:report.actions.length,searchConsole:baseline.source},null,2));
   if(!audit.scope.complete||audit.summary.unavailablePages)process.exitCode=2;
 }
