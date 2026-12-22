@@ -350,3 +350,6 @@ section { padding-block: clamp(64px, 8vw, 104px); }
 .seo-hero.hero-bold h1 em { margin-top: .04em; }
 .seo-hero.hero-bold.has-photo::after { background: linear-gradient(90deg, rgba(8,10,9,.84) 0%, rgba(8,10,9,.50) 40%, rgba(8,10,9,.10) 100%), linear-gradient(180deg, rgba(8,10,9,.45) 0%, rgba(8,10,9,0) 24%, rgba(8,10,9,.55) 100%); }
 @media (max-width: 980px) { .seo-hero.hero-bold.has-photo::after { background: linear-gradient(180deg, rgba(8,10,9,.55) 0%, rgba(8,10,9,.62) 50%, rgba(8,10,9,.88) 100%); } }
+.seo-hero.hero-bold .hero-review { margin: 28px 0 0; font-size: 16px; color: rgba(244,245,241,.9); }
+.seo-hero.hero-bold .hero-review-stars { color: var(--color-lime); letter-spacing: 2px; margin-right: 6px; }
+.seo-hero.hero-bold .hero-review strong { color: var(--color-text-light); }
