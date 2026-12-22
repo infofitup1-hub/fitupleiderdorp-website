@@ -11,6 +11,13 @@ on:
       - '.github/autoseo-v4-technical.mjs'
       - '.github/workflows/growth-engine-v5.yml'
   workflow_dispatch:
+  schedule:
+    # Monday morning UTC; no production writes.
+    - cron: "15 5 * * 1"
+
+concurrency:
+  group: growth-v5-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -29,7 +36,12 @@ jobs:
       - run: node --check .github/autoseo-v5-growth.mjs
       - run: node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs .github/autoseo-v5-market.test.mjs .github/autoseo-v5-planner.test.mjs .github/autoseo-v5-funnel.test.mjs
   public-audit:
-    if: github.event_name == 'workflow_dispatch'
+    # Only same-repository PRs, no fork PR crawls. No secrets passed to jobs.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -51,4 +63,4 @@ jobs:
           name: growth-v5-public-audit
           path: artifacts/growth-v5/
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 14
