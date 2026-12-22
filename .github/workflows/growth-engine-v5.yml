@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/autoseo-v5-growth*'
+      - '.github/autoseo-v5-rank*'
       - '.github/autoseo-v4-technical.mjs'
       - '.github/workflows/growth-engine-v5.yml'
   workflow_dispatch:
@@ -23,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check .github/autoseo-v5-growth.mjs
-      - run: node --test .github/autoseo-v5-growth.test.mjs
+      - run: node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs
   public-audit:
     if: github.event_name == 'workflow_dispatch'
     needs: test
