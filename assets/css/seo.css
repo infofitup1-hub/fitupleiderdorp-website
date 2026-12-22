@@ -346,10 +346,17 @@ section { padding-block: clamp(64px, 8vw, 104px); }
 @media (max-width: 640px) { .for-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; } }
 
 /* hero-bold (proef): zwaardere, grotere H1 en lichtere foto-overlay; alleen op pagina's met class "hero-bold" */
-.seo-hero.hero-bold h1 { font-weight: 900; font-size: clamp(46px, 7.2vw, 78px); line-height: .95; letter-spacing: 0; text-shadow: 0 2px 24px rgba(8,10,9,.45); }
+.seo-hero.hero-bold h1 { font-weight: 900; font-size: clamp(50px, 7.2vw, 78px); line-height: .95; letter-spacing: 0; text-shadow: 0 2px 24px rgba(8,10,9,.45); }
 .seo-hero.hero-bold h1 em { margin-top: .04em; }
 .seo-hero.hero-bold.has-photo::after { background: linear-gradient(90deg, rgba(8,10,9,.84) 0%, rgba(8,10,9,.50) 40%, rgba(8,10,9,.10) 100%), linear-gradient(180deg, rgba(8,10,9,.45) 0%, rgba(8,10,9,0) 24%, rgba(8,10,9,.55) 100%); }
 @media (max-width: 980px) { .seo-hero.hero-bold.has-photo::after { background: linear-gradient(180deg, rgba(8,10,9,.55) 0%, rgba(8,10,9,.62) 50%, rgba(8,10,9,.88) 100%); } }
 .seo-hero.hero-bold .hero-review { margin: 28px 0 0; font-size: 16px; color: rgba(244,245,241,.9); }
 .seo-hero.hero-bold .hero-review-stars { color: var(--color-lime); letter-spacing: 2px; margin-right: 6px; }
 .seo-hero.hero-bold .hero-review strong { color: var(--color-text-light); }
+@media (max-width: 980px) {
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child > * { order: 2; }
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child > .hero-eyebrow, .seo-hero.hero-bold .seo-hero-grid > div:first-child > h1 { order: 0; }
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child > .hero-review { order: 1; margin: 0 0 22px; }
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child > .trust-row { order: 3; margin: 28px 0 0; }
+}
