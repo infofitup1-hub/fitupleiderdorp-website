@@ -360,3 +360,11 @@ section { padding-block: clamp(64px, 8vw, 104px); }
   .seo-hero.hero-bold .seo-hero-grid > div:first-child > .hero-review { order: 1; margin: 0 0 22px; }
   .seo-hero.hero-bold .seo-hero-grid > div:first-child > .trust-row { order: 3; margin: 28px 0 0; }
 }
+/* hero-bold mobiel: foto als eigen vlak bovenaan, tekst daaronder op zwart */
+@media (max-width: 980px) {
+  .seo-hero.hero-bold.has-photo { padding-top: 0; }
+  .seo-hero.hero-bold.has-photo::before { position: relative; inset: auto; display: block; width: 100%; height: clamp(200px, 62vw, 340px); background-position: var(--hero-pos-m, center); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); margin-bottom: 4px; }
+  .seo-hero.hero-bold.has-photo::after { display: none; }
+  .seo-hero.hero-bold h1 { text-shadow: none; }
+  .seo-hero.hero-bold .seo-hero-grid > div:first-child > .seo-hero-sub ~ .seo-hero-sub { order: 4; }
+}
