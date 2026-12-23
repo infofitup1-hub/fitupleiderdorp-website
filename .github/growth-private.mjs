@@ -9,7 +9,7 @@ export function period(now=new Date()){
  const start=new Date(end);start.setUTCDate(start.getUTCDate()-27);
  return {start:day(start),end:day(end)};
 }
-export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=null,gbpLocation=null}){
+export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=null,gbpLocation=null,gbpToken=null}){
  if(!token)throw Error('Google authentication missing');
  if(intakeEvent&&!/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(intakeEvent))throw Error('Invalid intake event');
  const p=period(now), out={schema:'fitup-private-google-v2',site:SITE,measuredAt:now.toISOString(),period:p,property:PROPERTY,traffic:{},searchConsole:null,keywords:[],intakeEvent:intakeEvent||null,maps:{status:'not_configured',position:null}};
@@ -44,10 +44,10 @@ export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=nu
  }catch{}
  if(gbpLocation&&/^locations\/\d+$/.test(gbpLocation)){
   out.maps={status:'unavailable',position:null};
-  try{const url=new URL('https://businessprofileperformance.googleapis.com/v1/'+gbpLocation+':fetchMultiDailyMetricsTimeSeries');
+  try{if(!gbpToken)throw Error('GBP authorization unavailable');const url=new URL('https://businessprofileperformance.googleapis.com/v1/'+gbpLocation+':fetchMultiDailyMetricsTimeSeries');
    for(const metric of ['BUSINESS_IMPRESSIONS_MOBILE_MAPS','BUSINESS_IMPRESSIONS_DESKTOP_MAPS','BUSINESS_IMPRESSIONS_MOBILE_SEARCH','BUSINESS_IMPRESSIONS_DESKTOP_SEARCH','WEBSITE_CLICKS','CALL_CLICKS','BUSINESS_DIRECTION_REQUESTS'])url.searchParams.append('dailyMetrics',metric);
-   for(const [key,val] of [['startDate',p.start],['endDate',p.end]]){const [y,m,d]=val.split('-');for(const [k,v] of [['year',y],['month',m],['day',d]])url.searchParams.set('dailyRange.'+key+'.'+k,String(Number(v)));}
-   const r=await fetcher(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('GBP unavailable');
+   for(const [key,val] of [['start_date',p.start],['end_date',p.end]]){const [y,m,d]=val.split('-');for(const [k,v] of [['year',y],['month',m],['day',d]])url.searchParams.set('dailyRange.'+key+'.'+k,String(Number(v)));}
+   const r=await fetcher(url,{headers:{Authorization:'Bearer '+gbpToken},signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('GBP unavailable');
    const data=await r.json(), totals={};
    for(const group of data.multiDailyMetricTimeSeries||[])for(const s of group.dailyMetricTimeSeries||[]){const values=s.timeSeries?.datedValues||[];if(values.length)totals[s.dailyMetric]=values.reduce((sum,v)=>sum+(num(v.value)??0),0);}
    out.maps={status:Object.keys(totals).length?'ok':'unavailable',position:null,metrics:totals};
@@ -65,7 +65,7 @@ export async function send({kind,payload,secret,runId,fetcher=fetch}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
  const kind=process.argv[2], runId=process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
- const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null}):JSON.parse(await readFile(process.argv[3],'utf8'));
+ const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null,gbpToken:process.env.GBP_ACCESS_TOKEN||null}):JSON.parse(await readFile(process.argv[3],'utf8'));
  if(kind==='google'&&(!payload.searchConsole||payload.traffic.all.status!=='ok'))throw Error('Required Google API unavailable');
  await send({kind,payload,secret:process.env.FITUP_DASHBOARD_SERVICE_TOKEN,runId});
  console.log('Private '+kind+' transfer verified; no metrics logged.');

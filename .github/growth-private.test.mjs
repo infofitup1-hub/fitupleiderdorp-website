@@ -20,3 +20,10 @@ test('transfer requires private token, rejects false receipts and forbids redire
  await assert.rejects(send({...input,fetcher:async()=>new Response('{}')}));
  const r=await send({...input,fetcher:async(url,init)=>{assert.match(url,/chatgpt\.site\/api\/sync$/);assert.equal(init.redirect,'error');assert.equal(init.headers['OAI-Sites-Authorization'],'Bearer test');return new Response(JSON.stringify({stored:true,runId:'12-1',kind:'google'}))}});assert.equal(r.stored,true);
 });
+test('GBP monitoring uses separate authorized token and documented daily metric query, never rank',async()=>{
+ const x=await collect({token:'test',gbpToken:'gbp',gbpLocation:'locations/123',now:new Date('2026-12-23T12:00Z'),fetcher:async(url,init)=>{
+  if(String(url).includes('businessprofileperformance')){assert.equal(init.headers.Authorization,'Bearer gbp');assert.equal(url.searchParams.get('dailyRange.start_date.year'),'2026');return new Response(JSON.stringify({multiDailyMetricTimeSeries:[{dailyMetricTimeSeries:[{dailyMetric:'WEBSITE_CLICKS',timeSeries:{datedValues:[{value:'2'},{value:'4'}]}}]}]}))}
+  return new Response(JSON.stringify({rows:[{metricValues:[{value:'2'},{value:'1'}]}]}))
+ }});
+ assert.equal(x.maps.status,'ok');assert.equal(x.maps.metrics.WEBSITE_CLICKS,6);assert.equal(x.maps.position,null);
+});
