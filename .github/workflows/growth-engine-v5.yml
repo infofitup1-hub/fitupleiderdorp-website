@@ -58,7 +58,7 @@ jobs:
           GROWTH_MARKET: '1'
         run: node .github/autoseo-v5-growth.mjs
       - name: Transfer report to private dashboard
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && hashFiles('artifacts/growth-v5/growth-report.json') != ''
         env:
           FITUP_DASHBOARD_SERVICE_TOKEN: ${{ secrets.FITUP_DASHBOARD_SERVICE_TOKEN }}
         run: node .github/growth-private.mjs audit artifacts/growth-v5/growth-report.json
