@@ -22,7 +22,7 @@ website-, deployment-, AutoSEO V3- of V4-bestanden worden gewijzigd.
 ## Uitvoeren
 Vanaf de repository-root met Node 22:
 
-    node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs .github/autoseo-v5-market.test.mjs
+    node --test .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs .github/autoseo-v5-market.test.mjs .github/autoseo-v5-planner.test.mjs .github/autoseo-v5-funnel.test.mjs
     node .github/autoseo-v5-growth.mjs
 
 Rapport: artifacts/growth-v5/growth-report.json
@@ -96,3 +96,73 @@ Een inhoudelijke kans wordt alleen gemeld als Fit Up-crawldekking volledig is,
 er geen vermelding op de gemeten velden is en minimaal één concurrent deze wel heeft.
 Controleer aanbod, zoekintentie en bestaande content vóór een wijziging.
 Het dashboard en JSON-rapport tonen bron-URLs, dekking en datum; geen publicatie.
+
+
+## SEO-contentwerkvoorraad (V5.3)
+Bij elke audit worden de 18 zoektermen gegroepeerd naar bestaande doelpagina
+(één opdracht per URL). De planner combineert technische blokkers, exact
+gemeten GSC-query/pagina-rijen, overlap met andere URLs en V5.2 metadata-gaps.
+Een bestaande pagina met gemiddelde GSC-positie 4–15 en minimaal 20
+vertoningen in een bekende meetperiode wordt een verbeterkandidaat; deze drempels
+zijn interne heuristieken, geen Google-normen. CTR = clicks / impressions × 100.
+Onbekende metingen zijn geen nulmetingen en concurrentiesignalen bewijzen geen
+zoekvraag. Een onvolledige crawl blokkeert inhoudelijke adviezen; overlap is
+een aparte controle. Geen aanmaak of publicatie van nieuwe pagina’s.
+Het dashboard en content-briefs.md bevatten concrete reviewopdrachten,
+aanbodvalidatie, CTA, kwaliteitschecks en meetadvies. Maximaal drie kandidaten
+worden per run voorgesteld voor wekelijkse beoordeling; geen automatische
+planning, voortgangsregistratie of publicatie. Alle opdrachten vereisen review.
+
+Referenties (geraadpleegd 22-12-2026):
+- Google Search Central, Helpful, reliable, people-first content:
+  https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search Console Help, What are impressions, position, and clicks:
+  https://support.google.com/webmasters/answer/7042828
+
+
+## Organische acquisitiecohorten (V5.4)
+Optioneel, **alleen lokaal**: GROWTH_FUNNEL_INPUT=/pad/naar/private-cohorten.json
+node .github/autoseo-v5-growth.mjs (op één regel).
+Gebruik een JSON-object met version: 1 en cohorts: lijst van unieke records.
+Verplichte velden per record: cohortStart, cohortEnd en observedThrough (YYYY-MM-DD),
+channel (organic_search, google_business_profile, organic_social, referral, direct,
+paid of unknown), source (korte broncode), attributionModel (korte methodecode),
+leads, bookedIntakes, attendedIntakes, newMembers (niet-negatieve gehele aantallen
+of null als onbekend). Dezelfde lead telt eenmaal in één first-acquisition kanaal.
+Gebruik geneste stappen van de oorspronkelijke leadcohort, niet losse totalen per
+kalendermaand: deze funnel geldt voor het pad lead → intake → bezoek → lid.
+Lidmaatschappen buiten dit pad worden hier niet als conversie meegeteld. Nul alleen
+als echt gemeten. Organisch totaal vereist expliciete waarnemingen voor alle drie
+organische kanalen en alle betrokken aantallen. Geen extrapolatie.
+Overlappende periodes, dubbele kanaalrecords, onvergelijkbare bron/methode/peildatum
+en onlogische aantallen worden geweigerd. Lead-to-member = nieuwe leden / leads × 100.
+Geen individuele klantgegevens, geen automatische koppeling met CRM of Virtuagym.
+Bron en methode moeten vooraf gecontroleerd zijn; software kan de bron niet valideren.
+Bewaar input én rapport met privédata uitsluitend lokaal; nooit als GitHub artifact.
+
+
+## Automatische publieke audit (V5.5 workflow)
+De workflow draait ook voor PRs uit dezelfde repository en, na opname op de
+default branch, elke maandag om 05:15 UTC (06:15 CET / 07:15 CEST). De testjob
+moet eerst slagen. Geen fork-PR crawls, geen tokens of privé-export, geen
+schrijfrechten, geen publicatie van wijzigingen; parallelle runs op dezelfde
+ref/event worden geannuleerd. Het publieke audit-artifact blijft 14 dagen
+beschikbaar, ook bij onvolledige crawl. Dit artifact bevat alleen openbare
+website-informatie; niet importeren van GSC/CRM in deze workflow.
+Het online dashboard ondersteunt import van het JSON-artifact; automatische
+overdracht naar het dashboard is nog niet ingericht. De website en bestaande
+V4-workflows worden niet aangepast.
+
+
+## V5.6: veilige herstelvoorstellen
+De werkvoorraad krijgt een repair-plan.json. Herhaalde tekst blijft altijd een
+review-signaal, niet een verwijderopdracht. Uit de nulmeting bleken vier
+tekstsignalen nuttige pakket-, voorwaarden- of FAQ-herhalingen. In twee pagina’s
+stond wel een inconsistente PT-periode: per maand versus vier weken.
+De routine controleert de exacte tekst, controleert bevestigende ankers in de
+huidige broncode, bewaart SHA-256 van de bron, en stelt alleen expliciet bekende
+vervangingen voor. Brondrift, gewijzigde aantallen of ongeldige JSON-LD blokkeren
+het voorstel. Links en eurobedragen blijven ongewijzigd. De source checker werkt
+alleen voor de twee expliciet gecontroleerde HTML-paden; hij is geen universele
+automatische reparatie-engine en mag niets live publiceren. De PR met de concrete
+correctie staat los van deze tool (PR #70).
