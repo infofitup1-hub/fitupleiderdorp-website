@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {collect,send,period,discoverGbpLocation} from './growth-private.mjs';
+import {collect,send,period,discoverGbpLocation,gbpError} from './growth-private.mjs';
 test('date range includes 28 finalized days',()=>assert.deepEqual(period(new Date('2026-12-23T12:00Z')),{start:'2026-11-23',end:'2026-12-20'}));
 test('total users are queried without rows breakdown; organic and paid separate; no unverified intakes',async()=>{
  const calls=[];const x=await collect({token:'test',fetcher:async(url,init)=>{const b=JSON.parse(init.body);calls.push(b);return new Response(JSON.stringify(url.includes('webmasters')?{rows:[{clicks:0,impressions:4,position:2,ctr:0}]}:{rows:[{metricValues:[{value:'12'},{value:'10'}]}]}))}});
@@ -36,4 +36,10 @@ test('GBP auto-discovery accepts only unique verified Fit Up location, paginates
  assert.equal((await discoverGbpLocation({token:'test',fetcher:async()=>new Response(JSON.stringify({locations:[good,{...good,name:'locations/456'}]}))})).status,'ambiguous_location');
  assert.equal((await discoverGbpLocation({token:'test',fetcher:async()=>new Response('',{status:403})})).status,'authorization_denied');
  assert.equal((await discoverGbpLocation({token:'test',fetcher:async()=>new Response(JSON.stringify({locations:[bad]}))})).status,'location_not_found');
+});
+
+test('Google diagnostic exposes only allowlisted reason and HTTP code',async()=>{
+ const x=await gbpError(new Response(JSON.stringify({error:{status:'PERMISSION_DENIED',message:'private',details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'SERVICE_DISABLED',metadata:{consumer:'private'}}]}}),{status:403}));
+ assert.deepEqual(x,{status:'authorization_denied',diagnostic:'SERVICE_DISABLED',httpStatus:403});
+ assert.equal((await gbpError(new Response(JSON.stringify({error:{details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'private'}]}}),{status:403}))).diagnostic,'UNSPECIFIED');
 });
