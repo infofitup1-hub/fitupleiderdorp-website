@@ -1,3 +1,4 @@
+import {collectPageIntelligence,sitemapPaths} from './growth-page-intelligence.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 const SITE='https://fitupleiderdorp.nl/', PROPERTY='540487028';
@@ -40,7 +41,7 @@ export async function discoverGbpLocation({token,fetcher=fetch}){
   return {status:'discovery_incomplete'};
  }catch{return {status:'discovery_unavailable'};}
 }
-export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=null,gbpLocation=null,gbpToken=null}){
+export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=null,gbpLocation=null,gbpToken=null,pagePaths=[]}){
  if(!token)throw Error('Google authentication missing');
  if(intakeEvent&&!/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(intakeEvent))throw Error('Invalid intake event');
  const p=period(now), out={schema:'fitup-private-google-v2',site:SITE,measuredAt:now.toISOString(),period:p,property:PROPERTY,traffic:{},searchConsole:null,keywords:[],intakeEvent:intakeEvent||null,maps:{status:'not_configured',position:null}};
@@ -73,6 +74,7 @@ export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=nu
  try{const x=await gsc({dimensions:['query'],dimensionFilterGroups:[{filters:[{dimension:'query',operator:'includingRegex',expression:'(?i)^('+queries.map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')$'}]}],rowLimit:100});
   out.keywords=(x.rows||[]).filter(r=>queries.includes(String(r.keys?.[0]).toLowerCase())).map(r=>({query:String(r.keys[0]).toLowerCase(),clicks:num(r.clicks),impressions:num(r.impressions),position:num(r.position)}));
  }catch{}
+ if(pagePaths.length){try{out.pageIntelligence=await collectPageIntelligence({gsc,end:p.end,paths:pagePaths,queries});}catch{}}
  if(!gbpLocation&&gbpToken){const found=await discoverGbpLocation({token:gbpToken,fetcher});gbpLocation=found.location??null;out.maps={status:found.status,position:null,...(found.diagnostic?{diagnostic:found.diagnostic,httpStatus:found.httpStatus}: {})};}
  if(gbpLocation&&/^locations\/\d+$/.test(gbpLocation)){
   out.maps={status:'unavailable',position:null};
@@ -97,7 +99,7 @@ export async function send({kind,payload,secret,runId,fetcher=fetch}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
  const kind=process.argv[2], runId=process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
- const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null,gbpToken:process.env.GBP_ACCESS_TOKEN||null}):JSON.parse(await readFile(process.argv[3],'utf8'));
+ const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null,gbpToken:process.env.GBP_ACCESS_TOKEN||null,pagePaths:sitemapPaths(await readFile('sitemap.xml','utf8').catch(()=>''))}):JSON.parse(await readFile(process.argv[3],'utf8'));
  if(kind==='google'&&(!payload.searchConsole||payload.traffic.all.status!=='ok'))throw Error('Required Google API unavailable');
  if(kind==='google'){
   const allowed=['ok','unavailable','not_configured','authorization_missing','authorization_denied','quota_unavailable','discovery_unavailable','ambiguous_location','location_not_found','discovery_incomplete','matched'];
