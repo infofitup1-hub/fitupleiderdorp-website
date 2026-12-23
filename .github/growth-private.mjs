@@ -10,6 +10,14 @@ export function period(now=new Date()){
  return {start:day(start),end:day(end)};
 }
 // Official GBP location discovery; only a unique location matching Fit Up's street and town is accepted.
+// Report only fixed Google ErrorInfo reasons. Never log response bodies, metadata, or credentials.
+export async function gbpError(response){
+ const status=response.status===401||response.status===403?'authorization_denied':response.status===429?'quota_unavailable':'unavailable';
+ const safe=['SERVICE_DISABLED','API_DISABLED','ACCESS_TOKEN_SCOPE_INSUFFICIENT','IAM_PERMISSION_DENIED','USER_PROJECT_DENIED','CONSUMER_INVALID','PROJECT_DELETED','BILLING_DISABLED','RATE_LIMIT_EXCEEDED','QUOTA_EXCEEDED','ACCESS_DENIED','PERMISSION_DENIED','CREDENTIALS_MISSING'];
+ let reason='UNSPECIFIED';
+ try{const j=await response.json();const matched=(j?.error?.details??[]).find(d=>d?.['@type']==='type.googleapis.com/google.rpc.ErrorInfo'&&safe.includes(d.reason));if(matched)reason=matched.reason;else if(safe.includes(j?.error?.status))reason=j.error.status;}catch{}
+ return {status,diagnostic:reason,httpStatus:response.status};
+}
 export async function discoverGbpLocation({token,fetcher=fetch}){
  if(!token)return {status:'authorization_missing'};
  const matches=new Set();let pageToken=null;
@@ -20,7 +28,7 @@ export async function discoverGbpLocation({token,fetcher=fetch}){
    url.searchParams.set('readMask','name,title,storefrontAddress,websiteUri');url.searchParams.set('pageSize','100');
    if(pageToken)url.searchParams.set('pageToken',pageToken);
    const r=await fetcher(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000),redirect:'error'});
-   if(!r.ok)return {status:r.status===401||r.status===403?'authorization_denied':r.status===429?'quota_unavailable':'discovery_unavailable'};
+   if(!r.ok){const e=await gbpError(r);return {...e,status:e.status==='unavailable'?'discovery_unavailable':e.status};}
    const body=await r.json();if(!Array.isArray(body.locations)&&body.locations!==undefined)return {status:'discovery_unavailable'};
    for(const loc of body.locations??[]){
     const a=loc.storefrontAddress??{},street=(a.addressLines??[]).map(norm).join('');
@@ -65,13 +73,13 @@ export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=nu
  try{const x=await gsc({dimensions:['query'],dimensionFilterGroups:[{filters:[{dimension:'query',operator:'includingRegex',expression:'(?i)^('+queries.map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')$'}]}],rowLimit:100});
   out.keywords=(x.rows||[]).filter(r=>queries.includes(String(r.keys?.[0]).toLowerCase())).map(r=>({query:String(r.keys[0]).toLowerCase(),clicks:num(r.clicks),impressions:num(r.impressions),position:num(r.position)}));
  }catch{}
- if(!gbpLocation&&gbpToken){const found=await discoverGbpLocation({token:gbpToken,fetcher});gbpLocation=found.location??null;out.maps={status:found.status,position:null};}
+ if(!gbpLocation&&gbpToken){const found=await discoverGbpLocation({token:gbpToken,fetcher});gbpLocation=found.location??null;out.maps={status:found.status,position:null,...(found.diagnostic?{diagnostic:found.diagnostic,httpStatus:found.httpStatus}: {})};}
  if(gbpLocation&&/^locations\/\d+$/.test(gbpLocation)){
   out.maps={status:'unavailable',position:null};
   try{if(!gbpToken)throw Error('GBP authorization unavailable');const url=new URL('https://businessprofileperformance.googleapis.com/v1/'+gbpLocation+':fetchMultiDailyMetricsTimeSeries');
    for(const metric of ['BUSINESS_IMPRESSIONS_MOBILE_MAPS','BUSINESS_IMPRESSIONS_DESKTOP_MAPS','BUSINESS_IMPRESSIONS_MOBILE_SEARCH','BUSINESS_IMPRESSIONS_DESKTOP_SEARCH','WEBSITE_CLICKS','CALL_CLICKS','BUSINESS_DIRECTION_REQUESTS'])url.searchParams.append('dailyMetrics',metric);
    for(const [key,val] of [['start_date',p.start],['end_date',p.end]]){const [y,m,d]=val.split('-');for(const [k,v] of [['year',y],['month',m],['day',d]])url.searchParams.set('dailyRange.'+key+'.'+k,String(Number(v)));}
-   const r=await fetcher(url,{headers:{Authorization:'Bearer '+gbpToken},signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok){out.maps={status:r.status===401||r.status===403?'authorization_denied':r.status===429?'quota_unavailable':'unavailable',position:null};throw Error('GBP unavailable');}
+   const r=await fetcher(url,{headers:{Authorization:'Bearer '+gbpToken},signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok){out.maps={...await gbpError(r),position:null};throw Error('GBP unavailable');}
    const data=await r.json(), totals={};
    for(const group of data.multiDailyMetricTimeSeries||[])for(const s of group.dailyMetricTimeSeries||[]){const values=s.timeSeries?.datedValues||[];if(values.length)totals[s.dailyMetric]=values.reduce((sum,v)=>sum+(num(v.value)??0),0);}
    out.maps={status:Object.keys(totals).length?'ok':'unavailable',position:null,metrics:totals};
@@ -93,7 +101,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  if(kind==='google'&&(!payload.searchConsole||payload.traffic.all.status!=='ok'))throw Error('Required Google API unavailable');
  if(kind==='google'){
   const allowed=['ok','unavailable','not_configured','authorization_missing','authorization_denied','quota_unavailable','discovery_unavailable','ambiguous_location','location_not_found','discovery_incomplete','matched'];
-  console.log('Business Profile diagnostic: '+(allowed.includes(payload.maps?.status)?payload.maps.status:'unknown'));
+  console.log('Business Profile diagnostic: '+(allowed.includes(payload.maps?.status)?payload.maps.status:'unknown')+(payload.maps?.diagnostic?' / '+payload.maps.diagnostic+' / HTTP '+payload.maps.httpStatus:''));
  }
  if(!['google','audit','execution'].includes(kind))throw Error('Invalid kind');
  const {relaySend,sealConfigured}=await import('./growth-sealed-relay.mjs');
