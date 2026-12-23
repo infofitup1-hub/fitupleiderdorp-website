@@ -55,8 +55,7 @@ jobs:
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly
           create_credentials_file: false
-      - name: Optional separately authorized Business Profile access
-        if: vars.FITUP_GBP_LOCATION != ''
+      - name: Read-only Business Profile discovery via existing Google identity
         id: gbp
         continue-on-error: true
         uses: google-github-actions/auth@v3
