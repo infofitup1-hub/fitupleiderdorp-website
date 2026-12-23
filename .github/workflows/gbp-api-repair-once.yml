@@ -1,0 +1,55 @@
+name: GBP API repair (one-time, existing project)
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gbp-api-repair-once.yml"
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  enable-approved-apis:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Authenticate existing identity for Google Service Usage only
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: fitup-seo-intelligence
+          workload_identity_provider: projects/669780333216/locations/global/workloadIdentityPools/github-autoseo/providers/github-actions
+          service_account: autoseo-v4@fitup-seo-intelligence.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/service.management
+          create_credentials_file: false
+      - name: Request enabling only the two required official GBP APIs
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          node --input-type=module <<'JS'
+          const token=process.env.ACCESS_TOKEN;
+          if(!token) throw Error('Google identity unavailable');
+          const actions=['mybusinessbusinessinformation.googleapis.com','businessprofileperformance.googleapis.com'];
+          const reasons=new Set(['SERVICE_DISABLED','API_DISABLED','PERMISSION_DENIED','IAM_PERMISSION_DENIED','ACCESS_TOKEN_SCOPE_INSUFFICIENT','USER_PROJECT_DENIED','BILLING_DISABLED','CONSUMER_INVALID','ACCESS_DENIED','SERVICE_NOT_VISIBLE','SERVICE_NOT_FOUND','RESOURCE_EXHAUSTED','FAILED_PRECONDITION','NOT_FOUND','UNAUTHENTICATED']);
+          const sanitize=body=>{const r=(body?.error?.details??[]).find(x=>x?.['@type']==='type.googleapis.com/google.rpc.ErrorInfo'&&reasons.has(x.reason));return r?.reason??(reasons.has(body?.error?.status)?body.error.status:'UNSPECIFIED')};
+          const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'};
+          for(const service of actions){
+            const url='https://serviceusage.googleapis.com/v1/projects/669780333216/services/'+service+':enable';
+            const r=await fetch(url,{method:'POST',headers,body:'{}',redirect:'error',signal:AbortSignal.timeout(20000)});
+            const j=await r.json().catch(()=>({}));
+            if(!r.ok){console.log(service+' activation denied: HTTP '+r.status+' / '+sanitize(j));process.exitCode=1;break}
+            console.log(service+' activation request accepted; verifying operation');
+            if(j.done){if(j.error){console.log(service+' activation failed');process.exitCode=1;break}console.log(service+' operation completed');continue}
+            if(typeof j.name!=='string'||!/^operations\/[A-Za-z0-9._/-]+$/.test(j.name)){console.log(service+' status not verified');process.exitCode=1;break}
+            let done=false;
+            for(let i=0;i<15;i++){
+              await new Promise(resolve=>setTimeout(resolve,2000));
+              const p=await fetch('https://serviceusage.googleapis.com/v1/'+j.name,{headers,redirect:'error',signal:AbortSignal.timeout(15000)});
+              const data=await p.json().catch(()=>({}));
+              if(!p.ok){console.log(service+' verification denied: HTTP '+p.status+' / '+sanitize(data));break}
+              if(data.done){if(!data.error){console.log(service+' operation completed');done=true}else console.log(service+' activation failed');break}
+            }
+            if(!done){process.exitCode=1;break}
+          }
+          JS
