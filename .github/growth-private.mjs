@@ -22,8 +22,13 @@ export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=nu
  const metrics=(x,names)=>{if(x.metadata?.subjectToThresholding||x.metadata?.dataLossFromOtherRow)return null;const r=x.rows?.[0];return r?Object.fromEntries(names.map((n,i)=>[n,num(r.metricValues?.[i]?.value)])):null};
  const channels={all:null,organic:exact('sessionDefaultChannelGroup','Organic Search'),paid:{filter:{fieldName:'sessionDefaultChannelGroup',inListFilter:{values:['Paid Search','Paid Social','Paid Shopping','Paid Video','Paid Other','Display','Cross-network']}}}};
  for(const [name,filter] of Object.entries(channels)){
-  const item={status:'unavailable',sessions:null,activeUsers:null,bookedIntakeEvents:null};
+  const item={status:'unavailable',sessions:null,activeUsers:null,bookedIntakeEvents:null,confirmedLeadEvents:null};
   try{const x=metrics(await ga(['sessions','activeUsers'],filter),['sessions','activeUsers']);if(x)Object.assign(item,x,{status:'ok'});}catch{}
+  // Existing widget fires conversion_lead_success only after webhook success:true.
+  // This is a confirmed enquiry, NOT a booked appointment or an entire-site CRM count.
+  try{const leadFilter=filter?{andGroup:{expressions:[filter,exact('eventName','conversion_lead_success')]}}:exact('eventName','conversion_lead_success');
+   const r=await ga(['eventCount'],leadFilter);item.confirmedLeadEvents=metrics(r,['eventCount'])?.eventCount??null;
+  }catch{}
   // Only an explicitly verified event that fires after a successful booking is counted.
   if(intakeEvent){try{const f=filter?{andGroup:{expressions:[filter,exact('eventName',intakeEvent)]}}:exact('eventName',intakeEvent);
    const r=await ga(['eventCount'],f);const m=metrics(r,['eventCount']);item.bookedIntakeEvents=m?.eventCount??null;

@@ -4,11 +4,11 @@ import {collect,send,period} from './growth-private.mjs';
 test('date range includes 28 finalized days',()=>assert.deepEqual(period(new Date('2026-12-23T12:00Z')),{start:'2026-11-23',end:'2026-12-20'}));
 test('total users are queried without rows breakdown; organic and paid separate; no unverified intakes',async()=>{
  const calls=[];const x=await collect({token:'test',fetcher:async(url,init)=>{const b=JSON.parse(init.body);calls.push(b);return new Response(JSON.stringify(url.includes('webmasters')?{rows:[{clicks:0,impressions:4,position:2,ctr:0}]}:{rows:[{metricValues:[{value:'12'},{value:'10'}]}]}))}});
- assert.equal(x.traffic.all.sessions,12);assert.equal(x.traffic.organic.activeUsers,10);assert.equal(x.traffic.paid.bookedIntakeEvents,null);assert.equal(x.searchConsole.clicks,0);assert.equal(calls[0].dimensions,undefined);assert.equal(calls[1].dimensionFilter.filter.stringFilter.value,'Organic Search');assert(calls[2].dimensionFilter.filter.inListFilter.values.includes('Paid Search'));assert.equal(x.maps.position,null);assert(!JSON.stringify(x).includes('test'));
+ assert.equal(x.traffic.all.sessions,12);assert.equal(x.traffic.organic.activeUsers,10);assert.equal(x.traffic.paid.bookedIntakeEvents,null);assert.equal(x.searchConsole.clicks,0);assert.equal(calls[0].dimensions,undefined);assert.equal(calls[2].dimensionFilter.filter.stringFilter.value,'Organic Search');assert(calls[4].dimensionFilter.filter.inListFilter.values.includes('Paid Search'));assert.equal(x.maps.position,null);assert.equal(x.traffic.all.confirmedLeadEvents,12);assert.equal(calls[1].dimensionFilter.filter.stringFilter.value,'conversion_lead_success');assert(!JSON.stringify(x).includes('test'));
 });
 test('explicit intake event measured independently',async()=>{
  const calls=[];const x=await collect({token:'test',intakeEvent:'intake_booked',fetcher:async(url,init)=>{const b=JSON.parse(init.body);calls.push(b);return new Response(JSON.stringify({rows:[{metricValues:[{value:'2'},{value:'1'}]}]}))}});
- assert.equal(x.traffic.organic.bookedIntakeEvents,2);assert.equal(calls[3].dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,'intake_booked');
+ assert.equal(x.traffic.organic.bookedIntakeEvents,2);assert.equal(calls[5].dimensionFilter.andGroup.expressions[1].filter.stringFilter.value,'intake_booked');
 });
 test('missing authorization and failed readings remain unknown',async()=>{
  const x=await collect({token:'test',fetcher:async()=>new Response('',{status:403})});assert.equal(x.traffic.all.sessions,null);assert.equal(x.searchConsole,null);assert.equal(x.traffic.organic.status,'unavailable');
