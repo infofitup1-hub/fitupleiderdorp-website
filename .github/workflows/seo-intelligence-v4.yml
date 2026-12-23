@@ -1,5 +1,9 @@
 name: AutoSEO v4 - private Google Intelligence
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/growth-refresh-request.json"
   workflow_dispatch:
   schedule:
     - cron: "15 7 * * *"
@@ -28,7 +32,7 @@ jobs:
       - run: node --test .github/growth-private.test.mjs .github/growth-sealed-relay.test.mjs
   private-google:
     needs: test
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -80,3 +84,4 @@ jobs:
           path: artifacts/private-sealed/google.json
           retention-days: 7
           if-no-files-found: error
+

@@ -8,7 +8,7 @@ const validB64=(s,max)=>typeof s==='string'&&s.length>0&&s.length<=max&&/^[A-Za-
 export async function authGithub(token,{fetcher=fetch,now=Date.now()/1000,kind='google'}={}){
  if(typeof token!=='string'||token.length>16000)throw Error('unauthorized');
  const p=token.split('.');if(p.length!==3||p.some(x=>!validB64(x,16000)))throw Error('unauthorized');const [h,b,s]=p,head=decode(h),claims=decode(b);
- if(head.alg!=='RS256'||typeof head.kid!=='string'||head.kid.length>200||claims.iss!==ISSUER||claims.aud!==AUD||claims.repository!==REPO||String(claims.repository_id)!=='1260716226'||String(claims.repository_owner_id)!=='283942994'||claims.ref!=='refs/heads/main'||!Object.hasOwn(workflows,kind)||claims.workflow_ref!==REPO+'/.github/workflows/'+workflows[kind]+'@refs/heads/main'||!['schedule','workflow_dispatch'].includes(claims.event_name)||!Number.isFinite(claims.exp)||!Number.isFinite(claims.nbf)||!Number.isFinite(claims.iat)||claims.exp<=now||claims.nbf>now+10||claims.iat>now+10||now-claims.iat>600||claims.exp-claims.iat>600||!/^\d{1,20}$/.test(String(claims.run_id))||!/^\d{1,5}$/.test(String(claims.run_attempt)))throw Error('unauthorized');
+ if(head.alg!=='RS256'||typeof head.kid!=='string'||head.kid.length>200||claims.iss!==ISSUER||claims.aud!==AUD||claims.repository!==REPO||String(claims.repository_id)!=='1260716226'||String(claims.repository_owner_id)!=='283942994'||claims.ref!=='refs/heads/main'||!Object.hasOwn(workflows,kind)||claims.workflow_ref!==REPO+'/.github/workflows/'+workflows[kind]+'@refs/heads/main'||!['schedule','workflow_dispatch','push'].includes(claims.event_name)||!Number.isFinite(claims.exp)||!Number.isFinite(claims.nbf)||!Number.isFinite(claims.iat)||claims.exp<=now||claims.nbf>now+10||claims.iat>now+10||now-claims.iat>600||claims.exp-claims.iat>600||!/^\d{1,20}$/.test(String(claims.run_id))||!/^\d{1,5}$/.test(String(claims.run_attempt)))throw Error('unauthorized');
  const response=await fetcher(ISSUER+'/.well-known/jwks',{redirect:'error',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('unauthorized');const list=await response.json();const jwk=list.keys?.find(k=>k.kid===head.kid&&k.kty==='RSA'&&(k.alg===undefined||k.alg==='RS256')&&(k.use===undefined||k.use==='sig'));if(!jwk||!verify('RSA-SHA256',Buffer.from(h+'.'+b),createPublicKey({key:jwk,format:'jwk'}),Buffer.from(s,'base64url')))throw Error('unauthorized');
  return String(claims.run_id)+'-'+String(claims.run_attempt);
 }
@@ -40,4 +40,5 @@ export async function relay(req,{store,github=authGithub,dashboard=authDashboard
  await store.setJSON(storageKey,e);const saved=await store.get(storageKey,{type:'json'});if(JSON.stringify(saved)!==JSON.stringify(e))return reply({error:'readback failed'},503);return reply({stored:true,runId});
  }catch{return reply({error:'storage unavailable'},503)}
 }
+
 
