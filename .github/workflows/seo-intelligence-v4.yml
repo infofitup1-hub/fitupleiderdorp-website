@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - '.github/growth-private*'
+      - '.github/growth-page-intelligence*'
       - '.github/growth-sealed-relay*'
       - 'netlify/lib/growth-relay*'
       - 'netlify/functions/growth-relay.mjs'
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test .github/growth-private.test.mjs .github/growth-sealed-relay.test.mjs
+      - run: node --test .github/growth-private.test.mjs .github/growth-page-intelligence.test.mjs .github/growth-sealed-relay.test.mjs
   private-google:
     needs: test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
