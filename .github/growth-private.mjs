@@ -67,7 +67,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const kind=process.argv[2], runId=process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
  const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null,gbpToken:process.env.GBP_ACCESS_TOKEN||null}):JSON.parse(await readFile(process.argv[3],'utf8'));
  if(kind==='google'&&(!payload.searchConsole||payload.traffic.all.status!=='ok'))throw Error('Required Google API unavailable');
- await send({kind,payload,secret:process.env.FITUP_DASHBOARD_SERVICE_TOKEN,runId});
- console.log('Private '+kind+' transfer verified; no metrics logged.');
+ if(kind==='google'){const {relaySend}=await import('./growth-sealed-relay.mjs');await relaySend({payload,runId});}
+ else await send({kind,payload,secret:process.env.FITUP_DASHBOARD_SERVICE_TOKEN,runId});
+ console.log('Private '+kind+' transfer receipt verified; no metrics logged.');
  }catch(e){console.error('Private sync failed: '+(e.message.startsWith('Private')?e.message:'source or configuration unavailable'));process.exitCode=1;}
 }
+
