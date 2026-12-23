@@ -7,6 +7,7 @@ import { rankHistory } from './autoseo-v5-rank.mjs';
 import { marketFields, collectMarket, compareMarket } from './autoseo-v5-market.mjs';
 import { buildContentPlan, renderContentBriefs } from './autoseo-v5-planner.mjs';
 import { acquisitionFunnel } from './autoseo-v5-funnel.mjs';
+import {auditRepository} from './growth-source-audit.mjs';
 import { collectRepairPlan } from './autoseo-v5-repair.mjs';
 
 export const SITE = 'https://fitupleiderdorp.nl/';
@@ -204,7 +205,8 @@ export async function main(){
   const contentPlan=buildContentPlan({audit,baseline,market,actions});
   const funnel=process.env.GROWTH_FUNNEL_INPUT?acquisitionFunnel(JSON.parse(await readFile(process.env.GROWTH_FUNNEL_INPUT,'utf8'))):null;
   const repairPlan=await collectRepairPlan(audit);
-  const report={schemaVersion:'5.4.1',audit,baseline,rankSeries,market,actions,contentPlan,funnel,repairPlan};
+  const sourceAudit=await auditRepository();
+  const report={schemaVersion:'5.4.1',audit,baseline,rankSeries,market,actions,contentPlan,funnel,repairPlan,sourceAudit};
   await mkdir(output,{recursive:true});
   await writeFile(resolve(output,'growth-report.json'),JSON.stringify(report,null,2));
   await writeFile(resolve(output,'dashboard.html'),renderDashboard(report));
@@ -214,3 +216,4 @@ export async function main(){
   if(!audit.scope.complete||audit.summary.unavailablePages)process.exitCode=2;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error('Growth audit failed:',e.message);process.exitCode=1;});
+
