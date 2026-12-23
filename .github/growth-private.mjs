@@ -91,6 +91,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const kind=process.argv[2], runId=process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
  const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null,gbpToken:process.env.GBP_ACCESS_TOKEN||null}):JSON.parse(await readFile(process.argv[3],'utf8'));
  if(kind==='google'&&(!payload.searchConsole||payload.traffic.all.status!=='ok'))throw Error('Required Google API unavailable');
+ if(kind==='google'){
+  const allowed=['ok','unavailable','not_configured','authorization_missing','authorization_denied','quota_unavailable','discovery_unavailable','ambiguous_location','location_not_found','discovery_incomplete','matched'];
+  console.log('Business Profile diagnostic: '+(allowed.includes(payload.maps?.status)?payload.maps.status:'unknown'));
+ }
  if(!['google','audit','execution'].includes(kind))throw Error('Invalid kind');
  const {relaySend,sealConfigured}=await import('./growth-sealed-relay.mjs');
  const envelope=await sealConfigured(payload,runId,kind);
