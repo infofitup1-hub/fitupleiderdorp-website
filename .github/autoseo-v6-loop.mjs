@@ -32,10 +32,11 @@ export async function improvementLoop({read,write,maxRounds=3,now=()=>new Date()
  return {schema:1,state:'round_limit',rounds};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const report=await improvementLoop({read:path=>readFile(path,'utf8'),write:(path,s)=>writeFile(path,s)});
+ let report;try{report=await improvementLoop({read:path=>readFile(path,'utf8'),write:(path,s)=>writeFile(path,s)})}catch{report={schema:1,state:'blocked',measuredAt:new Date().toISOString(),reason:'Source changed or verification failed; no publication allowed',rounds:[]}};
  const out=resolve('artifacts/growth-loop');await mkdir(out,{recursive:true});
  await writeFile(resolve(out,'execution.json'),JSON.stringify(report,null,2));
  console.log(JSON.stringify(report,null,2));
  // Block publishing if any rule drift, missing input, or unverified change was found.
  if(report.state!=='source_verified')process.exitCode=1;
 }
+
