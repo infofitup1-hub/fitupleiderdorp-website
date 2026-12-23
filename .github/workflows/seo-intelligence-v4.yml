@@ -72,3 +72,11 @@ jobs:
           GBP_ACCESS_TOKEN: ${{ steps.gbp.outputs.access_token }}
         run: node .github/growth-private.mjs google
 
+      - name: Preserve encrypted transfer fallback
+        if: always() && hashFiles('artifacts/private-sealed/google.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-sealed-google
+          path: artifacts/private-sealed/google.json
+          retention-days: 7
+          if-no-files-found: error
