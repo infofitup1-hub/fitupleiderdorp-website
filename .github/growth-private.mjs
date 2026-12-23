@@ -9,6 +9,29 @@ export function period(now=new Date()){
  const start=new Date(end);start.setUTCDate(start.getUTCDate()-27);
  return {start:day(start),end:day(end)};
 }
+// Official GBP location discovery; only a unique location matching Fit Up's street and town is accepted.
+export async function discoverGbpLocation({token,fetcher=fetch}){
+ if(!token)return {status:'authorization_missing'};
+ const matches=new Set();let pageToken=null;
+ const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ try{
+  for(let page=0;page<20;page++){
+   const url=new URL('https://mybusinessbusinessinformation.googleapis.com/v1/accounts/-/locations');
+   url.searchParams.set('readMask','name,title,storefrontAddress,websiteUri');url.searchParams.set('pageSize','100');
+   if(pageToken)url.searchParams.set('pageToken',pageToken);
+   const r=await fetcher(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000),redirect:'error'});
+   if(!r.ok)return {status:r.status===401||r.status===403?'authorization_denied':r.status===429?'quota_unavailable':'discovery_unavailable'};
+   const body=await r.json();if(!Array.isArray(body.locations)&&body.locations!==undefined)return {status:'discovery_unavailable'};
+   for(const loc of body.locations??[]){
+    const a=loc.storefrontAddress??{},street=(a.addressLines??[]).map(norm).join('');
+    const title=norm(loc.title),town=norm(a.locality);
+    if(typeof loc.name==='string'&&loc.name.startsWith('locations/')&&/^[0-9]+$/.test(loc.name.slice(10))&&title.includes('fitup')&&town==='leiderdorp'&&street==='weversbaan9')matches.add(loc.name);
+   }
+   pageToken=body.nextPageToken;if(!pageToken)return matches.size===1?{status:'matched',location:[...matches][0]}:{status:matches.size?'ambiguous_location':'location_not_found'};
+  }
+  return {status:'discovery_incomplete'};
+ }catch{return {status:'discovery_unavailable'};}
+}
 export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=null,gbpLocation=null,gbpToken=null}){
  if(!token)throw Error('Google authentication missing');
  if(intakeEvent&&!/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(intakeEvent))throw Error('Invalid intake event');
@@ -42,12 +65,13 @@ export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=nu
  try{const x=await gsc({dimensions:['query'],dimensionFilterGroups:[{filters:[{dimension:'query',operator:'includingRegex',expression:'(?i)^('+queries.map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')$'}]}],rowLimit:100});
   out.keywords=(x.rows||[]).filter(r=>queries.includes(String(r.keys?.[0]).toLowerCase())).map(r=>({query:String(r.keys[0]).toLowerCase(),clicks:num(r.clicks),impressions:num(r.impressions),position:num(r.position)}));
  }catch{}
+ if(!gbpLocation&&gbpToken){const found=await discoverGbpLocation({token:gbpToken,fetcher});gbpLocation=found.location??null;out.maps={status:found.status,position:null};}
  if(gbpLocation&&/^locations\/\d+$/.test(gbpLocation)){
   out.maps={status:'unavailable',position:null};
   try{if(!gbpToken)throw Error('GBP authorization unavailable');const url=new URL('https://businessprofileperformance.googleapis.com/v1/'+gbpLocation+':fetchMultiDailyMetricsTimeSeries');
    for(const metric of ['BUSINESS_IMPRESSIONS_MOBILE_MAPS','BUSINESS_IMPRESSIONS_DESKTOP_MAPS','BUSINESS_IMPRESSIONS_MOBILE_SEARCH','BUSINESS_IMPRESSIONS_DESKTOP_SEARCH','WEBSITE_CLICKS','CALL_CLICKS','BUSINESS_DIRECTION_REQUESTS'])url.searchParams.append('dailyMetrics',metric);
    for(const [key,val] of [['start_date',p.start],['end_date',p.end]]){const [y,m,d]=val.split('-');for(const [k,v] of [['year',y],['month',m],['day',d]])url.searchParams.set('dailyRange.'+key+'.'+k,String(Number(v)));}
-   const r=await fetcher(url,{headers:{Authorization:'Bearer '+gbpToken},signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('GBP unavailable');
+   const r=await fetcher(url,{headers:{Authorization:'Bearer '+gbpToken},signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok){out.maps={status:r.status===401||r.status===403?'authorization_denied':r.status===429?'quota_unavailable':'unavailable',position:null};throw Error('GBP unavailable');}
    const data=await r.json(), totals={};
    for(const group of data.multiDailyMetricTimeSeries||[])for(const s of group.dailyMetricTimeSeries||[]){const values=s.timeSeries?.datedValues||[];if(values.length)totals[s.dailyMetric]=values.reduce((sum,v)=>sum+(num(v.value)??0),0);}
    out.maps={status:Object.keys(totals).length?'ok':'unavailable',position:null,metrics:totals};
