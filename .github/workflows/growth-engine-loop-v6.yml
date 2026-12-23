@@ -32,6 +32,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,9 +67,15 @@ jobs:
         run: node .github/growth-live-check.mjs
       - name: Transfer execution evidence to private dashboard
         if: always()
-        env:
-          FITUP_DASHBOARD_SERVICE_TOKEN: ${{ secrets.FITUP_DASHBOARD_SERVICE_TOKEN }}
         run: node .github/growth-private.mjs execution artifacts/growth-loop/execution.json
+      - name: Preserve encrypted transfer fallback
+        if: always() && hashFiles('artifacts/private-sealed/execution.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-sealed-execution
+          path: artifacts/private-sealed/execution.json
+          retention-days: 7
+          if-no-files-found: error
       - name: Preserve execution evidence, including blocked runs
         if: always()
         uses: actions/upload-artifact@v4
@@ -77,3 +84,4 @@ jobs:
           path: artifacts/growth-loop/execution.json
           if-no-files-found: warn
           retention-days: 30
+

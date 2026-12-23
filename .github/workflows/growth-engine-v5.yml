@@ -57,11 +57,6 @@ jobs:
         env:
           GROWTH_MARKET: '1'
         run: node .github/autoseo-v5-growth.mjs
-      - name: Transfer report to private dashboard
-        if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && hashFiles('artifacts/growth-v5/growth-report.json') != ''
-        env:
-          FITUP_DASHBOARD_SERVICE_TOKEN: ${{ secrets.FITUP_DASHBOARD_SERVICE_TOKEN }}
-        run: node .github/growth-private.mjs audit artifacts/growth-v5/growth-report.json
       - name: Upload public-site-only report even if coverage is incomplete
         if: always()
         uses: actions/upload-artifact@v4
@@ -70,3 +65,32 @@ jobs:
           path: artifacts/growth-v5/
           if-no-files-found: warn
           retention-days: 14
+
+  transfer-private:
+    needs: public-audit
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: growth-v5-public-audit
+          path: artifacts/growth-v5/
+      - run: node .github/growth-private.mjs audit artifacts/growth-v5/growth-report.json
+      - name: Preserve encrypted transfer fallback
+        if: always() && hashFiles('artifacts/private-sealed/audit.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-sealed-audit
+          path: artifacts/private-sealed/audit.json
+          retention-days: 7
+          if-no-files-found: error

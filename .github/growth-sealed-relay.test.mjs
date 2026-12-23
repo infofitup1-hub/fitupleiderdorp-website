@@ -18,6 +18,8 @@ test('OIDC verifies signature, immutable repo and exact workflow/main/event/audi
  const jwt=x=>{const p=b64({alg:'RS256',kid:'kid'})+'.'+b64(x);return p+'.'+sign('RSA-SHA256',Buffer.from(p),privateKey).toString('base64url')};
  const fetcher=async url=>{assert.equal(url,ISSUER+'/.well-known/jwks');return new Response(JSON.stringify({keys:[jwk]}))};
  assert.equal(await authGithub(jwt(base),{fetcher,now}),run);
+ await assert.rejects(authGithub(jwt(base),{fetcher,now,kind:'audit'}));
+ assert.equal(await authGithub(jwt({...base,workflow_ref:repo+'/.github/workflows/growth-engine-v5.yml@refs/heads/main'}),{fetcher,now,kind:'audit'}),run);
  for(const x of [{aud:'other'},{repository_id:'2'},{ref:'refs/heads/evil'},{event_name:'pull_request'},{workflow_ref:'other'},{exp:now-1}])await assert.rejects(authGithub(jwt({...base,...x}),{fetcher,now}));
  await assert.rejects(authGithub(jwt(base).slice(0,-5)+'AAAAA',{fetcher,now}));
 });
@@ -36,4 +38,18 @@ test('relay authorization and storage readback, duplicate, stale and altered run
 });
 test('sender uses OIDC and encrypted data, checks verified ack',async()=>{
  const calls=[];const env={ACTIONS_ID_TOKEN_REQUEST_URL:'https://pipelines.actions.githubusercontent.com/token',ACTIONS_ID_TOKEN_REQUEST_TOKEN:'fixture-token'};const r=await relaySend({payload:{secret:'fixture-data'},runId:run,publicKey:pub,env,fetcher:async(url,init)=>{calls.push([String(url),init]);if(calls.length===1)return new Response(JSON.stringify({value:'fixture-oidc'}));return new Response(JSON.stringify({stored:true,runId:run}))}});assert.equal(r.stored,true);assert.match(calls[0][0],/audience=/);assert(!calls[1][1].body.includes('fixture-data'));assert.equal(calls[1][1].headers.Authorization,'Bearer fixture-oidc');
+});
+test('separate audit and execution namespaces prevent cross-stream overwrite and signing confusion',async()=>{
+ const values=new Map(),store={get:async k=>values.get(k),setJSON:async(k,v)=>values.set(k,v)};
+ const deps={store,github:async(t,{kind})=>{if(t!==kind)throw Error();return run},dashboard:(t,s,{kind})=>s===kind};
+ const request=(kind,e,token=kind)=>new Request('https://x.example?kind='+kind,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(e)});
+ const a=seal({test:'audit'},run,pub,'audit'),b=seal({test:'execution'},run,pub,'execution');
+ assert.equal((await relay(request('audit',a),deps)).status,200);
+ assert.equal((await relay(request('execution',b),deps)).status,200);
+ assert.equal((await relay(request('execution',a),deps)).status,400);
+ assert.equal((await relay(request('execution',b,'audit'),deps)).status,401);
+ assert.equal(values.size,2);
+ for(const [kind,e] of [['audit',a],['execution',b]]){
+  const r=await relay(new Request('https://x.example?kind='+kind,{headers:{'X-FitUp-Signature':kind}}),deps);assert.deepEqual((await r.json()).envelope,e);
+ }
 });
