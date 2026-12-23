@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { inspectHtml, markDuplicates } from './autoseo-v4-technical.mjs';
 import { rankHistory } from './autoseo-v5-rank.mjs';
 import { marketFields, collectMarket, compareMarket } from './autoseo-v5-market.mjs';
+import { growthOpportunities } from './growth-opportunities.mjs';
 import { buildContentPlan, renderContentBriefs } from './autoseo-v5-planner.mjs';
 import { acquisitionFunnel } from './autoseo-v5-funnel.mjs';
 import {auditRepository} from './growth-source-audit.mjs';
@@ -207,6 +208,7 @@ export async function main(){
   const repairPlan=await collectRepairPlan(audit);
   const sourceAudit=await auditRepository();
   const report={schemaVersion:'5.4.1',audit,baseline,rankSeries,market,actions,contentPlan,funnel,repairPlan,sourceAudit};
+  report.opportunities=growthOpportunities(report);
   await mkdir(output,{recursive:true});
   await writeFile(resolve(output,'growth-report.json'),JSON.stringify(report,null,2));
   await writeFile(resolve(output,'dashboard.html'),renderDashboard(report));

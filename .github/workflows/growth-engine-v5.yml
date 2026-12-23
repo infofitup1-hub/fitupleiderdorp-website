@@ -14,6 +14,7 @@ on:
       - '.github/autoseo-v5-planner*'
       - '.github/autoseo-v5-funnel*'
       - '.github/autoseo-v5-repair*'
+      - '.github/growth-opportunities*'
       - '.github/autoseo-v4-technical.mjs'
       - '.github/workflows/growth-engine-v5.yml'
   workflow_dispatch:
@@ -40,7 +41,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check .github/autoseo-v5-growth.mjs
-      - run: node --test .github/growth-source-audit.test.mjs .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs .github/autoseo-v5-market.test.mjs .github/autoseo-v5-planner.test.mjs .github/autoseo-v5-funnel.test.mjs .github/autoseo-v5-repair.test.mjs
+      - run: node --test .github/growth-source-audit.test.mjs .github/autoseo-v5-growth.test.mjs .github/autoseo-v5-rank.test.mjs .github/autoseo-v5-market.test.mjs .github/autoseo-v5-planner.test.mjs .github/autoseo-v5-funnel.test.mjs .github/autoseo-v5-repair.test.mjs .github/growth-opportunities.test.mjs
   public-audit:
     # Only same-repository PRs, no fork PR crawls. No secrets passed to jobs.
     if: >-
