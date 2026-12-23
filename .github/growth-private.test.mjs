@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {collect,send,period} from './growth-private.mjs';
+import {collect,send,period,discoverGbpLocation} from './growth-private.mjs';
 test('date range includes 28 finalized days',()=>assert.deepEqual(period(new Date('2026-12-23T12:00Z')),{start:'2026-11-23',end:'2026-12-20'}));
 test('total users are queried without rows breakdown; organic and paid separate; no unverified intakes',async()=>{
  const calls=[];const x=await collect({token:'test',fetcher:async(url,init)=>{const b=JSON.parse(init.body);calls.push(b);return new Response(JSON.stringify(url.includes('webmasters')?{rows:[{clicks:0,impressions:4,position:2,ctr:0}]}:{rows:[{metricValues:[{value:'12'},{value:'10'}]}]}))}});
@@ -26,4 +26,14 @@ test('GBP monitoring uses separate authorized token and documented daily metric 
   return new Response(JSON.stringify({rows:[{metricValues:[{value:'2'},{value:'1'}]}]}))
  }});
  assert.equal(x.maps.status,'ok');assert.equal(x.maps.metrics.WEBSITE_CLICKS,6);assert.equal(x.maps.position,null);
+});
+
+test('GBP auto-discovery accepts only unique verified Fit Up location, paginates, and never discloses other locations',async()=>{
+ const good={name:'locations/123',title:'Fit Up Leiderdorp',storefrontAddress:{locality:'Leiderdorp',addressLines:['Weversbaan 9']}};
+ const bad={...good,name:'locations/987',storefrontAddress:{locality:'Leiden',addressLines:['Weversbaan 9']}};
+ let count=0;const found=await discoverGbpLocation({token:'test',fetcher:async(url,init)=>{assert.match(String(url),/mybusinessbusinessinformation.googleapis.com/);assert.equal(init.redirect,'error');count++;return new Response(JSON.stringify(count===1?{locations:[bad],nextPageToken:'next'}:{locations:[good]}))}});
+ assert.deepEqual(found,{status:'matched',location:'locations/123'});
+ assert.equal((await discoverGbpLocation({token:'test',fetcher:async()=>new Response(JSON.stringify({locations:[good,{...good,name:'locations/456'}]}))})).status,'ambiguous_location');
+ assert.equal((await discoverGbpLocation({token:'test',fetcher:async()=>new Response('',{status:403})})).status,'authorization_denied');
+ assert.equal((await discoverGbpLocation({token:'test',fetcher:async()=>new Response(JSON.stringify({locations:[bad]}))})).status,'location_not_found');
 });
