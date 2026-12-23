@@ -1,3 +1,4 @@
+import {collectKpiSeries} from './growth-kpi-series.mjs';
 import {collectPageIntelligence,sitemapPaths} from './growth-page-intelligence.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
@@ -75,6 +76,7 @@ export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=nu
   out.keywords=(x.rows||[]).filter(r=>queries.includes(String(r.keys?.[0]).toLowerCase())).map(r=>({query:String(r.keys[0]).toLowerCase(),clicks:num(r.clicks),impressions:num(r.impressions),position:num(r.position)}));
  }catch{}
  if(pagePaths.length){try{out.pageIntelligence=await collectPageIntelligence({gsc,end:p.end,paths:pagePaths,queries});}catch{}}
+ if(pagePaths.length){try{out.kpiSeries=await collectKpiSeries({post,gsc,end:p.end,paths:pagePaths,property:PROPERTY});}catch{}}
  if(!gbpLocation&&gbpToken){const found=await discoverGbpLocation({token:gbpToken,fetcher});gbpLocation=found.location??null;out.maps={status:found.status,position:null,...(found.diagnostic?{diagnostic:found.diagnostic,httpStatus:found.httpStatus}: {})};}
  if(gbpLocation&&/^locations\/\d+$/.test(gbpLocation)){
   out.maps={status:'unavailable',position:null};
