@@ -1,0 +1,68 @@
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+const SITE='https://fitupleiderdorp.nl/', PROPERTY='540487028';
+const ENDPOINT='https://fit-up-growth-dashboard.patrickhollander.chatgpt.site/api/sync';
+const num=v=>v!==undefined&&v!==null&&String(v).trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null;
+const day=d=>d.toISOString().slice(0,10);
+export function period(now=new Date()){
+ const end=new Date(now);end.setUTCDate(end.getUTCDate()-3);
+ const start=new Date(end);start.setUTCDate(start.getUTCDate()-27);
+ return {start:day(start),end:day(end)};
+}
+export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=null,gbpLocation=null}){
+ if(!token)throw Error('Google authentication missing');
+ if(intakeEvent&&!/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(intakeEvent))throw Error('Invalid intake event');
+ const p=period(now), out={schema:'fitup-private-google-v2',site:SITE,measuredAt:now.toISOString(),period:p,property:PROPERTY,traffic:{},searchConsole:null,keywords:[],intakeEvent:intakeEvent||null,maps:{status:'not_configured',position:null}};
+ const post=async(url,body)=>{
+  const r=await fetcher(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000),redirect:'error'});
+  if(!r.ok)throw Error('API unavailable');return r.json();
+ };
+ const ga=async(metrics,dimensionFilter,dimensions)=>post('https://analyticsdata.googleapis.com/v1beta/properties/'+PROPERTY+':runReport',{dateRanges:[{startDate:p.start,endDate:p.end}],metrics:metrics.map(name=>({name})),...(dimensions?{dimensions:dimensions.map(name=>({name}))}:{}),...(dimensionFilter?{dimensionFilter}:{}),limit:'100'});
+ const exact=(fieldName,value)=>({filter:{fieldName,stringFilter:{matchType:'EXACT',value}}});
+ const metrics=(x,names)=>{if(x.metadata?.subjectToThresholding||x.metadata?.dataLossFromOtherRow)return null;const r=x.rows?.[0];return r?Object.fromEntries(names.map((n,i)=>[n,num(r.metricValues?.[i]?.value)])):null};
+ const channels={all:null,organic:exact('sessionDefaultChannelGroup','Organic Search'),paid:{filter:{fieldName:'sessionDefaultChannelGroup',inListFilter:{values:['Paid Search','Paid Social','Paid Shopping','Paid Video','Paid Other','Display','Cross-network']}}}};
+ for(const [name,filter] of Object.entries(channels)){
+  const item={status:'unavailable',sessions:null,activeUsers:null,bookedIntakeEvents:null};
+  try{const x=metrics(await ga(['sessions','activeUsers'],filter),['sessions','activeUsers']);if(x)Object.assign(item,x,{status:'ok'});}catch{}
+  // Only an explicitly verified event that fires after a successful booking is counted.
+  if(intakeEvent){try{const f=filter?{andGroup:{expressions:[filter,exact('eventName',intakeEvent)]}}:exact('eventName',intakeEvent);
+   const r=await ga(['eventCount'],f);const m=metrics(r,['eventCount']);item.bookedIntakeEvents=m?.eventCount??null;
+  }catch{}}
+  out.traffic[name]=item;
+ }
+ const gsc=body=>post('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(SITE)+'/searchAnalytics/query',{startDate:p.start,endDate:p.end,type:'web',dataState:'final',...body});
+ try{const r=(await gsc({rowLimit:1})).rows?.[0];if(r)out.searchConsole={clicks:num(r.clicks),impressions:num(r.impressions),position:num(r.position),ctr:num(r.ctr)};}catch{}
+ // Only targeted exact queries, no raw URLs/query strings or visitor records.
+ const queries=['fitness leiderdorp','sportschool leiderdorp','gym leiderdorp','24/7 fitness leiderdorp','personal training leiderdorp','personal trainer leiderdorp','small group personal training leiderdorp','groepslessen leiderdorp','boksen leiderdorp','kickboksen leiderdorp','judo leiderdorp','jeugdsport leiderdorp','hyrox leiderdorp','voedingscoach leiderdorp'];
+ try{const x=await gsc({dimensions:['query'],dimensionFilterGroups:[{filters:[{dimension:'query',operator:'includingRegex',expression:'(?i)^('+queries.map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')$'}]}],rowLimit:100});
+  out.keywords=(x.rows||[]).filter(r=>queries.includes(String(r.keys?.[0]).toLowerCase())).map(r=>({query:String(r.keys[0]).toLowerCase(),clicks:num(r.clicks),impressions:num(r.impressions),position:num(r.position)}));
+ }catch{}
+ if(gbpLocation&&/^locations\/\d+$/.test(gbpLocation)){
+  out.maps={status:'unavailable',position:null};
+  try{const url=new URL('https://businessprofileperformance.googleapis.com/v1/'+gbpLocation+':fetchMultiDailyMetricsTimeSeries');
+   for(const metric of ['BUSINESS_IMPRESSIONS_MOBILE_MAPS','BUSINESS_IMPRESSIONS_DESKTOP_MAPS','BUSINESS_IMPRESSIONS_MOBILE_SEARCH','BUSINESS_IMPRESSIONS_DESKTOP_SEARCH','WEBSITE_CLICKS','CALL_CLICKS','BUSINESS_DIRECTION_REQUESTS'])url.searchParams.append('dailyMetrics',metric);
+   for(const [key,val] of [['startDate',p.start],['endDate',p.end]]){const [y,m,d]=val.split('-');for(const [k,v] of [['year',y],['month',m],['day',d]])url.searchParams.set('dailyRange.'+key+'.'+k,String(Number(v)));}
+   const r=await fetcher(url,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('GBP unavailable');
+   const data=await r.json(), totals={};
+   for(const group of data.multiDailyMetricTimeSeries||[])for(const s of group.dailyMetricTimeSeries||[]){const values=s.timeSeries?.datedValues||[];if(values.length)totals[s.dailyMetric]=values.reduce((sum,v)=>sum+(num(v.value)??0),0);}
+   out.maps={status:Object.keys(totals).length?'ok':'unavailable',position:null,metrics:totals};
+  }catch{}
+ }
+ return out;
+}
+export async function send({kind,payload,secret,runId,fetcher=fetch}){
+ if(!secret)throw Error('Private dashboard secret not configured');
+ if(!['google','audit','execution'].includes(kind)||!/^\d+-\d+$/.test(runId))throw Error('Invalid sync identity');
+ const response=await fetcher(ENDPOINT,{method:'POST',redirect:'error',headers:{'OAI-Sites-Authorization':'Bearer '+secret,'Content-Type':'application/json','X-FitUp-Sync':'v2'},body:JSON.stringify({kind,runId,payload}),signal:AbortSignal.timeout(30000)});
+ if(!response.ok)throw Error('Private transfer rejected: HTTP '+response.status);
+ const ack=await response.json();if(ack.stored!==true||ack.runId!==runId||ack.kind!==kind)throw Error('Private transfer not verified');return ack;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ try{
+ const kind=process.argv[2], runId=process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
+ const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null}):JSON.parse(await readFile(process.argv[3],'utf8'));
+ if(kind==='google'&&(!payload.searchConsole||payload.traffic.all.status!=='ok'))throw Error('Required Google API unavailable');
+ await send({kind,payload,secret:process.env.FITUP_DASHBOARD_SERVICE_TOKEN,runId});
+ console.log('Private '+kind+' transfer verified; no metrics logged.');
+ }catch(e){console.error('Private sync failed: '+(e.message.startsWith('Private')?e.message:'source or configuration unavailable'));process.exitCode=1;}
+}

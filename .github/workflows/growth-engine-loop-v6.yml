@@ -61,6 +61,14 @@ jobs:
           git commit -m "Growth Engine: restore verified PT copy consistency"
           git push origin HEAD:main
           echo "Source correction committed. Live deployment and business impact require separate verification." >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify live website independently
+        if: always()
+        run: node .github/growth-live-check.mjs
+      - name: Transfer execution evidence to private dashboard
+        if: always()
+        env:
+          FITUP_DASHBOARD_SERVICE_TOKEN: ${{ secrets.FITUP_DASHBOARD_SERVICE_TOKEN }}
+        run: node .github/growth-private.mjs execution artifacts/growth-loop/execution.json
       - name: Preserve execution evidence, including blocked runs
         if: always()
         uses: actions/upload-artifact@v4
