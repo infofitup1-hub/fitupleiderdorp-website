@@ -1,0 +1,71 @@
+name: Fit Up Growth Engine V6 - controlled execution
+on:
+  schedule:
+    - cron: "45 5 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/autoseo-v6-loop*"
+      - ".github/autoseo-v5-repair*"
+      - ".github/workflows/growth-engine-loop-v6.yml"
+permissions:
+  contents: read
+concurrency:
+  group: growth-loop-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test .github/autoseo-v5-repair.test.mjs .github/autoseo-v6-loop.test.mjs
+  execute-approved-rules:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Apply exact approved copy rules and recheck source
+        run: node .github/autoseo-v6-loop.mjs
+      - name: Commit only allowed and verified changes
+        run: |
+          set -euo pipefail
+          git diff --check
+          git diff --name-only | while IFS= read -r path; do
+            case "$path" in
+              ""|tarieven/index.html|trainingsaanbod/personal-training/index.html) ;;
+              *) echo "Unexpected changed file"; exit 1 ;;
+            esac
+          done
+          if git diff --quiet; then
+            echo "No verified correction needed; no commit." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "Fit Up Growth Engine"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- tarieven/index.html trainingsaanbod/personal-training/index.html
+          git commit -m "Growth Engine: restore verified PT copy consistency"
+          git push origin HEAD:main
+          echo "Source correction committed. Live deployment and business impact require separate verification." >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve execution evidence, including blocked runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-loop-execution
+          path: artifacts/growth-loop/execution.json
+          if-no-files-found: warn
+          retention-days: 30
