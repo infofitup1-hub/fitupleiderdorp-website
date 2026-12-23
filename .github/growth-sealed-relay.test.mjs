@@ -18,6 +18,8 @@ test('OIDC verifies signature, immutable repo and exact workflow/main/event/audi
  const jwt=x=>{const p=b64({alg:'RS256',kid:'kid'})+'.'+b64(x);return p+'.'+sign('RSA-SHA256',Buffer.from(p),privateKey).toString('base64url')};
  const fetcher=async url=>{assert.equal(url,ISSUER+'/.well-known/jwks');return new Response(JSON.stringify({keys:[jwk]}))};
  assert.equal(await authGithub(jwt(base),{fetcher,now}),run);
+ assert.equal(await authGithub(jwt({...base,event_name:'push'}),{fetcher,now}),run);
+ await assert.rejects(authGithub(jwt({...base,event_name:'push',ref:'refs/heads/other'}),{fetcher,now}));
  await assert.rejects(authGithub(jwt(base),{fetcher,now,kind:'audit'}));
  assert.equal(await authGithub(jwt({...base,workflow_ref:repo+'/.github/workflows/growth-engine-v5.yml@refs/heads/main'}),{fetcher,now,kind:'audit'}),run);
  for(const x of [{aud:'other'},{repository_id:'2'},{ref:'refs/heads/evil'},{event_name:'pull_request'},{workflow_ref:'other'},{exp:now-1}])await assert.rejects(authGithub(jwt({...base,...x}),{fetcher,now}));
@@ -53,3 +55,4 @@ test('separate audit and execution namespaces prevent cross-stream overwrite and
   const r=await relay(new Request('https://x.example?kind='+kind,{headers:{'X-FitUp-Signature':kind}}),deps);assert.deepEqual((await r.json()).envelope,e);
  }
 });
+

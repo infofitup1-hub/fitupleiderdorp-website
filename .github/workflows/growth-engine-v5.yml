@@ -1,6 +1,10 @@
 name: Fit Up Growth Engine V5
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/growth-refresh-request.json"
   pull_request:
     paths:
       - '.github/autoseo-v5-growth*'
@@ -42,6 +46,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'schedule' ||
+      github.event_name == 'push' ||
       (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository)
     needs: test
@@ -69,7 +74,7 @@ jobs:
 
   transfer-private:
     needs: public-audit
-    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -95,3 +100,4 @@ jobs:
           path: artifacts/private-sealed/audit.json
           retention-days: 7
           if-no-files-found: error
+
