@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {collect,send,period,discoverGbpLocation,gbpError} from './growth-private.mjs';
+import {collect,send,period,discoverGbpLocation,gbpError,refreshGbpToken} from './growth-private.mjs';
 test('date range includes 28 finalized days',()=>assert.deepEqual(period(new Date('2026-12-23T12:00Z')),{start:'2026-11-23',end:'2026-12-20'}));
 test('total users are queried without rows breakdown; organic and paid separate; no unverified intakes',async()=>{
  const calls=[];const x=await collect({token:'test',fetcher:async(url,init)=>{const b=JSON.parse(init.body);calls.push(b);return new Response(JSON.stringify(url.includes('webmasters')?{rows:[{clicks:0,impressions:4,position:2,ctr:0}]}:{rows:[{metricValues:[{value:'12'},{value:'10'}]}]}))}});
@@ -42,4 +42,16 @@ test('Google diagnostic exposes only allowlisted reason and HTTP code',async()=>
  const x=await gbpError(new Response(JSON.stringify({error:{status:'PERMISSION_DENIED',message:'private',details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'SERVICE_DISABLED',metadata:{consumer:'private'}}]}}),{status:403}));
  assert.deepEqual(x,{status:'authorization_denied',diagnostic:'SERVICE_DISABLED',httpStatus:403});
  assert.equal((await gbpError(new Response(JSON.stringify({error:{details:[{'@type':'type.googleapis.com/google.rpc.ErrorInfo',reason:'private'}]}}),{status:403}))).diagnostic,'UNSPECIFIED');
+});
+
+test('GBP refresh uses form body, fixed TLS destination, no redirects and no leaked errors',async()=>{
+ const input={clientId:'mock-client',clientSecret:'mock-secret',refreshToken:'mock-refresh'};
+ assert.deepEqual(await refreshGbpToken({}),{status:'authorization_missing'});
+ const success=await refreshGbpToken({...input,fetcher:async(url,init)=>{
+  assert.equal(url,'https://oauth2.googleapis.com/token');assert.equal(init.method,'POST');assert.equal(init.redirect,'error');assert.equal(init.body.get('grant_type'),'refresh_token');assert.equal(init.body.get('client_secret'),'mock-secret');assert.equal(init.body.get('refresh_token'),'mock-refresh');
+  return new Response(JSON.stringify({access_token:'mock-access',scope:'https://www.googleapis.com/auth/business.manage'}));
+ }});
+ assert.deepEqual(success,{status:'ok',token:'mock-access'});
+ assert.deepEqual(await refreshGbpToken({...input,fetcher:async()=>new Response('private response body',{status:400})}),{status:'authorization_denied',httpStatus:400});
+ assert.deepEqual(await refreshGbpToken({...input,fetcher:async()=>new Response(JSON.stringify({access_token:'mock-access',scope:'other'}))}),{status:'authorization_denied'});
 });
