@@ -42,6 +42,17 @@ export async function discoverGbpLocation({token,fetcher=fetch}){
   return {status:'discovery_incomplete'};
  }catch{return {status:'discovery_unavailable'};}
 }
+// Exchange the owner-authorized refresh token server-side. Never print tokens or OAuth response bodies.
+export async function refreshGbpToken({clientId,clientSecret,refreshToken,fetcher=fetch}){
+ if(!clientId||!clientSecret||!refreshToken)return {status:'authorization_missing'};
+ try{
+  const response=await fetcher('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:clientId,client_secret:clientSecret,refresh_token:refreshToken,grant_type:'refresh_token'}),redirect:'error',signal:AbortSignal.timeout(20000)});
+  if(!response.ok){return {status:response.status===429?'quota_unavailable':[400,401,403].includes(response.status)?'authorization_denied':'unavailable',httpStatus:response.status};}
+  const body=await response.json();if(typeof body.access_token!=='string'||!body.access_token||/[\r\n]/.test(body.access_token))return {status:'authorization_denied'};
+  if(typeof body.scope==='string'&&!body.scope.split(/\s+/).includes('https://www.googleapis.com/auth/business.manage'))return {status:'authorization_denied'};
+  return {status:'ok',token:body.access_token};
+ }catch{return {status:'unavailable'};}
+}
 export async function collect({token,fetcher=fetch,now=new Date(),intakeEvent=null,gbpLocation=null,gbpToken=null,pagePaths=[]}){
  if(!token)throw Error('Google authentication missing');
  if(intakeEvent&&!/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(intakeEvent))throw Error('Invalid intake event');
@@ -101,7 +112,10 @@ export async function send({kind,payload,secret,runId,fetcher=fetch}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
  const kind=process.argv[2], runId=process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT;
- const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:process.env.FITUP_GBP_LOCATION||null,gbpToken:process.env.GBP_ACCESS_TOKEN||null,pagePaths:sitemapPaths(await readFile('sitemap.xml','utf8').catch(()=>''))}):JSON.parse(await readFile(process.argv[3],'utf8'));
+ const gbp=kind==='google'?await refreshGbpToken({clientId:process.env.GOOGLE_GBP_CLIENT_ID,clientSecret:process.env.GOOGLE_GBP_CLIENT_SECRET,refreshToken:process.env.GOOGLE_GBP_REFRESH_TOKEN}):null;
+ // Exact location already verified by the owner through the Business Information API.
+ const payload=kind==='google'?await collect({token:process.env.ACCESS_TOKEN,intakeEvent:process.env.FITUP_INTAKE_EVENT||null,gbpLocation:'locations/613832855626153727',gbpToken:gbp.token||null,pagePaths:sitemapPaths(await readFile('sitemap.xml','utf8').catch(()=>''))}):JSON.parse(await readFile(process.argv[3],'utf8'));
+ if(kind==='google'&&gbp.status!=='ok')payload.maps={status:gbp.status,position:null,...(gbp.httpStatus?{httpStatus:gbp.httpStatus}:{})};
  if(kind==='google'&&(!payload.searchConsole||payload.traffic.all.status!=='ok'))throw Error('Required Google API unavailable');
  if(kind==='google'){
   const allowed=['ok','unavailable','not_configured','authorization_missing','authorization_denied','quota_unavailable','discovery_unavailable','ambiguous_location','location_not_found','discovery_incomplete','matched'];
