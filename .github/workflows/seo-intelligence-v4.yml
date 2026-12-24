@@ -57,24 +57,13 @@ jobs:
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly
           create_credentials_file: false
-      - name: Read-only Business Profile discovery via existing Google identity
-        id: gbp
-        continue-on-error: true
-        uses: google-github-actions/auth@v3
-        with:
-          project_id: fitup-seo-intelligence
-          workload_identity_provider: projects/669780333216/locations/global/workloadIdentityPools/github-autoseo/providers/github-actions
-          service_account: autoseo-v4@fitup-seo-intelligence.iam.gserviceaccount.com
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/business.manage
-          create_credentials_file: false
-        # The collector only makes read requests; no GBP changes are performed.
       - name: Collect and seal for private relay (no metrics in logs or artifacts)
         env:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           FITUP_INTAKE_EVENT: ${{ vars.FITUP_INTAKE_EVENT }}
-          FITUP_GBP_LOCATION: ${{ vars.FITUP_GBP_LOCATION }}
-          GBP_ACCESS_TOKEN: ${{ steps.gbp.outputs.access_token }}
+          GOOGLE_GBP_CLIENT_ID: ${{ secrets.GOOGLE_GBP_CLIENT_ID }}
+          GOOGLE_GBP_CLIENT_SECRET: ${{ secrets.GOOGLE_GBP_CLIENT_SECRET }}
+          GOOGLE_GBP_REFRESH_TOKEN: ${{ secrets.GOOGLE_GBP_REFRESH_TOKEN }}
         run: node .github/growth-private.mjs google
 
       - name: Preserve encrypted transfer fallback
