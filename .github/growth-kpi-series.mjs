@@ -18,6 +18,12 @@ export async function collectKpiSeries({post,gsc,end,paths,property}){
   // Absent rows remain unknown except for absent filtered GA events on an explicitly observed session day.
   const values=(m,zero=false)=>dates.map(d=>m?.get(d)??(m&&zero&&sessions?.has(d)?0:null));
   categories[category]={sessions:values(sessions),organic:values(organic,true),leads:values(leads,true),clicks:values(clicks)};
+  // Only club-wide social series; never mix paid with organic social.
+  if(category==='all'){
+   const organicSocial=exact('sessionDefaultChannelGroup','Organic Social');
+   const [socialOrganic,socialPaid,socialLeads]=await Promise.all([ga('sessions',organicSocial),ga('sessions',exact('sessionDefaultChannelGroup','Paid Social')),ga('eventCount',and(organicSocial,exact('eventName','conversion_lead_success')))]);
+   Object.assign(categories.all,{socialOrganic:values(socialOrganic,true),socialPaid:values(socialPaid,true),socialLeads:values(socialLeads,true)});
+  }
  }
  return {version:1,start,end,categories};
 }
