@@ -896,57 +896,40 @@
 
 <section class="fav" id="een-op-vier" aria-labelledby="fav-heading">
   <style>
-    .fav{background:var(--color-black-soft);color:var(--color-text-light);padding:0;scroll-margin-top:64px}
-    .fav-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);min-height:680px}
-    .fav-copy{padding:clamp(72px,8vw,120px) clamp(32px,5vw,80px) clamp(72px,8vw,120px) max(40px,calc((100vw - 1240px)/2 + 40px));align-self:center}
-    .fav-photo{position:relative;overflow:hidden}
-    .fav-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-    .fav-tag{display:inline-block;background:var(--color-lime);color:var(--color-text-dark);font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;line-height:1;padding:8px 12px;border-radius:var(--radius-btn);margin-bottom:22px}
-    .fav h2{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(56px,7vw,104px);line-height:.88;letter-spacing:-.5px;margin:0;text-align:left}
+    .fav{background:var(--color-black-soft);color:var(--color-text-light);padding:clamp(48px,5vw,72px) 0;scroll-margin-top:64px}
+    .fav-in{max-width:1040px;margin:0 auto;padding:0 20px}
+    .fav-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:28px}
+    .fav-tag{display:inline-block;background:var(--color-lime);color:var(--color-text-dark);font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;line-height:1;padding:8px 12px;border-radius:var(--radius-btn);margin-bottom:16px}
+    .fav h2{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(40px,4.4vw,60px);line-height:.92;margin:0;text-align:left}
     .fav h2 em{font-style:normal;color:var(--color-lime);display:block}
-    .fav-lead{font-size:18px;line-height:1.65;color:var(--color-text-light);max-width:460px;margin:22px 0 0;text-align:left}
-    .fav-list{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:12px 32px;margin:26px 0 0;padding:0}
-    .fav-list li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--color-text-light)}
-    .fav-list svg{color:var(--color-lime);flex:none}
-    .fav-price{display:flex;align-items:flex-end;gap:14px;margin:30px 0 0;padding-top:24px;border-top:1px solid var(--border-dark);max-width:460px}
-    .fav-price b{font-family:var(--fd);font-weight:900;font-size:64px;line-height:.8;color:var(--color-lime)}
-    .fav-price span{font-size:16px;line-height:1.4;color:var(--color-text-secondary-dark)}
-    .fav-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-    .fav-quote{position:absolute;left:0;right:0;bottom:0;margin:0;padding:120px clamp(24px,3vw,44px) 32px;background:linear-gradient(180deg,rgba(8,10,9,0),rgba(8,10,9,.92) 60%);font-size:18px;line-height:1.5;color:var(--color-text-light)}
-    .fav-quote footer{all:unset;display:block;margin-top:10px;font-size:16px;color:var(--color-text-secondary-dark)}
-    @media(max-width:900px){
-      .fav-grid{grid-template-columns:1fr;min-height:0}
-      .fav-photo{order:-1;aspect-ratio:1/1;max-height:460px;width:100%}
-      .fav-photo img{object-position:50% 30%}
-      .fav-copy{padding:32px 20px 56px}
-      .fav-quote{padding:80px 20px 20px;font-size:16px}
-      .fav-tag{margin-bottom:16px}
-      .fav-list{grid-template-columns:max-content minmax(0,1fr);gap:12px 18px}
-      .hero-ctas .btn-ghost{width:100%}
-      .fav-list li{align-items:flex-start;line-height:1.35}
+    .fav-lead{font-size:16px;line-height:1.6;color:var(--color-text-light);max-width:380px;margin:0;text-align:left}
+    .fav-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .fav-card{display:block;border:1px solid var(--border-dark);border-radius:var(--radius-card);overflow:hidden;transition:border-color .25s,transform .25s}
+    .fav-card:hover,.fav-card:focus-visible{border-color:var(--color-lime);transform:translateY(-4px)}
+    .fav-card img{display:block;width:100%;height:auto}
+    .fav-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:28px}
+    @media(max-width:640px){
+      .fav-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px;scroll-padding:0 20px}
+      .fav-card{flex:0 0 78%;scroll-snap-align:start}
       .fav-ctas a{width:100%;justify-content:center}
     }
   </style>
-  <div class="fav-grid">
-    <div class="fav-copy">
-      <span class="fav-tag">Onze favoriet</span>
-      <h2 id="fav-heading">Train 1-op-4 <em>met je eigen coach</em></h2>
-      <p class="fav-lead">Small group personal training: een vaste groep van maximaal 4 personen en een schema dat op jou is afgestemd.</p>
-      <ul class="fav-list">
-        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Voedingsbegeleiding</li>
-        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 fitness</li>
-        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Alle groepslessen</li>
-        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Meting elke 4 weken</li>
-      </ul>
-      <div class="fav-price"><b>€149</b><span>vanaf, per 4 weken<br>1× per week, bij 12 maanden</span></div>
-      <div class="fav-ctas">
-        <a href="/small-group-personal-training-leiderdorp/" class="btn-accent">Bekijk 1-op-4 training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="/gratis-intake/" class="btn-ghost">Plan gratis intake</a>
+  <div class="fav-in">
+    <div class="fav-head">
+      <div>
+        <span class="fav-tag">Onze favoriet</span>
+        <h2 id="fav-heading">Train 1-op-4 <em>met je eigen coach</em></h2>
       </div>
+      <p class="fav-lead">Een vaste groep van maximaal 4 personen. Inclusief voedingsbegeleiding, 24/7 fitness, alle groepslessen en een meting elke 4 weken.</p>
     </div>
-    <div class="fav-photo">
-      <img src="assets/images/why-highfive-duo.webp" alt="Twee sporters geven elkaar een high five tijdens small group training bij Fit Up" width="720" height="900" loading="lazy" decoding="async">
-      <blockquote class="fav-quote">“Ik doe de SGPT en diverse lessen of ga zelf trainen. Alsof je de huiskamer binnen stapt.”<footer>Miriam Pronk-Bakker · Google-review</footer></blockquote>
+    <div class="fav-cards">
+      <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-card"><img src="assets/images/sgpt-pakket-1x.webp" alt="Small group personal training 1× per week, vanaf €149 per 4 weken bij 12 maanden" width="720" height="900" loading="lazy" decoding="async"></a>
+      <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-card"><img src="assets/images/sgpt-pakket-2x.webp" alt="Small group personal training 2× per week, vanaf €220 per 4 weken bij 12 maanden" width="720" height="900" loading="lazy" decoding="async"></a>
+      <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-card"><img src="assets/images/sgpt-pakket-3x.webp" alt="Small group personal training 3× per week, vanaf €285 per 4 weken bij 12 maanden" width="720" height="900" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="fav-ctas">
+      <a href="/small-group-personal-training-leiderdorp/" class="btn-accent">Bekijk 1-op-4 training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="/gratis-intake/" class="btn-ghost">Plan gratis intake</a>
     </div>
   </div>
 </section>
