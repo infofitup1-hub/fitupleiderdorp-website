@@ -67,6 +67,8 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .planner-card > p { color: var(--color-text-secondary-dark); line-height: 1.65; font-size: 16px; margin-bottom: 24px; }
   .planner-widget-wrap { max-width: 480px; margin: 0 auto 22px; }
   /* COACHKEUZE (alleen zichtbaar als er meer dan één widget-key is ingesteld) */
+  /* GESLOTEN-MELDING (feestdagen) */
+  .closed-days { max-width: 480px; margin: 0 auto 20px; padding: 14px 18px; background: rgba(255,255,255,.04); border: 1px solid var(--border-dark); border-left: 3px solid var(--color-lime); border-radius: var(--radius-card); font-size: 16px; line-height: 1.55; color: var(--color-text-light); }
   .coach-pick { margin-bottom: 24px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.08); }
   .coach-pick-label { font-family: var(--fd); font-size: 12px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--color-text-secondary-dark); margin-bottom: 12px; }
   .coach-pick-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
@@ -74,6 +76,7 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
   .coach-pick-item img { grid-row: 1 / 3; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
   .coach-pick-name { align-self: end; font-family: var(--fd); font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: .3px; line-height: 1.1; color: var(--white); }
   .coach-pick-role { align-self: start; font-size: 14px; color: var(--color-text-secondary-dark); line-height: 1.3; }
+  @media (max-width: 420px) { .coach-pick-item { grid-template-columns: 48px 1fr; column-gap: 10px; padding: 10px; } .coach-pick-item img { width: 48px; height: 48px; } .coach-pick-name { font-size: 18px; } }
   .coach-pick-item:hover { border-color: rgba(183,242,41,.5); }
   .coach-pick-item.is-active { border-color: var(--accent); background: rgba(183,242,41,.06); }
   .coach-pick-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -428,6 +431,14 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
         <div class="planner-closed-title">Online inplannen kan nu niet</div>
         <p class="planner-closed-text">Wegens vakantie kun je hier tot en met 28 september geen intake inplannen. Vanaf 29 september kan dat weer gewoon.<br><br>Wil je nu al iets regelen? <strong>App ons gerust</strong> — we reageren altijd binnen een uur.</p>
       </div>
+
+      <p id="closed-days" class="closed-days" hidden>Op 24, 25 en 26 december en op 1 januari zijn we gesloten. Intakes plan je op de andere dagen.</p>
+      <script>
+        (function(){
+          // Meldt de feestdagen-sluiting; verdwijnt vanzelf na 1 januari 2027.
+          if (new Date() < new Date(2027, 0, 2)) document.getElementById('closed-days').hidden = false;
+        })();
+      </script>
 
       <div id="planner-widget-wrap" class="planner-widget-wrap" style="display:none">
         <div id="coach-pick" class="coach-pick" hidden>
