@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * AutoSEO Agent v3 — Fit Up Leiderdorp
- * Volledig autonome SEO agent: scant, analyseert, fixt, rapporteert en mailt.
+ * Scant, analyseert, rapporteert en mailt. Wijzigt of publiceert niets op de website:
+ * titels en artikelen zijn zichtbaar en worden alleen voorgesteld (akkoord eigenaar vereist).
  * Draait elke maandag 08:00 via GitHub Actions.
  */
 
@@ -69,14 +70,6 @@ async function getFile(path) {
   if (r.status !== 200) throw new Error(`GET ${path}: ${r.status}`);
   const content = Buffer.from(r.body.content.replace(/\n/g, ""), "base64").toString("utf-8");
   return { sha: r.body.sha, content };
-}
-
-async function putFile(path, content, sha, message) {
-  if (DRY_RUN) { console.log(`[DRY RUN] ${path}`); return; }
-  const r = await ghReq("PUT", `/repos/${OWNER}/${REPO_NAME}/contents/${path}`, {
-    message, content: Buffer.from(content).toString("base64"), sha
-  });
-  if (r.status !== 200 && r.status !== 201) throw new Error(`PUT ${path}: ${r.status}`);
 }
 
 async function postComment(body) {
@@ -199,35 +192,21 @@ function analyzeHTML(path, html) {
   const imgsMissingAlt = (html.match(/<img(?![^>]*alt=)[^>]*>/gi) || []).length;
 
   const issues = [];
-  if (!title) issues.push({ type: "NO_TITLE", sev: "critical", label: "Geen title tag", autofix: false });
-  else if (title.length > 60) issues.push({ type: "TITLE_LONG", sev: "warning", label: `Title te lang (${title.length} tekens)`, autofix: true });
-  else if (title.length < 30) issues.push({ type: "TITLE_SHORT", sev: "info", label: `Title te kort (${title.length} tekens)`, autofix: false });
-  if (!desc) issues.push({ type: "NO_DESC", sev: "critical", label: "Geen meta description", autofix: false });
-  else if (desc.length > 160) issues.push({ type: "DESC_LONG", sev: "warning", label: `Description te lang (${desc.length} tekens)`, autofix: false });
-  else if (desc.length < 100) issues.push({ type: "DESC_SHORT", sev: "info", label: `Description kort (${desc.length} tekens)`, autofix: false });
-  if (!canonical) issues.push({ type: "NO_CANONICAL", sev: "critical", label: "Geen canonical tag", autofix: false });
-  if (!h1) issues.push({ type: "NO_H1", sev: "critical", label: "Geen H1 tag", autofix: false });
-  if (schemaCount === 0) issues.push({ type: "NO_SCHEMA", sev: "critical", label: "Geen schema.org", autofix: false });
-  else if (schemaCount === 1) issues.push({ type: "SCHEMA_MIN", sev: "info", label: "Slechts 1 schema block", autofix: false });
-  if (!ogTitle) issues.push({ type: "NO_OG", sev: "warning", label: "Geen og:title", autofix: false });
-  if (imgsMissingAlt > 0) issues.push({ type: "IMG_ALT", sev: "warning", label: `${imgsMissingAlt}× afbeelding zonder alt`, autofix: false });
+  if (!title) issues.push({ type: "NO_TITLE", sev: "critical", label: "Geen title tag" });
+  else if (title.length > 60) issues.push({ type: "TITLE_LONG", sev: "warning", label: `Title te lang (${title.length} tekens)` });
+  else if (title.length < 30) issues.push({ type: "TITLE_SHORT", sev: "info", label: `Title te kort (${title.length} tekens)` });
+  if (!desc) issues.push({ type: "NO_DESC", sev: "critical", label: "Geen meta description" });
+  else if (desc.length > 160) issues.push({ type: "DESC_LONG", sev: "warning", label: `Description te lang (${desc.length} tekens)` });
+  else if (desc.length < 100) issues.push({ type: "DESC_SHORT", sev: "info", label: `Description kort (${desc.length} tekens)` });
+  if (!canonical) issues.push({ type: "NO_CANONICAL", sev: "critical", label: "Geen canonical tag" });
+  if (!h1) issues.push({ type: "NO_H1", sev: "critical", label: "Geen H1 tag" });
+  if (schemaCount === 0) issues.push({ type: "NO_SCHEMA", sev: "critical", label: "Geen schema.org" });
+  else if (schemaCount === 1) issues.push({ type: "SCHEMA_MIN", sev: "info", label: "Slechts 1 schema block" });
+  if (!ogTitle) issues.push({ type: "NO_OG", sev: "warning", label: "Geen og:title" });
+  if (imgsMissingAlt > 0) issues.push({ type: "IMG_ALT", sev: "warning", label: `${imgsMissingAlt}× afbeelding zonder alt` });
 
   const score = Math.max(0, 100 - issues.reduce((s, i) => s + (i.sev === "critical" ? 20 : i.sev === "warning" ? 8 : 2), 0));
   return { path, title, desc, canonical, h1, schemaCount, ogTitle, issues, score };
-}
-
-function fixTitleLength(html, title) {
-  const parts = title.split("|");
-  let nt = title;
-  if (parts.length >= 2) {
-    const l = parts[0].trim(); let r = parts.slice(1).join("|").trim();
-    while ((l + " | " + r).length > 60 && r.includes(" ")) r = r.split(" ").slice(0, -1).join(" ");
-    nt = `${l} | ${r}`; if (nt.length > 60) nt = l.slice(0, 57) + "...";
-  } else nt = title.slice(0, 57) + "...";
-  let u = html.replace(/<title>[^<]+<\/title>/, `<title>${nt}</title>`);
-  u = u.replace(/property="og:title"\s+content="[^"]+"/, `property="og:title" content="${nt}"`);
-  u = u.replace(/name="twitter:title"\s+content="[^"]+"/, `name="twitter:title" content="${nt}"`);
-  return { html: u, newTitle: nt };
 }
 
 // ── Concurrent check ──────────────────────────────────────────────────────────
@@ -263,17 +242,17 @@ function detectContentGaps(results) {
 }
 
 
-// ── 6. AUTOBLOG — schrijf automatisch een nieuw artikel ─────────────────────
+// ── 6. ARTIKELVOORSTEL — alleen voorstellen, nooit publiceren ─────────────────────
 async function runAutoBlog() {
   try {
-    console.log("\n✍️  Stap 6: AutoBlog...");
+    console.log("\n✍️  Stap 6: Artikelvoorstel...");
     // Dynamisch inladen om fouten te isoleren
-    const { writeBlog } = require(require("path").join(__dirname, "autoblog.js"));
-    const result = await writeBlog();
-    if (result) {
-      return `\n### ✍️ Nieuw blogartikel gepubliceerd\n\n📄 **[${result.topic.title_focus}](${result.url})**\nKeyword: \`${result.topic.keyword}\` · ${result.topic.volume} zoekopdrachten/mnd\n`;
+    const { proposeBlog } = require(require("path").join(__dirname, "autoblog.js"));
+    const topic = await proposeBlog();
+    if (topic) {
+      return `\n### ✍️ Voorstel voor een artikel (akkoord nodig, niet gepubliceerd)\n\n**${topic.title_focus}**\nZoekterm: \`${topic.keyword}\`\n`;
     }
-    return "\n### ✍️ AutoBlog\n\nGeen nieuw artikel deze week (onderwerp bestaat al of volgende week).\n";
+    return "\n### ✍️ Artikelvoorstel\n\nGeen voorstel deze week (pagina bestaat al).\n";
   } catch(e) {
     console.log("  ⚠️  AutoBlog overgeslagen:", e.message);
     return "";
@@ -290,8 +269,7 @@ async function main() {
   // ── 1. SEO SCAN ─────────────────────────────────────────────────────────────
   console.log("📄 Stap 1: SEO scan alle pagina's...");
   const results = [];
-  const fixes = [];
-  let fixCount = 0;
+  const proposals = [];
 
   for (const page of ALL_PAGES) {
     process.stdout.write(`  ${page}... `);
@@ -300,19 +278,10 @@ async function main() {
       const analysis = analyzeHTML(page, content);
       results.push({ ...analysis, sha, raw: content });
 
-      let html = content;
-      let changed = false;
       for (const issue of analysis.issues) {
-        if (!issue.autofix) continue;
         if (issue.type === "TITLE_LONG") {
-          const { html: fixed, newTitle } = fixTitleLength(html, analysis.title);
-          html = fixed; changed = true;
-          fixes.push(`- **${page}**: title ${analysis.title.length}→${newTitle.length} tekens`);
+          proposals.push(`- **${page}**: titel is ${analysis.title.length} tekens: "${analysis.title}"`);
         }
-      }
-      if (changed && !DRY_RUN) {
-        await putFile(page, html, sha, `AutoSEO: title fix ${page}`);
-        fixCount++;
       }
       const icon = analysis.score >= 80 ? "🟢" : analysis.score >= 60 ? "🟡" : "🔴";
       console.log(`${icon} ${analysis.score}`);
@@ -351,7 +320,7 @@ async function main() {
 Actuele data van deze week:
 - Gemiddelde SEO score: ${avgScore}/100 (over ${results.length} pagina's)
 - Kritieke issues: ${critical}
-- Auto-fixes uitgevoerd: ${fixCount}
+- Titels om te beoordelen: ${proposals.length}
 - Slechtste pagina's: ${worstPages}
 - Ontbrekende content: ${gaps.slice(0,3).map(g=>g.label).join(", ")}
 
@@ -392,9 +361,9 @@ Direct en actionabel. Geen inleiding.`;
 
   const gapList = gaps.slice(0, 5).map(g => `- **${g.label}** → /${g.slug}/`).join("\n");
 
-  const fixSection = fixes.length > 0
-    ? `\n### ⚡ Auto-fixes uitgevoerd (${fixCount})\n\n${fixes.join("\n")}\n`
-    : "\n### ✅ Geen auto-fixes nodig — alles op orde\n";
+  const fixSection = proposals.length > 0
+    ? `\n### Titels om te beoordelen (${proposals.length}, akkoord nodig)\n\n${proposals.join("\n")}\n`
+    : "\n### Geen te lange titels gevonden\n";
 
   const aiSection = aiInsights
     ? `\n### 🤖 AI Aanbevelingen\n\n${aiInsights}\n`
@@ -404,7 +373,7 @@ Direct en actionabel. Geen inleiding.`;
 
   const report = `## ${scoreEmoji} AutoSEO Weekrapport — ${now}
 
-> 🤖 Volledig automatisch gegenereerd in ${duration}s · Geen handmatige acties nodig
+> 🤖 Automatisch gegenereerd in ${duration}s · Er is niets aan de website gewijzigd
 
 ---
 
@@ -416,7 +385,7 @@ Direct en actionabel. Geen inleiding.`;
 | Pagina's gescand | **${results.length}** | — |
 | Kritieke issues | **${critical}** | ${critical === 0 ? "✅ Geen" : "⚠️ Actie nodig"} |
 | Waarschuwingen | **${warnings}** | — |
-| Auto-fixes | **${fixCount}** | ⚡ Automatisch gefixed |
+| Titels om te beoordelen | **${proposals.length}** | Akkoord nodig |
 
 ---
 
@@ -467,7 +436,7 @@ ${blogSection}
   await sendEmailReport(emailSubject, report);
 
   console.log(`\n✅ AutoSEO Agent klaar in ${duration}s`);
-  console.log(`📊 Score: ${avgScore}/100 | Kritiek: ${critical} | Fixes: ${fixCount} | Gaps: ${gaps.length}`);
+  console.log(`📊 Score: ${avgScore}/100 | Kritiek: ${critical} | Voorstellen: ${proposals.length} | Gaps: ${gaps.length}`);
 }
 
 main().catch(e => { console.error("Fatal:", e); process.exit(1); });

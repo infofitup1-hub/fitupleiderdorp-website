@@ -12,18 +12,18 @@ on:
         type: boolean
 
 permissions:
-  contents: write
+  contents: read
   issues: write
 
 jobs:
   autoseo:
-    name: "AutoSEO - Scan, Fix, Rapporteer & Mail"
+    name: "AutoSEO - Scan, Rapporteer & Mail"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
       - name: Node.js 22
         uses: actions/setup-node@v4
@@ -40,16 +40,3 @@ jobs:
           REPORT_EMAIL: ${{ vars.REPORT_EMAIL }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: node .github/autoseo.js
-
-      - name: Commit auto-fixes
-        run: |
-          git config user.name "AutoSEO Bot"
-          git config user.email "autoseo@fitupleiderdorp.nl"
-          git add -A
-          if git diff --staged --quiet; then
-            echo "Geen wijzigingen."
-          else
-            git commit -m "AutoSEO: wekelijkse auto-fix $(date +%Y-%m-%d)"
-            git push
-            echo "Fixes live op Netlify!"
-          fi

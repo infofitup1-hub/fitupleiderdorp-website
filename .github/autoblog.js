@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * AutoBlog — Fit Up Leiderdorp
- * Schrijft automatisch elke week een nieuw SEO-blogartikel via Claude AI.
- * Wordt aangeroepen vanuit autoseo.js na de wekelijkse scan.
+ * De wekelijkse workflow gebruikt alleen proposeBlog() (onderwerp voorstellen).
+ * writeBlog() publiceert direct op main: alleen handmatig, na akkoord van de eigenaar.
  */
 
 const https = require("https");
@@ -444,7 +444,13 @@ FAQ_END`;
   return null;
 }
 
-module.exports = { writeBlog };
+// Alleen het onderwerp van deze week, zonder te schrijven of te publiceren.
+async function proposeBlog() {
+  const topic = getThisWeeksTopic();
+  return (await fileExists(`${topic.slug}/index.html`)) ? null : topic;
+}
+
+module.exports = { writeBlog, proposeBlog };
 
 if (require.main === module) {
   writeBlog().then(result => {

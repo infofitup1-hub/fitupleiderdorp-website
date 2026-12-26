@@ -90,7 +90,9 @@ test('workflow engine end-to-end writes additive schema and preserves opportunit
     assert.ok(payload.opportunities.every(a => !a.signals.includes('pagespeed_issue')));
     assert.ok((await readFile(join(dir, 'summary.md'), 'utf8')).includes('http_429'));
     const workflow = await readFile('.github/workflows/seo-intelligence-v4.yml', 'utf8');
-    for (const required of ['node --test .github/autoseo-v4-technical.test.mjs', 'secrets.PAGESPEED_API_KEY', 'artifacts/autoseo-v4/', 'steps.auth.outputs.access_token']) assert.ok(workflow.includes(required));
+    // Since V7 the workflow delivers Google data through the sealed relay; metrics may never return to public artifacts.
+    for (const required of ['node .github/growth-private.mjs google', 'steps.auth.outputs.access_token']) assert.ok(workflow.includes(required));
+    assert.ok(!workflow.includes('artifacts/autoseo-v4/'));
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 test('redundante tekst: herhaling wordt gesignaleerd, nieuw onderwerp niet', () => {
