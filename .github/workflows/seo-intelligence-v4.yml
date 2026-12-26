@@ -15,6 +15,9 @@ on:
       - '.github/growth-sealed-relay*'
       - 'netlify/lib/growth-relay*'
       - 'netlify/functions/growth-relay.mjs'
+      - '.github/growth-dashboard-feed*'
+      - 'netlify/lib/growth-dashboard-feed*'
+      - 'netlify/functions/growth-dashboard-feed.mjs'
       - '.github/workflows/seo-intelligence-v4.yml'
 permissions:
   contents: read
@@ -31,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test .github/growth-private.test.mjs .github/growth-page-intelligence.test.mjs .github/growth-kpi-series.test.mjs .github/growth-sealed-relay.test.mjs
+      - run: node --test .github/growth-private.test.mjs .github/growth-page-intelligence.test.mjs .github/growth-kpi-series.test.mjs .github/growth-sealed-relay.test.mjs .github/growth-dashboard-feed.test.mjs
   private-google:
     needs: test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
@@ -75,3 +78,14 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      # Second recipient with its own keys and store; a failure here never affects the delivery above.
+      - name: Deliver sealed copy to the new dashboard feed
+        if: ${{ !cancelled() && steps.auth.outputs.access_token != '' }}
+        continue-on-error: true
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          FITUP_INTAKE_EVENT: ${{ vars.FITUP_INTAKE_EVENT }}
+          GOOGLE_GBP_CLIENT_ID: ${{ secrets.GOOGLE_GBP_CLIENT_ID }}
+          GOOGLE_GBP_CLIENT_SECRET: ${{ secrets.GOOGLE_GBP_CLIENT_SECRET }}
+          GOOGLE_GBP_REFRESH_TOKEN: ${{ secrets.GOOGLE_GBP_REFRESH_TOKEN }}
+        run: node .github/growth-dashboard-feed.mjs
