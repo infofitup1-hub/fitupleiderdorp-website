@@ -34,7 +34,7 @@ test('weekly agent never writes to the website: long titles and new articles are
  assert.equal(calls.filter(c=>c.host==='api.anthropic.com').length,1);
  const report=JSON.parse(calls.find(c=>c.path.endsWith('/comments')).body).body;
  assert.match(report,/Voorstel voor een artikel \(akkoord nodig, niet gepubliceerd\)[\s\S]*Beginnen met sporten na je 40e/);
- assert.match(report,/Titels om te beoordelen \(26, akkoord nodig\)/);
+ assert.match(report,/Titels om te beoordelen \(25, akkoord nodig\)/);
 });
 test('weekly workflow has no write access to the repository contents',async()=>{
  const y=await readFile(new URL('./workflows/autoseo.yml',import.meta.url),'utf8');

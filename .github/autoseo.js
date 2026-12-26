@@ -30,7 +30,6 @@ const ALL_PAGES = [
   "tarieven/index.html","trainingsaanbod/24-7-fitness/index.html",
   "trainingsaanbod/groepslessen/index.html","trainingsaanbod/index.html",
   "trainingsaanbod/personal-training/index.html",
-  "trainingsaanbod/sgpt-small-group-personal-training/index.html",
   "voedingscoach-leiderdorp/index.html","vrouwen-fitness-leiderdorp/index.html",
 ];
 

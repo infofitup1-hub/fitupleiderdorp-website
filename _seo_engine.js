@@ -14,7 +14,7 @@ const NAV=`<nav id="nav" role="navigation" aria-label="Hoofdnavigatie">
     <li class="has-sub">
       <a href="../trainingsaanbod/index.html" aria-haspopup="true">Trainingsaanbod</a>
       <ul class="nav-submenu" role="menu">
-        <li><a href="../trainingsaanbod/sgpt-small-group-personal-training/index.html">Small Group PT<small>Max. 4 personen · coach · resultaat</small></a></li>
+        <li><a href="../small-group-personal-training-leiderdorp/index.html">Small Group PT<small>Max. 4 personen · coach · resultaat</small></a></li>
         <li><a href="../trainingsaanbod/personal-training/index.html">Personal Training<small>1-op-1 met je eigen coach</small></a></li>
         <li><a href="../trainingsaanbod/24-7-fitness/index.html">24/7 Fitness<small>Zelfstandig trainen · altijd open</small></a></li>
         <li><a href="../trainingsaanbod/groepslessen/index.html">Groepslessen<small>Bodypump · boksfit · HIIT</small></a></li>
@@ -34,7 +34,7 @@ const NAV=`<nav id="nav" role="navigation" aria-label="Hoofdnavigatie">
   <div class="drawer-group">
     <a href="../trainingsaanbod/index.html">Trainingsaanbod</a>
     <ul class="drawer-sub">
-      <li><a href="../trainingsaanbod/sgpt-small-group-personal-training/index.html">Small Group PT</a></li>
+      <li><a href="../small-group-personal-training-leiderdorp/index.html">Small Group PT</a></li>
       <li><a href="../trainingsaanbod/personal-training/index.html">Personal Training</a></li>
       <li><a href="../trainingsaanbod/24-7-fitness/index.html">24/7 Fitness</a></li>
       <li><a href="../trainingsaanbod/groepslessen/index.html">Groepslessen</a></li>
@@ -54,7 +54,7 @@ const FOOTER=`<footer>
         <p>Kleinschalige premium fitnessclub aan de Weversbaan 9 in Leiderdorp. 24/7 fitness, Small Group Personal Training, groepslessen en personal training.</p>
       </div>
       <div class="f-col"><h4>Trainingsaanbod</h4><ul>
-        <li><a href="../trainingsaanbod/sgpt-small-group-personal-training/index.html">Small Group PT</a></li>
+        <li><a href="../small-group-personal-training-leiderdorp/index.html">Small Group PT</a></li>
         <li><a href="../trainingsaanbod/personal-training/index.html">Personal Training</a></li>
         <li><a href="../trainingsaanbod/24-7-fitness/index.html">24/7 Fitness</a></li>
         <li><a href="../trainingsaanbod/groepslessen/index.html">Groepslessen</a></li>
@@ -115,7 +115,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
 
 const L={
   pt:{h:'../trainingsaanbod/personal-training/index.html',t:'Personal Training',s:'1-op-1 met je eigen coach'},
-  sgpt:{h:'../trainingsaanbod/sgpt-small-group-personal-training/index.html',t:'Small Group PT',s:'Max. 4 personen · resultaat'},
+  sgpt:{h:'../small-group-personal-training-leiderdorp/index.html',t:'Small Group PT',s:'Max. 4 personen · resultaat'},
   f247:{h:'../trainingsaanbod/24-7-fitness/index.html',t:'24/7 Fitness',s:'Altijd open · zelfstandig trainen'},
   groep:{h:'../trainingsaanbod/groepslessen/index.html',t:'Groepslessen',s:'Bodypump · boksfit · HIIT'},
   tar:{h:'../tarieven/index.html',t:'Tarieven',s:'SGPT · PT · 24/7 · groepslessen'},

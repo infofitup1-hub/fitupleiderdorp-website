@@ -27,7 +27,7 @@ window.FU_CL_CONFIG = {
     trainingsaanbod: 'trainingsaanbod/index.html',
     fitness247: 'trainingsaanbod/24-7-fitness/index.html',
     personalTraining: 'trainingsaanbod/personal-training/index.html',
-    sgpt: 'trainingsaanbod/sgpt-small-group-personal-training/index.html',
+    sgpt: 'small-group-personal-training-leiderdorp/index.html',
     onlineCoaching: 'online-coaching/index.html',
     gratisIntake: 'gratis-intake/index.html'
   },

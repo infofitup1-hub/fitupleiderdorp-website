@@ -33,7 +33,7 @@ const BLOG_TOPICS = [
     volume: 600,
     persona: "vrouwen 40-55",
     dienst: "Small Group Personal Training en personal training",
-    internal_links: ["/vrouwen-fitness-leiderdorp/", "/trainingsaanbod/sgpt-small-group-personal-training/", "/gratis-intake/"]
+    internal_links: ["/vrouwen-fitness-leiderdorp/", "/small-group-personal-training-leiderdorp/", "/gratis-intake/"]
   },
   {
     slug: "kosten-personal-trainer",
@@ -51,7 +51,7 @@ const BLOG_TOPICS = [
     volume: 400,
     persona: "sporters die Hyrox willen doen",
     dienst: "Hyrox training en personal coaching",
-    internal_links: ["/hyrox-training-leiderdorp/", "/trainingsaanbod/sgpt-small-group-personal-training/", "/gratis-intake/"]
+    internal_links: ["/hyrox-training-leiderdorp/", "/small-group-personal-training-leiderdorp/", "/gratis-intake/"]
   },
   {
     slug: "spieropbouw-na-40",
