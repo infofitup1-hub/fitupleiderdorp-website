@@ -712,6 +712,7 @@ function submitForm(e) {
   }).then(res=>{
     if(!res.ok) throw new Error('webhook');
     if(typeof fbq==='function') fbq('track','Lead',{},{eventID:eventId});
+    if(typeof gtag==='function') gtag('event','conversion_lead_success',{lead_form:'ad-landing'});
     form.style.display='none';
     const note = document.querySelector('.form-max-note');
     if(note) note.style.display='none';
