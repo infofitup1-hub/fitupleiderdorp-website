@@ -74,3 +74,8 @@ Eigenaar wil zo min mogelijk tekst, zakelijk en zonder marketingtaal. AutoSEO of
 
 ## Opruiming seo.css (dec 2026)
 `assets/css/seo.css`: het `.ds2`-prefix is verwijderd en de legacy-variabelen in `:root` verwijzen nu direct naar de `--color-*`/`--radius-*` tokens (het aparte `.ds2 {}`-variabelenblok is weg). Alle seo.css-pagina's laden `seo.css?v=20261219`; bij elke wijziging één nieuwe versie voor alle pagina's. De `class="ds2"` op `<body>` blijft staan, want lokale paginastijlen gebruiken die nog. Visuele regressietest (39 pagina's x 2 breedtes, pixel-diff voor/na): enige verschil is dat de primaire CTA-knop in `.cta-block` nu donkere tekst heeft (was wit op lime) conform de knopregel. De legacy-regels (regels 1-265) zijn bewust niet verwijderd: ze worden deels nog gebruikt en zijn niet individueel geverifieerd.
+
+## 1-op-4 voorop (dec 2026)
+- Small group personal training (1-op-4) is de uitgelichte keuze, 1-op-1 staat ernaast. Label "Onze favoriet" voor de trainingsvorm; "Meest gekozen" alleen bij het pakket 1x per week.
+- Eén pagina: `/small-group-personal-training-leiderdorp/`. `/trainingsaanbod/sgpt-small-group-personal-training/` is een 301 daarheen (bestand blijft staan met noindex + canonical). Link nooit meer naar de oude URL.
+- Uitgelicht op: homepage (sectie `#een-op-vier` onder de hero), `/trainingsaanbod/` (`.svc-fav`), `/tarieven/` (`#small-group`, `.tc-fav`) en bovenaan het menu.
