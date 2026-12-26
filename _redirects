@@ -1,5 +1,5 @@
-/trainingsaanbod/small-group-pt  /trainingsaanbod/sgpt-small-group-personal-training/  301!
-/trainingsaanbod/small-group-pt/  /trainingsaanbod/sgpt-small-group-personal-training/  301!
+/trainingsaanbod/small-group-pt  /small-group-personal-training-leiderdorp/  301!
+/trainingsaanbod/small-group-pt/  /small-group-personal-training-leiderdorp/  301!
 
 # Trailing-slash redirects for the new SEO landing pages
 /personal-training-leiderdorp                 /personal-training-leiderdorp/                 301
@@ -34,3 +34,8 @@
 # 301-consolidatie: Contact samengevoegd met Gratis Intake (één centrale conversiepagina)
 /contact                                      /gratis-intake/                                301!
 /contact/                                     /gratis-intake/                                301!
+
+# 301-consolidatie: dubbele small group-pagina samengevoegd met de best vindbare pagina
+/trainingsaanbod/sgpt-small-group-personal-training             /small-group-personal-training-leiderdorp/     301!
+/trainingsaanbod/sgpt-small-group-personal-training/            /small-group-personal-training-leiderdorp/     301!
+/trainingsaanbod/sgpt-small-group-personal-training/index.html  /small-group-personal-training-leiderdorp/     301!

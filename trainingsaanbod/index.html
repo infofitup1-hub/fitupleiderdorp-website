@@ -312,7 +312,23 @@ footer{border-top-color:var(--border-dark)}
 <script src="../assets/js/main.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Fit Up Leiderdorp","image":"https://fitupleiderdorp.nl/assets/images/logo-mark-on-dark.png","@id":"https://fitupleiderdorp.nl/","url":"https://fitupleiderdorp.nl/","telephone":"+31648776322","email":"patrick@fitupleiderdorp.nl","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Weversbaan 9","addressLocality":"Leiderdorp","postalCode":"2352 BZ","addressCountry":"NL"},"geo":{"@type":"GeoCoordinates","latitude":52.1564,"longitude":4.5252},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],"sameAs":["https://www.facebook.com/fitupleiderdorp","https://www.instagram.com/fitupleiderdorp/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fitupleiderdorp.nl/"},{"@type":"ListItem","position":2,"name":"Trainingsaanbod","item":"https://fitupleiderdorp.nl/trainingsaanbod/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Small Group Personal Training","description":"Persoonlijke coaching in groepen van maximaal 4 personen, inclusief voedingsbegeleiding en 24/7 fitness toegang.","url":"https://fitupleiderdorp.nl/trainingsaanbod/sgpt-small-group-personal-training/"}},{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Personal Training","description":"1-op-1 coaching met een vaste trainer, persoonlijk schema en voedingsbegeleiding.","url":"https://fitupleiderdorp.nl/trainingsaanbod/personal-training/"}},{"@type":"ListItem","position":3,"item":{"@type":"Service","name":"24/7 Fitness","description":"Zelfstandig trainen wanneer het jou uitkomt, met volledig uitgeruste apparatuur.","url":"https://fitupleiderdorp.nl/trainingsaanbod/24-7-fitness/"}},{"@type":"ListItem","position":4,"item":{"@type":"Service","name":"Groepslessen","description":"Samen trainen in lessen als Bodypump, Boksfit, HIIT en Powerhour.","url":"https://fitupleiderdorp.nl/trainingsaanbod/groepslessen/"}},{"@type":"ListItem","position":5,"item":{"@type":"Service","name":"Online Coaching","description":"Coaching via de app: persoonlijk schema, voedingsplan en wekelijkse check-ins.","url":"https://fitupleiderdorp.nl/online-coaching/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Small Group Personal Training","description":"Persoonlijke coaching in groepen van maximaal 4 personen, inclusief voedingsbegeleiding en 24/7 fitness toegang.","url":"https://fitupleiderdorp.nl/small-group-personal-training-leiderdorp/"}},{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Personal Training","description":"1-op-1 coaching met een vaste trainer, persoonlijk schema en voedingsbegeleiding.","url":"https://fitupleiderdorp.nl/trainingsaanbod/personal-training/"}},{"@type":"ListItem","position":3,"item":{"@type":"Service","name":"24/7 Fitness","description":"Zelfstandig trainen wanneer het jou uitkomt, met volledig uitgeruste apparatuur.","url":"https://fitupleiderdorp.nl/trainingsaanbod/24-7-fitness/"}},{"@type":"ListItem","position":4,"item":{"@type":"Service","name":"Groepslessen","description":"Samen trainen in lessen als Bodypump, Boksfit, HIIT en Powerhour.","url":"https://fitupleiderdorp.nl/trainingsaanbod/groepslessen/"}},{"@type":"ListItem","position":5,"item":{"@type":"Service","name":"Online Coaching","description":"Coaching via de app: persoonlijk schema, voedingsplan en wekelijkse check-ins.","url":"https://fitupleiderdorp.nl/online-coaching/"}}]}</script>
+<style id="svc-fav">
+/* 1-op-4 als uitgelichte keuze boven het overige aanbod */
+.svc-fav{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:0;padding:0;overflow:hidden;background:var(--color-black);border-color:var(--color-black);color:var(--color-text-light)}
+.svc-fav-img{width:100%;height:0;min-height:max(100%,480px);object-fit:cover;object-position:50% 62%;display:block}
+.svc-fav-in{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px}
+.svc-fav-tag{background:var(--color-lime);color:var(--color-text-dark);font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;line-height:1;padding:8px 12px;border-radius:var(--radius-btn)}
+.svc-fav .svc-name{color:var(--color-text-light);font-size:clamp(40px,5vw,68px);line-height:.9}
+.svc-fav .svc-name em{font-style:normal;color:var(--color-lime);white-space:nowrap}
+.svc-fav .svc-desc{color:var(--color-text-light);font-size:17px;line-height:1.6;max-width:480px}
+.svc-fav .svc-trainer{color:var(--color-text-light)}
+.svc-fav-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:8px}
+.svc-fav-price{font-size:16px;color:var(--color-text-secondary-dark)}
+.svc-fav-price strong{font-family:var(--fd);font-weight:900;font-size:44px;line-height:1;color:var(--color-lime);margin:0 4px}
+@media(min-width:1081px){.services-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.services-grid>.svc-card:not(.svc-fav){grid-column:span 2}.services-grid>.svc-card:nth-child(2),.services-grid>.svc-card:nth-child(3){grid-column:span 3}}
+@media(max-width:760px){.svc-fav{grid-template-columns:1fr}.svc-fav-img{min-height:0;height:auto;aspect-ratio:5/4}.svc-fav-in{padding:24px 20px 26px;gap:16px}.svc-fav-foot,.svc-fav-foot .btn-accent{width:100%}.svc-fav-foot .btn-accent{justify-content:center}}
+</style>
 </head>
 <body class="ds2">
 
@@ -323,9 +339,9 @@ footer{border-top-color:var(--border-dark)}
     <li class="has-sub active">
       <a href="/trainingsaanbod/">Trainingsaanbod</a>
       <ul class="nav-submenu">
+        <li><a href="/small-group-personal-training-leiderdorp/">1-op-4 Small Group <small>Onze favoriet · vaste groep, max. 4</small></a></li>
         <li><a href="/trainingsaanbod/personal-training/">1-op-1 PT <small>Volledig persoonlijke coaching</small></a></li>
         <li><a href="/trainingsaanbod/personal-training/#duo-training">Duo Training <small>Samen trainen, 1-op-2</small></a></li>
-        <li><a href="/trainingsaanbod/sgpt-small-group-personal-training/">Small Group <small>Kleine vaste groep, max. 4</small></a></li>
         <li><a href="/trainingsaanbod/groepslessen/">Groepslessen <small>Gecoacht, op vaste tijden</small></a></li>
       </ul>
     </li>
@@ -346,9 +362,9 @@ footer{border-top-color:var(--border-dark)}
   <div class="drawer-group">
     <a href="/trainingsaanbod/">Trainingsaanbod</a>
     <ul class="drawer-sub">
+      <li><a href="/small-group-personal-training-leiderdorp/">1-op-4 Small Group</a></li>
       <li><a href="/trainingsaanbod/personal-training/">1-op-1 PT</a></li>
       <li><a href="/trainingsaanbod/personal-training/#duo-training">Duo Training</a></li>
-      <li><a href="/trainingsaanbod/sgpt-small-group-personal-training/">Small Group</a></li>
       <li><a href="/trainingsaanbod/groepslessen/">Groepslessen</a></li>
     </ul>
   </div>
@@ -380,13 +396,15 @@ footer{border-top-color:var(--border-dark)}
 
 <section class="services">
   <div class="services-grid" data-swipe-track="services">
-    <article class="svc-card swipe-slide">
-      <div class="svc-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="13" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="26" cy="13" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M4 34c0-5.523 4.477-10 10-10h12c5.523 0 10 4.477 10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>      <h2 class="svc-name">Small Group <br>Personal Training</h2>
-      <p class="svc-desc">Persoonlijke coaching in een vaste groep van max. 4.</p><div class="svc-trainers"><span class="svc-trainer"><img src="/assets/images/team-patrick.webp" alt="Patrick bij Fit Up Leiderdorp" width="44" height="44" loading="lazy" decoding="async"><span>Patrick</span></span><span class="svc-trainer"><img src="/assets/images/team-benjamin.webp" alt="Benjamin bij Fit Up Leiderdorp" width="44" height="44" loading="lazy" decoding="async"><span>Benjamin</span></span></div>
-      <a href="/trainingsaanbod/sgpt-small-group-personal-training/" class="svc-more">Bekijk Small Group Training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <details class="tc-more svc-details"><summary>Klik hier voor meer info <svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="svc-extra"><div class="svc-tag">⭐ Meest gekozen</div><p class="svc-desc">Voeding en 24/7 toegang inbegrepen. Voor wie structuur wil, zonder de PT-prijs.</p><div class="svc-price">Vanaf <strong>€149</strong> per 4 weken</div></div>
-      </details>
+    <article class="svc-card svc-fav">
+      <img class="svc-fav-img" src="/assets/images/sgpt-squat-duo.webp" alt="Twee sporters trainen squats tijdens small group personal training" width="825" height="1100" decoding="async">
+      <div class="svc-fav-in">
+        <span class="svc-fav-tag">Onze favoriet</span>
+        <h2 class="svc-name">Small Group <br>Personal Training <em>1-op-4</em></h2>
+        <p class="svc-desc">Persoonlijke coaching in een vaste groep van max. 4. Voeding, 24/7 fitness en alle groepslessen inbegrepen.</p>
+        <div class="svc-trainers"><span class="svc-trainer"><img src="/assets/images/team-patrick.webp" alt="Patrick bij Fit Up Leiderdorp" width="44" height="44" loading="lazy" decoding="async"><span>Patrick</span></span><span class="svc-trainer"><img src="/assets/images/team-benjamin.webp" alt="Benjamin bij Fit Up Leiderdorp" width="44" height="44" loading="lazy" decoding="async"><span>Benjamin</span></span></div>
+        <div class="svc-fav-foot"><p class="svc-fav-price">Vanaf <strong>€149</strong> per 4 weken</p><a href="/small-group-personal-training-leiderdorp/" class="btn-accent">Bekijk 1-op-4 training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
     </article>
 
     <article class="svc-card swipe-slide">
@@ -506,7 +524,7 @@ footer{border-top-color:var(--border-dark)}
       <div class="f-social"><a href="https://www.instagram.com/fitupleiderdorp" target="_blank" rel="noopener" aria-label="Fit Up Leiderdorp op Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/fitupleiderdorp" target="_blank" rel="noopener" aria-label="Fit Up Leiderdorp op Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3.6l.4-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div>
     </div>
     <div class="f-col"><h4>Trainingsaanbod</h4><ul>
-        <li><a href="/trainingsaanbod/sgpt-small-group-personal-training/">Small Group PT</a></li>
+        <li><a href="/small-group-personal-training-leiderdorp/">Small Group PT</a></li>
         <li><a href="/trainingsaanbod/personal-training/">Personal Training</a></li>
         <li><a href="/trainingsaanbod/24-7-fitness/">24/7 Fitness</a></li>
         <li><a href="/trainingsaanbod/groepslessen/">Groepslessen</a></li>
