@@ -507,6 +507,17 @@ src="https://www.facebook.com/tr?id=1319457633346909&ev=PageView&noscript=1"
             vg.setAttribute('lang', 'nl');
             vg.setAttribute('source', 'website-gratis-intake');
             document.getElementById('vg-mount').appendChild(vg);
+            // Telt een geslaagde boeking in GA4. Dit blok toont Virtuagym pas nadat de boeking is
+            // opgeslagen. Er gaan geen ingevulde gegevens mee.
+            var booked = false;
+            new MutationObserver(function(){
+              var done = !!vg.querySelector('.guest-booking-widget--body--booking-complete');
+              if (done && !booked && typeof gtag === 'function') {
+                gtag('event', 'intake_booked');
+                gtag('event', 'conversion_lead_success', { lead_form: 'intake-planner' });
+              }
+              booked = done;
+            }).observe(vg, { childList: true, subtree: true });
             var s = document.createElement('script');
             s.src = 'https://static.virtuagym.com/vg-guest-booking-widget/dist/js/app.js';
             document.body.appendChild(s);
