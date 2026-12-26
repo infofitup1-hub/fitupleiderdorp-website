@@ -904,13 +904,20 @@
     .fav h2 em{font-style:normal;color:var(--color-lime);display:block}
     .fav-lead{font-size:16px;line-height:1.6;color:var(--color-text-light);max-width:380px;margin:0;text-align:left}
     .fav-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .fav-card{display:block;border:1px solid var(--border-dark);border-radius:var(--radius-card);overflow:hidden;transition:border-color .25s,transform .25s}
-    .fav-card:hover,.fav-card:focus-visible{border-color:var(--color-lime);transform:translateY(-4px)}
-    .fav-card img{display:block;width:100%;height:auto}
-    .fav-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:28px}
+    .fav-card{display:flex;flex-direction:column;background:var(--color-black);border:1px solid var(--border-dark);border-radius:var(--radius-card);overflow:hidden}
+    .fav-card.hot{border-color:var(--color-lime)}
+    .fav-photo{display:block;position:relative}
+    .fav-photo img{display:block;width:100%;height:auto}
+    .fav-most{position:absolute;top:12px;right:12px;background:var(--color-lime);color:var(--color-text-dark);font-family:var(--fd);font-weight:800;font-size:16px;letter-spacing:1px;text-transform:uppercase;line-height:1;padding:7px 10px;border-radius:var(--radius-btn)}
+    .fav-body{padding:16px 18px 18px;border-top:1px solid var(--border-dark)}
+    .fav .fav-price{font-size:16px;margin:0;text-align:left;color:var(--color-text-light)}
+    .fav-price b{font-family:var(--fd);font-weight:900;font-size:48px;line-height:1;margin-left:6px}
+    .fav .fav-terms{font-size:16px;margin:2px 0 14px;text-align:left;color:var(--color-text-secondary-dark)}
+    .fav-body a{width:100%;justify-content:center}
+    .fav-ctas{display:flex;justify-content:center;margin-top:24px}
     @media(max-width:640px){
       .fav-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px;scroll-padding:0 20px}
-      .fav-card{flex:0 0 78%;scroll-snap-align:start}
+      .fav-card{flex:0 0 82%;scroll-snap-align:start}
       .fav-ctas a{width:100%;justify-content:center}
     }
   </style>
@@ -923,13 +930,33 @@
       <p class="fav-lead">Een vaste groep van maximaal 4 personen. Inclusief voedingsbegeleiding, 24/7 fitness, alle groepslessen en een meting elke 4 weken.</p>
     </div>
     <div class="fav-cards">
-      <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-card"><img src="assets/images/sgpt-pakket-1x.webp" alt="Small group personal training 1× per week, vanaf €149 per 4 weken bij 12 maanden" width="720" height="900" loading="lazy" decoding="async"></a>
-      <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-card"><img src="assets/images/sgpt-pakket-2x.webp" alt="Small group personal training 2× per week, vanaf €220 per 4 weken bij 12 maanden" width="720" height="900" loading="lazy" decoding="async"></a>
-      <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-card"><img src="assets/images/sgpt-pakket-3x.webp" alt="Small group personal training 3× per week, vanaf €285 per 4 weken bij 12 maanden" width="720" height="900" loading="lazy" decoding="async"></a>
+      <article class="fav-card hot">
+        <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-photo"><img src="assets/images/sgpt-pakket-1x.webp" alt="Small group personal training 1× per week" width="720" height="669" loading="lazy" decoding="async"><span class="fav-most">Meest gekozen</span></a>
+        <div class="fav-body">
+          <p class="fav-price">vanaf <b>€149</b></p>
+          <p class="fav-terms">per 4 weken, bij 12 maanden</p>
+          <a href="/gratis-intake/" class="btn-accent" aria-label="Plan gratis intake voor 1× per week">Plan gratis intake</a>
+        </div>
+      </article>
+      <article class="fav-card">
+        <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-photo"><img src="assets/images/sgpt-pakket-2x.webp" alt="Small group personal training 2× per week" width="720" height="669" loading="lazy" decoding="async"></a>
+        <div class="fav-body">
+          <p class="fav-price">vanaf <b>€220</b></p>
+          <p class="fav-terms">per 4 weken, bij 12 maanden</p>
+          <a href="/gratis-intake/" class="btn-ghost" aria-label="Plan gratis intake voor 2× per week">Plan gratis intake</a>
+        </div>
+      </article>
+      <article class="fav-card">
+        <a href="/small-group-personal-training-leiderdorp/#tarieven" class="fav-photo"><img src="assets/images/sgpt-pakket-3x.webp" alt="Small group personal training 3× per week" width="720" height="669" loading="lazy" decoding="async"></a>
+        <div class="fav-body">
+          <p class="fav-price">vanaf <b>€285</b></p>
+          <p class="fav-terms">per 4 weken, bij 12 maanden</p>
+          <a href="/gratis-intake/" class="btn-ghost" aria-label="Plan gratis intake voor 3× per week">Plan gratis intake</a>
+        </div>
+      </article>
     </div>
     <div class="fav-ctas">
-      <a href="/small-group-personal-training-leiderdorp/" class="btn-accent">Bekijk 1-op-4 training <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a href="/gratis-intake/" class="btn-ghost">Plan gratis intake</a>
+      <a href="/small-group-personal-training-leiderdorp/" class="btn-ghost">Bekijk 1-op-4 training</a>
     </div>
   </div>
 </section>
