@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createDecipheriv, createPrivateKey, constants, generateKeyPairSync, privateDecrypt, sign} from 'node:crypto';
-import {deliver} from './growth-dashboard-feed.mjs';
+import {collectAi, deliver} from './growth-dashboard-feed.mjs';
 import {feed} from '../netlify/lib/growth-dashboard-feed.mjs';
 
 const pair = () => generateKeyPairSync('rsa', {modulusLength: 3072, publicKeyEncoding: {format: 'der', type: 'spki'}, privateKeyEncoding: {format: 'der', type: 'pkcs8'}});
@@ -43,4 +43,16 @@ test('a rejected or unverified delivery is reported as a failure', async () => {
   const deps = {store: memory(), github: async () => { throw Error(); }, signPub: pub(sig)};
   await assert.rejects(deliver({payload: {a: 1}, runId, publicKey: pub(enc), env, fetcher: through(deps)}), /HTTP 401/);
   await assert.rejects(deliver({payload: {a: 1}, runId, publicKey: pub(enc), env, fetcher: async u => new Response(JSON.stringify(String(u).includes('actions.') ? {value: 'oidc'} : {stored: true, runId: '9-9'}))}), /not verified/);
+});
+test('AI figures are totals only, and an unavailable source stays empty', async () => {
+  const period = {start: '2026-11-26', end: '2026-12-23'}, bodies = [];
+  const ok = async (url, init) => { bodies.push(JSON.parse(init.body)); return new Response(JSON.stringify(String(url).includes('analyticsdata')
+    ? {rows: [{metricValues: [{value: '12'}]}]} : {rows: [{clicks: 3, impressions: 40}]})); };
+  assert.deepEqual(await collectAi({token: 't', period, fetcher: ok}), {sessions: 12, google: {clicks: 3, impressions: 40}});
+  assert.equal(bodies[1].scope, 'generativeAi');
+  const source = new RegExp(bodies[0].dimensionFilter.orGroup.expressions[1].filter.stringFilter.value);
+  for (const s of ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'perplexity', 'gemini.google.com', 'claude.ai', 'copilot.microsoft.com', 'copilot.com']) assert.match(s, source);
+  for (const s of ['google', 'fitupleiderdorp.nl', 'notchatgpt.com', '(direct)']) assert.doesNotMatch(s, source);
+  assert.deepEqual(await collectAi({token: 't', period, fetcher: async () => new Response('{}')}), {sessions: 0, google: null});
+  assert.deepEqual(await collectAi({token: 't', period, fetcher: async () => new Response('', {status: 403})}), {sessions: null, google: null});
 });
