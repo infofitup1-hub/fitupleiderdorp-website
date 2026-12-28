@@ -110,8 +110,26 @@
   var choice = read();
   if (choice) apply(choice);
 
+  /* Telt een klik op WhatsApp, bellen of mailen. Alleen na toestemming voor statistieken en zonder
+     nummer, adres of berichttekst: alleen het kanaal en of de klik naar de club of naar een coach gaat. */
+  function contactClick(href) {
+    if (!loaded.ga) return;
+    var m = /^(tel|mailto):/i.exec(href) || /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.exec(href);
+    if (!m) return;
+    var kind = m[1].toLowerCase();
+    var club = kind === 'mailto' ? /@fitupleiderdorp\.nl/i.test(href) : /(31|0)648776322/.test(href.replace(/[^0-9]/g, ''));
+    window.gtag('event', 'contact_click', {
+      contact_method: kind === 'tel' ? 'phone' : kind === 'mailto' ? 'email' : 'whatsapp',
+      contact_target: club ? 'club' : 'coach'
+    });
+  }
+
   function ready() {
     if (!choice) open();
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a) contactClick(a.getAttribute('href'));
+    }, true);
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-cookie-instellingen]');
       if (t) { e.preventDefault(); open(); }
