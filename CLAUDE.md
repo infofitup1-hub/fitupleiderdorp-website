@@ -79,3 +79,9 @@ Eigenaar wil zo min mogelijk tekst, zakelijk en zonder marketingtaal. AutoSEO of
 - Small group personal training (1-op-4) is de uitgelichte keuze, 1-op-1 staat ernaast. Label "Onze favoriet" voor de trainingsvorm; "Meest gekozen" alleen bij het pakket 1x per week.
 - Eén pagina: `/small-group-personal-training-leiderdorp/`. `/trainingsaanbod/sgpt-small-group-personal-training/` is een 301 daarheen (bestand blijft staan met noindex + canonical). Link nooit meer naar de oude URL.
 - Uitgelicht op: homepage (sectie `#een-op-vier` onder de hero), `/trainingsaanbod/` (`.svc-fav`), `/tarieven/` (`#small-group`, `.tc-fav`) en bovenaan het menu.
+
+## Virtuagym V3 (dec 2026)
+- `.github/virtuagym-v3.mjs`: V3-client, technisch alleen-lezen (alles behalve GET wordt geweigerd). `.github/virtuagym-funnel.mjs`: telt lead -> intake -> lid en geeft alleen aantallen terug. Test: `node --test .github/virtuagym-v3.test.mjs`. Meting: `NODE_USE_ENV_PROXY=1 node .github/virtuagym-funnel.mjs`.
+- Het Client Secret staat als netwerkgeheim in de Claude-omgeving `fitupleiderdorp-website` (Basic-auth op iam.services.virtuagym.com), nooit in de repo. Buiten die omgeving: `VIRTUAGYM_V3_CLIENT_SECRET`.
+- Live vastgesteld: `event_type=appointment` filtert niet (filter zelf op activiteitnaam); herhaalde events delen hun `event_id` (sleutel = id + starttijd); leads zijn volledig strings met tijden in seconden.
+- V1 (rooster, BuddyCheck) en de intakewidget blijven ongewijzigd in gebruik. Schrijfacties naar Virtuagym pas na akkoord van de eigenaar.
