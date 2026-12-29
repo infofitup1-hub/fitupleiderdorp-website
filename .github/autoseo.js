@@ -7,6 +7,8 @@
  */
 
 const https = require("https");
+const fs = require("fs");
+const path = require("path");
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const REPO = process.env.GITHUB_REPOSITORY || "infofitup1-hub/fitupleiderdorp-website";
@@ -231,11 +233,12 @@ function detectContentGaps(results) {
     { slug: "krachttraining-vrouwen-40-plus", label: "Krachttraining vrouwen 40+ (blog)" },
     { slug: "sportschool-alphen-aan-den-rijn", label: "Sportschool Alphen a/d Rijn" },
     { slug: "voedingscoach-leiden", label: "Voedingscoach Leiden" },
-    { slug: "hyrox-training-schema", label: "Hyrox training schema 12 weken (blog)" },
+    { slug: "hyrox-voorbereiding-schema", label: "Hyrox training schema 12 weken (blog)" },
     { slug: "kosten-personal-trainer", label: "Wat kost een personal trainer? (blog)" },
   ];
   for (const w of wanted) {
-    if (!existingPages.some(p => p.includes(w.slug))) gaps.push(w);
+    // Ook pagina's buiten de scanlijst tellen mee: kijk in de repository zelf.
+    if (!existingPages.some(p => p.includes(w.slug)) && !fs.existsSync(path.join(__dirname, "..", w.slug, "index.html"))) gaps.push(w);
   }
   return gaps;
 }
@@ -274,6 +277,8 @@ async function main() {
     process.stdout.write(`  ${page}... `);
     try {
       const { sha, content } = await getFile(page);
+      // Een doorverwijspagina heeft bewust geen omschrijving en telt niet mee in de score.
+      if (/http-equiv="refresh"/i.test(content)) { console.log("↪️  doorverwijzing"); continue; }
       const analysis = analyzeHTML(page, content);
       results.push({ ...analysis, sha, raw: content });
 

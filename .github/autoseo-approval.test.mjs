@@ -16,8 +16,9 @@ async function runAgent({title,blogExists}){
   req.end=()=>{
    calls.push({method:options.method,host:options.hostname,path:options.path,body});
    const missing=options.path.includes('beginnen-met-sporten-na-40')&&!blogExists;
+   const redirect=Buffer.from('<html><head><meta http-equiv="refresh" content="0; url=/"></head></html>').toString('base64');
    const res=new EventEmitter();res.headers={};res.statusCode=options.method==='POST'?201:missing?404:200;
-   setImmediate(()=>{cb(res);res.emit('data',JSON.stringify(options.hostname==='api.anthropic.com'?{content:[{text:'advies'}]}:options.method==='POST'?{html_url:'x'}:{sha:'1',content:page}));res.emit('end');if(options.path.endsWith('/comments'))setImmediate(done)});
+   setImmediate(()=>{cb(res);res.emit('data',JSON.stringify(options.hostname==='api.anthropic.com'?{content:[{text:'advies'}]}:options.method==='POST'?{html_url:'x'}:{sha:'1',content:options.path.includes('/contact/')?redirect:page}));res.emit('end');if(options.path.endsWith('/comments'))setImmediate(done)});
   };
   return req;
  };
@@ -34,7 +35,8 @@ test('weekly agent never writes to the website: long titles and new articles are
  assert.equal(calls.filter(c=>c.host==='api.anthropic.com').length,1);
  const report=JSON.parse(calls.find(c=>c.path.endsWith('/comments')).body).body;
  assert.match(report,/Voorstel voor een artikel \(akkoord nodig, niet gepubliceerd\)[\s\S]*Beginnen met sporten na je 40e/);
- assert.match(report,/Titels om te beoordelen \(25, akkoord nodig\)/);
+ assert.match(report,/Titels om te beoordelen \(24, akkoord nodig\)/);
+ assert.doesNotMatch(report,/\/contact\/|→ \/(sportschool-zoeterwoude|afvallen-na-40|kosten-personal-trainer|hyrox-voorbereiding-schema)\//);
 });
 test('weekly workflow has no write access to the repository contents',async()=>{
  const y=await readFile(new URL('./workflows/autoseo.yml',import.meta.url),'utf8');
