@@ -52,6 +52,8 @@
   .coach-pick-name { align-self: end; font-family: var(--fd); font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: .3px; line-height: 1.1; color: var(--white); }
   .coach-pick-role { align-self: start; font-size: 14px; color: var(--color-text-secondary-dark); line-height: 1.3; }
   @media (max-width: 420px) { .coach-pick-item { grid-template-columns: 48px 1fr; column-gap: 10px; padding: 10px; } .coach-pick-item img { width: 48px; height: 48px; } .coach-pick-name { font-size: 18px; } }
+  .coach-pick-extra { margin-top: 20px; }
+  .coach-pick-extra:not(:has(.coach-pick-item)) { display: none; }
   .coach-pick-item:hover { border-color: rgba(183,242,41,.5); }
   .coach-pick-item.is-active { border-color: var(--accent); background: rgba(183,242,41,.06); }
   .coach-pick-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -397,6 +399,14 @@
               <span class="coach-pick-role">Headcoach</span>
             </a>
           </div>
+          <div class="coach-pick-extra" role="group" aria-labelledby="coach-pick-label-dana">
+            <div class="coach-pick-label" id="coach-pick-label-dana">Liever een vrouwelijke coach?</div>
+            <a class="coach-pick-item" data-coach="dana" href="?coach=dana#planner">
+              <img src="../assets/images/team-dana.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="coach-pick-name">Dana</span>
+              <span class="coach-pick-role">Personal trainer</span>
+            </a>
+          </div>
         </div>
         <div id="vg-mount"></div>
         <p class="intake-note" style="margin-top:22px">Gratis &amp; vrijblijvend · direct een bevestiging in je mail</p>
@@ -407,9 +417,11 @@
           // Eén Virtuagym-widget per coach. Een coach met lege key wordt niet getoond;
           // met één key blijft de pagina zoals voorheen (geen keuzeblok).
           // Benjamin: widget-key uit Virtuagym (gastboekingswidget voor zijn intake-afspraken) hier invullen.
+          // Dana: zodra haar widget-key hier staat, verschijnt haar blok vanzelf.
           var COACHES = {
             patrick:  { key: '6aa40f4a2473e7ca71ee5a4e' },
-            benjamin: { key: '6ac682046600f44d2277f289' }
+            benjamin: { key: '6ac682046600f44d2277f289' },
+            dana:     { key: '' }
           };
           var CLUB_ID = '104091';
           var available = Object.keys(COACHES).filter(function(n){ return COACHES[n].key; });
