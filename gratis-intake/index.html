@@ -178,6 +178,9 @@
   .vg-list-select--item:hover { border-color: var(--accent) !important; transform: translateY(-1px); }
   .vg-list-select--item__active,
   .vg-list-select--item__active * { color: var(--accent) !important; border-color: var(--accent) !important; }
+  /* Vaste kleur, los van de widgetkleur in Virtuagym (een donkere kleur is hier onleesbaar) */
+  .guest-booking-widget .vg-list-select--item.vg-list-select--item__active { color: var(--accent) !important; border-color: var(--accent) !important; }
+  .guest-booking-widget svg path:not([fill="none"]) { fill: var(--accent) !important; }
 
   /* Instructeur */
   .guest-booking-widget--body--booking-select--instructor {
@@ -417,11 +420,10 @@
           // Eén Virtuagym-widget per coach. Een coach met lege key wordt niet getoond;
           // met één key blijft de pagina zoals voorheen (geen keuzeblok).
           // Benjamin: widget-key uit Virtuagym (gastboekingswidget voor zijn intake-afspraken) hier invullen.
-          // Dana: zodra haar widget-key hier staat, verschijnt haar blok vanzelf.
           var COACHES = {
             patrick:  { key: '6aa40f4a2473e7ca71ee5a4e' },
             benjamin: { key: '6ac682046600f44d2277f289' },
-            dana:     { key: '' }
+            dana:     { key: '6b339aa7ebd26a2fe2af9267' }
           };
           var CLUB_ID = '104091';
           var available = Object.keys(COACHES).filter(function(n){ return COACHES[n].key; });
